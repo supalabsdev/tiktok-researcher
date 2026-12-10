@@ -4,7 +4,7 @@
 #   scripts/atlas.sh            install on first run, rebuild the index, serve on :3210
 #   scripts/atlas.sh --index    rebuild the index only, print what it found
 #   scripts/atlas.sh --dev      serve the development server instead, to change the Atlas itself
-#   scripts/atlas.sh --open <path>   send the open Atlas to a page, e.g. "/atlas?app=catwise"
+#   scripts/atlas.sh --open <path>   send the open Atlas to a page, e.g. "/app/catwise/competitors"
 #   scripts/atlas.sh --open <path> --for <seconds>   a short look: after the seconds, the
 #                                    open Atlas goes back to the page it showed before
 #
@@ -38,7 +38,7 @@ if [ "${1:-}" = "--open" ]; then
   case "$P" in
     /*) ;;
     http://*/*) P="/${P#http://*/}" ;;   # a full localhost link: its path
-    *) echo "usage: scripts/atlas.sh --open </path?query> [--for <seconds>]   e.g. /app/<slug>/canvas" >&2; exit 1 ;;
+    *) echo "usage: scripts/atlas.sh --open </path?query> [--for <seconds>]   e.g. /app/<slug>/setup" >&2; exit 1 ;;
   esac
   FOR=""
   if [ "${3:-}" = "--for" ]; then

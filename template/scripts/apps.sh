@@ -163,7 +163,7 @@ else
   echo "no R1 cap recorded (scripts/state.py cap $NAME r1 <usd>): this round is at most \$$EST"
 fi
 
-# While the round runs, searching.json says so: the canvas's Competitor apps card shows
+# While the round runs, searching.json says so: the Setup page's Competitor apps card shows
 # its empty slots searching (atlas/lib/competitors.ts). It names this process, so a round that
 # was killed reads as finished; it is removed when the searches end.
 python3 - "$DIR/searching.json" "$$" "$@" <<'PY'

@@ -101,7 +101,7 @@ export function readAccountTable(slug: string): Table | null {
  * day-7 read seven days after each of our posts went out. A row is ours when
  * its handle cell names one of the app's handles, or the row says so ("own
  * post", "ours"). Appending them is production's work, not a change to the
- * findings; the canvas reads them that way.
+ * findings; the Setup page reads them that way.
  */
 export function day7Rows(slug: string, handles: string[]): string[][] {
   const t = readPostTable(slug);

@@ -27,7 +27,8 @@ expect "Codex sees the same skills" '[ -L "$W/.agents/skills" ]'
 expect "the brain: three files, read-only" '[ "$(ls "$W/brain" | grep -c "\.md$")" = 4 ] && [ ! -w "$W/brain/SLIDESHOW-ANATOMY.md" ]'
 expect "no factory script" '! ls "$W/scripts" | grep -qE "supagen|images|posting|render|hashtag|codex|library" && [ ! -d "$W/scripts/character" ] && [ ! -d "$W/scripts/reference" ]'
 expect "no factory page in the Atlas" '[ ! -d "$W/atlas/app/production" ] && [ ! -d "$W/atlas/app/reactions" ] && [ ! -d "$W/atlas/app/app/[slug]/strategy" ]'
-expect "the canvas in the Atlas" '[ -f "$W/atlas/app/app/[slug]/canvas/page.tsx" ]'
+expect "the app pages at /app/<slug>/<page>" '( for pg in setup competitors niche posts; do [ -f "$W/atlas/app/app/[slug]/$pg/page.tsx" ] || exit 1; done )'
+expect "no old top-level app page" '[ ! -e "$W/atlas/app/atlas" ] && [ ! -e "$W/atlas/app/posts" ] && [ ! -e "$W/atlas/app/app/[slug]/canvas" ] && [ ! -e "$W/atlas/lib/canvas.ts" ]'
 expect "the Atlas rule files, no built index" '[ -f "$W/atlas/data/hook-rules.json" ] && [ ! -f "$W/atlas/data/index.json" ]'
 expect "an empty .env from the example" '[ -f "$W/.env" ] && grep -q "^MONID_API_KEY=$" "$W/.env"'
 expect "a .venv" '[ -x "$W/.venv/bin/python3" ]'
@@ -35,9 +36,12 @@ expect "the doctor passes with no key" '"$W/researcher" doctor --quiet'
 expect "state init works" '"$W/researcher" state init demo >/dev/null && "$W/researcher" state show demo >/dev/null'
 expect "a search with no key stops before any call" '! (cd "$W" && env -u MONID_API_KEY ./researcher apps demo "demo app" >/dev/null 2>&1)'
 echo "upgrade" >> "$W/.claude/skills/apps/SKILL.md"
+# Pages an earlier version shipped: the upgrade removes them.
+mkdir -p "$W/atlas/app/atlas" "$W/atlas/app/posts" "$W/atlas/app/app/[slug]/canvas"; touch "$W/atlas/app/atlas/page.tsx" "$W/atlas/lib/canvas.ts"
 bash "$REPO/install.sh" "$W" > "$W.log2" 2>&1; rc=$?
 expect "a second install (the upgrade) exits 0" '[ "$rc" = 0 ]'
 expect "the upgrade keeps a file the user changed" '[ "$(tail -1 "$W/.claude/skills/apps/SKILL.md")" = upgrade ]'
+expect "the upgrade removes the retired pages" '[ ! -e "$W/atlas/app/atlas" ] && [ ! -e "$W/atlas/app/posts" ] && [ ! -e "$W/atlas/app/app/[slug]/canvas" ] && [ ! -e "$W/atlas/lib/canvas.ts" ]'
 # With no folder name, the installer makes ~/tiktok-research (HOME points into the temporary folder).
 H="$(dirname "$W")/home"; mkdir -p "$H"
 NONPM="$(mktemp -d)"; for t in ffmpeg ffprobe curl git python3 node monid; do p="$(command -v $t)" && ln -s "$p" "$NONPM/$t"; done

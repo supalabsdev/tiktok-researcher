@@ -1,14 +1,15 @@
 ---
 name: atlas
-description: Starts the Atlas on http://localhost:3210 and walks the user through it by URL. Three tabs, Competitors, Niche and All posts; under the Competitors tab, the orb, a page per app, account, post and thread, and the map; and each app's canvas, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
+description: Starts the Atlas on http://localhost:3210 and walks the user through it by URL. Three tabs, Competitors, Niche and All posts; under the Competitors tab, the orb, a page per app, account, post and thread, and the map; and each app's Setup page, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
 ---
 
 # The Atlas
 
 The Atlas is the one interface of the researcher. It has three tabs, in this order:
-**Niche**, **All posts** and **Competitors** (at `/atlas`). There is no Home tab: `/` goes to the Competitors tab.
-Each app also has its canvas, `/app/<slug>/canvas`: the phases as cards, one under the
-other, from setup down to the niche. It has no tab. The folder is `atlas/` and the command `researcher atlas`.
+**Niche**, **All posts** and **Competitors** (at `/app/<slug>/competitors`). There is no Home tab: `/` goes to the default app's Setup page.
+Each app also has its Setup page, `/app/<slug>/setup`: the phases as cards, one under the
+other, from setup down to the niche. It has no tab. Every page of an app lives at
+`/app/<slug>/<page>`. The folder is `atlas/` and the command `researcher atlas`.
 
     scripts/atlas.sh            # rebuilds the index, serves http://localhost:3210
     scripts/atlas.sh --index    # rebuild the index only
@@ -22,11 +23,11 @@ it. It needs Node 22.18+; if `node` is missing, say how to install it and stop.
 ## When to run it
 
 - **In setup, right after the install checks** (the `setup` skill, step 1): start the
-  server in the background, and open no page. There is no blank canvas.
+  server in the background, and open no page. There is no blank Setup page.
 - **As soon as the app's name is known** (the `setup` skill, § 2): make its workspace
-  (`state.py init <slug>`) and open `http://localhost:3210/app/<slug>/canvas`, its canvas
+  (`state.py init <slug>`) and open `http://localhost:3210/app/<slug>/setup`, its Setup page
   (the phase cards), in the same turn. The user watches each phase fill in from there. It stays running.
-- When the `harvest` starts: send it to `/posts?app=<project>`. Each creator lands as
+- When the `harvest` starts: send it to `/app/<project>/posts`. Each creator lands as
   it is pulled, a creator below the bar with its 10 popular posts and the mark; start the
   Atlas again only if it is not running.
 - After `harvest` and `teardown`: the videos, slides, notes and the thirteen headings
@@ -51,7 +52,7 @@ work there as it happens.
   files as it goes. You do not need `--index` while the Atlas runs.
 - **You send the Atlas to the right page** when a piece of work starts, with one command:
 
-        scripts/atlas.sh --open "/atlas?app=<project>#handles"
+        scripts/atlas.sh --open "/app/<project>/competitors#handles"
 
   Every open page goes to the path. Give a path on this server, in quotes. If the Atlas
   is not running, the command says so: start it, then give the link instead.
@@ -62,13 +63,13 @@ Which page, at which step:
 
 | Step | Page |
 |---|---|
-| Setup, as soon as the app's name is known | `/app/<slug>/canvas` (the app's canvas: the phase cards) |
-| R1 `apps`, the whole stage | `/app/<project>/canvas`, the canvas: the five slots in the phase 3 card, Competitor apps, searching while a round runs, each filling with an app's icon and name. The searches' posts are shown nowhere |
-| R2 `network`, from the user's yes on the app list | `/atlas?app=<project>#handles` (the flat view: every creator found, for every app, from the free `--free` runs on; state found, kept, to harvest, rejected; a handle opens its TikTok profile) |
+| Setup, as soon as the app's name is known | `/app/<slug>/setup` (the app's Setup page: the phase cards) |
+| R1 `apps`, the whole stage | `/app/<project>/setup`, the Setup page: the five slots in the phase 3 card, Competitor apps, searching while a round runs, each filling with an app's icon and name. The searches' posts are shown nowhere |
+| R2 `network`, from the user's yes on the app list | `/app/<project>/competitors#handles` (the flat view: every creator found, for every app, from the free `--free` runs on; state found, kept, to harvest, rejected; a handle opens its TikTok profile) |
 | R2 with the niche search beside it | the flat view stays; a niche update is chat only |
 | The niche handoff, once: the first small niche search is done (`niche-search` § Finish) | `/app/<project>/niche?edit=1` (the Niche tab, Edit marks on), with the request for sample marks and the scroll links; back to the flat view at the next promoter update after both are in |
-| R3 `harvest`, while it runs | `/posts?app=<project>` (posts show in All posts only from the harvest on); niche results that land are said in chat only |
-| R4 `teardown`, before the read | `/posts?app=<project>&media=1` (only posts whose video or slides are on disk) |
+| R3 `harvest`, while it runs | `/app/<project>/posts` (posts show in All posts only from the harvest on); niche results that land are said in chat only |
+| R4 `teardown`, before the read | `/app/<project>/posts?media=1` (only posts whose video or slides are on disk) |
 | R4 `teardown`, at each app's writing | `/brand/<app>` |
 | `niche-curate`, every cleanup | no change: the Atlas stays where it is; the ruled-out (`?marks=out`) and Study (`?marks=study`) views go in chat as links |
 | `apps-learnings`, `niche-read` | no page is named: the user decides |
@@ -83,15 +84,15 @@ looking at in one sentence each.
 
 The three tabs:
 
-1. `http://localhost:3210/atlas?app=<slug>` — the Competitors tab:
+1. `http://localhost:3210/app/<slug>/competitors` — the Competitors tab:
    one card per torn-down app, then every handle the research holds, filterable and
-   sortable (the flat view); `&view=orb` frames the orb.
+   sortable (the flat view); `?view=orb` frames the orb (the globe view).
 2. `/app/<slug>/niche` — the Niche tab: one explorer over the searched posts, the batches
    and the scroll, with the edit mode that marks a post Rule out or Study
    (`niche/marks.json`, the `niche-curate` skill), then the findings.
    `/app/<slug>/niche/post/<platform>/<id>` is one niche post.
-3. `/posts?app=<slug>` — the All posts tab: every harvested post as a grid that plays in
-   place; "held" and "not held"; `&media=1` keeps the posts with their media on disk.
+3. `/app/<slug>/posts` — the All posts tab: every harvested post as a grid that plays in
+   place; "held" and "not held"; `?media=1` keeps the posts with their media on disk.
 
 Under the Competitors tab, the research pages:
 
@@ -106,15 +107,19 @@ Under the Competitors tab, the research pages:
 8. `/thread/hook/<id>` — the same hook across every app studied.
 9. `/map` — every URL that currently resolves, on one page.
 
-The canvas, with no tab:
+The Setup page, with no tab:
 
-10. `/app/<slug>/canvas` — the canvas, the phases as cards, from setup down to the niche,
+10. `/app/<slug>/setup` — the Setup page, the phases as cards, from setup down to the niche,
     open during onboarding and R1.
+
+While the phases are not all done, a small phase tracker sits at the top of the three
+tabs: the phases in a row with their state, a link to the Setup page. It goes away when
+every phase is done.
 
 `scripts/atlas.sh --index` rebuilds every index (the research and the niche).
 
 The command bar at the top of the research pages takes an app name, an `@handle`,
-`hook: <name>`, a post id, `canvas`, `niche`, `posts`, `orb`, `map` or `atlas`. `/` focuses it.
+`hook: <name>`, a post id, `setup`, `niche`, `posts`, `competitors`, `orb` or `map`. `/` focuses it.
 
 ## What it will not show
 

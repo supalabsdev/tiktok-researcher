@@ -2,7 +2,7 @@
 
 /**
  * The one chrome of the TikTok Researcher: the wordmark, the workspace picker
- * and the three sections (Niche, All posts, Atlas). There is no Home tab. It sits on every route. The route decides which section is
+ * and the three sections (Niche, All posts, Competitors), each at /app/<slug>/<page>. There is no Home tab. It sits on every route. The route decides which section is
  * current and which app is meant, so nothing hides in component memory.
  *
  * The research leaf pages (the orb, an app's front door, a dossier, a post,
@@ -30,15 +30,15 @@ export function sections(slug: string | null) {
   const s = slug ? encodeURIComponent(slug) : null;
   return [
     { key: "niche", label: "Niche", href: s ? `/app/${s}/niche` : "/" },
-    { key: "posts", label: "All posts", href: s ? `/posts?app=${s}` : "/posts" },
-    { key: "atlas", label: "Competitors", href: s ? `/atlas?app=${s}` : "/atlas" },
+    { key: "posts", label: "All posts", href: s ? `/app/${s}/posts` : "/" },
+    { key: "competitors", label: "Competitors", href: s ? `/app/${s}/competitors` : "/" },
   ];
 }
 
 export function currentSection(pathname: string): string | null {
   if (/^\/app\/[^/]+\/niche/.test(pathname)) return "niche";
-  if (/^\/posts(\/|$)/.test(pathname)) return "posts";
-  if (/^\/atlas(\/|$)/.test(pathname) || RESEARCH_LEAF.test(pathname)) return "atlas";
+  if (/^\/app\/[^/]+\/posts(\/|$)/.test(pathname)) return "posts";
+  if (/^\/app\/[^/]+\/competitors(\/|$)/.test(pathname) || RESEARCH_LEAF.test(pathname)) return "competitors";
   return null;
 }
 
@@ -48,7 +48,7 @@ export function Pbar({ apps }: { apps: ShellApp[] }) {
   const slug = slugOf(pathname, params?.get("app") ?? null, apps);
   const app = apps.find((a) => a.slug === slug) ?? null;
   const cur = currentSection(pathname);
-  /* Framed inside another page (the Atlas tab's orb view): no chrome. */
+  /* Framed inside another page (the Competitors tab's orb view): no chrome. */
   if (params?.get("embed") === "1") return null;
   return (
     <header className="pbar above">
@@ -63,7 +63,7 @@ export function Pbar({ apps }: { apps: ShellApp[] }) {
         <ul className="pick__list" aria-label="Workspaces">
           {apps.map((a) => (
             <li key={a.slug}>
-              <Link href={`/atlas?app=${encodeURIComponent(a.slug)}`} aria-current={a.slug === slug ? "true" : undefined}>
+              <Link href={`/app/${encodeURIComponent(a.slug)}/setup`} aria-current={a.slug === slug ? "true" : undefined}>
                 {a.name}
                 {a.niche ? <span className="n">{a.niche}</span> : null}
               </Link>

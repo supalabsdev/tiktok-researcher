@@ -13,6 +13,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { slugOf, type ShellApp } from "@/components/Shell";
 
 type Corpus = {
   networks: number;
@@ -56,7 +57,7 @@ export function Ticker({ corpus }: { corpus: Corpus }) {
  * of state is a route and nothing hides in component memory. That means a screen
  * read of this line is always true, even after the orb has been spun by hand.
  */
-export function Breadcrumb() {
+export function Breadcrumb({ apps = [] }: { apps?: ShellApp[] }) {
   const pathname = usePathname();
   const params = useSearchParams();
   const [labels, setLabels] = useState<Record<string, string>>({});
@@ -73,8 +74,8 @@ export function Breadcrumb() {
   }, []);
 
   const parts = pathname.split("/").filter(Boolean);
-  const app = params.get("app");
-  const trail: { href: string; label: string }[] = [{ href: app ? `/atlas?app=${encodeURIComponent(app)}` : "/atlas", label: "Competitors" }];
+  const app = slugOf(pathname, params.get("app"), apps);
+  const trail: { href: string; label: string }[] = [{ href: app ? `/app/${encodeURIComponent(app)}/competitors` : "/", label: "Competitors" }];
 
   if (parts[0] === "orb") {
     const cluster = params.get("cluster");

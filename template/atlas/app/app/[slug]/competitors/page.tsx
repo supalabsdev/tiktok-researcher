@@ -1,5 +1,5 @@
 /**
- * /atlas?app=<slug> — the research tab of one app, two views. The orb: the
+ * /app/<slug>/competitors — the Competitors tab of one app, two views. The orb: the
  * Atlas's own sphere, framed as it is, scoped to the apps researched for this
  * app. The flat view: one card per torn-down app with its store facts and its
  * network in numbers, then an explorer of every handle the research holds,
@@ -18,8 +18,11 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
-import { defaultApp, getApp } from "@/lib/apps";
+import { getApp } from "@/lib/apps";
+import { validSlug } from "@/lib/root";
+import { PhaseTracker } from "@/components/factory/PhaseTracker";
 import { evidenceOf, promotersFound } from "@/lib/competitors";
 import { brandsOf, commas, views, type Account, type Brand } from "@/lib/data";
 import { ledgerApps } from "@/lib/ledger";
@@ -73,10 +76,11 @@ function AppCard({ b }: { b: Brand }) {
   );
 }
 
-export default async function AtlasPage({ searchParams }: { searchParams: Promise<SP> }) {
+export default async function CompetitorsPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
+  const { slug } = await params;
+  if (!validSlug(slug)) notFound();
   const sp = await searchParams;
   const one = (k: string, def = "") => { const v = sp[k]; return ((Array.isArray(v) ? v[0] : v) ?? def) || def; };
-  const slug = one("app") || defaultApp()?.slug || null;
   const app = slug ? getApp(slug) : null;
   const s = slug ? encodeURIComponent(slug) : "";
   const brands = slug ? brandsOf(slug) : [];
@@ -84,10 +88,10 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
 
   const base = (patch: Record<string, string | null>) => {
     const u = new URLSearchParams();
-    if (slug) u.set("app", slug);
     const v: Record<string, string | null> = { view: view === "orb" ? "orb" : null, brand: one("brand") || null, convention: one("convention") || null, active: one("active") || null, sort: one("sort") || null, ...patch };
     for (const [k, val] of Object.entries(v)) if (val) u.set(k, val);
-    return `/atlas?${u.toString()}`;
+    const q = u.toString();
+    return `/app/${s}/competitors${q ? `?${q}` : ""}`;
   };
 
   /* The creators the user confirmed (state.py checked; a harvested one was confirmed before), by ledger app. */
@@ -104,6 +108,7 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
   if (!brands.length && !waiting.length && !found.length) {
     return (
       <div className="page stack">
+        <PhaseTracker slug={slug} />
         <header className="prod__head"><div><h1 className="prod__title">Competitors</h1><p className="prod__counts">{app ? "No app torn down yet" : "No app yet"}</p></div></header>
         <Section title="The apps"><Room text="One card per app torn down: the store facts, the network in numbers, the top posts." small="fills at competitor apps" /></Section>
         <Section title="The handles"><Room text="Every account the research holds, filterable and sortable." small="fills at competitor apps" n={1} /></Section>
@@ -141,6 +146,7 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="page stack">
+      <PhaseTracker slug={slug} />
       <header className="prod__head">
         <div>
           <h1 className="prod__title">Competitors</h1>
@@ -159,11 +165,11 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
         </section>
       ) : (
         <section className="rview" aria-label="The flat view">
-          <Section title="The apps" small="a card opens the app’s home" link={{ href: `/app/${s}/canvas#phase-3`, label: "Phase 3 on the canvas" }}>
+          <Section title="The apps" small="a card opens the app’s home" link={{ href: `/app/${s}/setup#phase-3`, label: "Phase 3 on the Setup page" }}>
             {brands.length ? <ul className="strip strip--apps">{brands.map((b) => <AppCard key={b.id} b={b} />)}</ul> : <Room text="One card per app torn down: the store facts, the network in numbers, the top posts." small="fills at the harvest" />}
           </Section>
-          <Section id="handles" title="The handles" small="every account the Atlas holds · a row opens the account" link={{ href: `/posts?app=${s}`, label: "All posts" }}>
-            <NicheFilters picks={picks} checks={[{ key: "active", label: "active only" }]} values={{ ...q, app: slug ?? "" }} keep={["app"]} anchor="handles" />
+          <Section id="handles" title="The handles" small="every account the Atlas holds · a row opens the account" link={{ href: `/app/${s}/posts`, label: "All posts" }}>
+            <NicheFilters picks={picks} checks={[{ key: "active", label: "active only" }]} values={q} anchor="handles" />
             <div className="prod__bar" role="toolbar" aria-label="Sort" style={{ padding: "0 0 12px", justifyContent: "flex-end" }}>
               <div className="settoggle" aria-label="Sort">
                 <span className="settoggle__label">by</span>

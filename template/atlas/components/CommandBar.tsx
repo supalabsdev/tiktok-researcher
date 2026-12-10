@@ -17,8 +17,8 @@
  *   hook: discovery regret    thread on a dimension
  *   thread hook discovery     the same, spelled out
  *   post 7669281434133187870  a post by id
- *   orb / map / atlas         named views
- *   canvas / niche / posts
+ *   orb / map                 named views
+ *   setup / niche / posts / competitors
  *                             the current app's sections (the app is the
  *                             route's, else ?app=, else the first app)
  *   open @handle              opens the real TikTok page in a new tab
@@ -49,16 +49,17 @@ const VERBS: Record<string, string> = {
   globe: "/orb",
   map: "/map",
   index: "/map",
-  atlas: "/atlas",
 };
 
 /** The current app's sections. `s` is the encoded slug; no app means the front door. */
 function sectionVerbs(s: string | null): Record<string, string> {
-  if (!s) return { canvas: "/", niche: "/", posts: "/posts" };
+  if (!s) return { setup: "/", niche: "/", posts: "/", competitors: "/", atlas: "/" };
   return {
-    canvas: `/app/${s}/canvas`,
+    setup: `/app/${s}/setup`,
     niche: `/app/${s}/niche`,
-    posts: `/posts?app=${s}`,
+    posts: `/app/${s}/posts`,
+    competitors: `/app/${s}/competitors`,
+    atlas: `/app/${s}/competitors`,
   };
 }
 
@@ -238,7 +239,7 @@ export default function CommandBar({ apps = [] }: { apps?: ShellApp[] }) {
       >
         <label className="sr-only" htmlFor="atlas-command">
           Command bar. Type an app, an @handle, a thread such as “hook: discovery regret”, a post id, a section such
-          as canvas, niche or posts, or one of orb, map, atlas.
+          as setup, niche, posts or competitors, or one of orb, map.
         </label>
         <span className="cmd__prompt" aria-hidden="true">
           &rsaquo;

@@ -1,5 +1,5 @@
 /**
- * /app/<slug>/canvas — the phases as cards, from setup down to the niche,
+ * /app/<slug>/setup — the Setup page: the phases as cards, from setup down to the niche,
  * each in the state the files give it, with its facts, what the agent
  * asked for, and what fills it folded under. A pending act of yours is a
  * line, not a control. #phase-N opens the page at one card. The agent keeps
@@ -14,7 +14,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getApp } from "@/lib/apps";
-import { canvasOf, type Phase } from "@/lib/canvas";
+import { setupOf, type Phase } from "@/lib/setup";
 import { competitorSlots } from "@/lib/competitors";
 import { listBatches } from "@/lib/niche";
 import { Fact, MarkRow, type MarkState } from "@/components/factory/Bits";
@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `The canvas · ${getApp(slug)?.name ?? "Your app"} — TikTok Researcher` };
+  return { title: `Setup · ${getApp(slug)?.name ?? "Your app"} — TikTok Researcher` };
 }
 
 /** The picture of a phase: what it produced, when a picture exists. */
@@ -38,24 +38,24 @@ function pictures(slug: string): Partial<Record<Phase["key"], string>> {
   return out;
 }
 
-export default async function CanvasPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function SetupPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const app = getApp(slug);
   if (!app) notFound();
-  const canvas = canvasOf(slug);
+  const setup = setupOf(slug);
   const pics = pictures(slug);
   const competitors = competitorSlots(slug);
   return (
     <div className="page stack column">
       <header className="prod__head">
         <div>
-          <h1 className="prod__title">The canvas</h1>
-          <p className="prod__counts"><b>{canvas.done} of {canvas.phases.length}</b> phases done{canvas.now ? ` · ${canvas.now.title} in progress` : ""}</p>
+          <h1 className="prod__title">Setup</h1>
+          <p className="prod__counts"><b>{setup.done} of {setup.phases.length}</b> phases done{setup.now ? ` · ${setup.now.title} in progress` : ""}</p>
         </div>
       </header>
-      <p className="lede lede--full">{canvas.nowSentence}</p>
+      <p className="lede lede--full">{setup.nowSentence}</p>
       <ol className="stages">
-        {canvas.phases.map((p) => {
+        {setup.phases.map((p) => {
           const you = p.state === "now" && !!p.ask;
           const cls = p.state === "todo" ? " is-empty" : you ? " is-you" : "";
           const mark: MarkState = p.changedUpstream ? "stale" : p.state === "done" ? "approved" : you ? "waiting" : p.state === "now" ? "inhand" : "open";

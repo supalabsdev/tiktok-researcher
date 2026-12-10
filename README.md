@@ -22,12 +22,12 @@ Set up TikTok Researcher for me in a new folder called tiktok-research, then tak
 The key moments. Do not skip any of them:
 - Ask me for my app first, before anything else.
 - As soon as you know my app's name, make its workspace and open the Atlas on
-  my app's canvas (/app/<slug>/canvas). Keep that page open: it follows each step.
+  my app's Setup page (/app/<slug>/setup). Keep that page open: it follows each step.
 - Explain Monid and get my yes on its spending cap just before the first
   search, never earlier.
 - Run long searches in the background and keep talking to me while they run.
 - Get my yes on the list of competitor apps before you search for their promoters.
-- At each step, send the Atlas to the page that shows that step: the canvas, Competitors, Niche or All posts.
+- At each step, send the Atlas to the page that shows that step: the Setup page, Competitors, Niche or All posts.
 
 How to treat me while you do this:
 - Assume I have never used a terminal. Give me ONE command at a time, written out
@@ -104,7 +104,7 @@ cost and waits for your yes. A round costs a few cents.
 8. The niche: the search, the scroll on your phone, the fetch, the cleanup and the niche
    read (`niche-search`, `niche-hunt`, `niche-fetch`, `niche-curate`, `niche-read`).
 
-The work shows in the Atlas: each app's canvas (the phases as cards, down to the niche)
+The work shows in the Atlas: each app's Setup page (the phases as cards, down to the niche)
 and three tabs, Niche, All posts and Competitors. To open it again
 later, run `./researcher atlas`. The research ends at the niche read. The content factory
 is in ugckit.

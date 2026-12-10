@@ -66,7 +66,7 @@ copies of the harvest to go faster; see rule 13.
 When the harvest starts, send the open Atlas to All Posts, and keep it there while the
 harvest runs:
 
-    scripts/atlas.sh --open "/posts?app=<project>"
+    scripts/atlas.sh --open "/app/<project>/posts"
 
 All Posts shows posts only from the harvest on: the R1 and R2 searches never put a post
 there. The page fills as each creator lands.

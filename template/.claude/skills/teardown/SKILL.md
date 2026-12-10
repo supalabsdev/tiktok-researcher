@@ -42,7 +42,7 @@ slides stay. A `notes.md` on disk is not read again, so a re-run only does what 
 
 It is one headless read a post. For more than a few posts, **start it in the background**
 and wait for the notification. Before it runs, send the open Atlas to the posts with their
-media on disk: `scripts/atlas.sh --open "/posts?app=<project>&media=1"`. Each `notes.md`
+media on disk: `scripts/atlas.sh --open "/app/<project>/posts?media=1"`. Each `notes.md`
 shows on its post as it lands.
 
 Without a `claude` CLI on PATH the script leaves `<post-id>/notes.todo` beside the sheets

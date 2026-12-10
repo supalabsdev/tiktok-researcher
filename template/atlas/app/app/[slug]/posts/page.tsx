@@ -1,5 +1,5 @@
 /**
- * /posts?app=<slug> — every post of one app's research as a media-first grid,
+ * /app/<slug>/posts — every post of one app's research as a media-first grid,
  * in two tabs: the held posts (a cover, a video or the slides on disk) and
  * the posts not held. Each tab sorts by a metric in either order and filters by handle,
  * date window and the other fields its posts carry (lib/post-filters.ts); the
@@ -8,7 +8,7 @@
  * (`search=`) is one box over both tabs and stays when the tab changes;
  * what it reads of a post is lib/search.ts. Only harvested posts show here:
  * the posts the R1 and R2 searches find stay on disk and out of this page
- * (their creators are on the Atlas page's flat view). "Not held" is a
+ * (their creators are on the Competitors tab's flat view). "Not held" is a
  * harvested post with nothing on disk, a creator below the bar; "media
  * downloaded" keeps the held posts whose video or slides are on disk. The
  * page follows the live Atlas (components/Live.tsx): a post appears as the
@@ -18,8 +18,11 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
-import { defaultApp, getApp } from "@/lib/apps";
+import { getApp } from "@/lib/apps";
+import { validSlug } from "@/lib/root";
+import { PhaseTracker } from "@/components/factory/PhaseTracker";
 import { brandsOf, captionBody, commas, views as shortViews, type Brand, type Post } from "@/lib/data";
 import { PLATFORM_NAME, linePlatform, type Platform } from "@/lib/platform";
 import { compare, dateOpts, dateWindow, inWindow, metricOf, orderOpts, sortOpts, type Metric } from "@/lib/post-filters";
@@ -40,10 +43,11 @@ const PER_PAGE = 48;
 type RowApp = { id: string; name: string; fullName?: string; accent?: string };
 type Row = { p: Post; b: RowApp; held: boolean; kind: "video" | "carousel" };
 
-export default async function PostsPage({ searchParams }: { searchParams: Promise<SP> }) {
+export default async function PostsPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<SP> }) {
+  const { slug } = await params;
+  if (!validSlug(slug)) notFound();
   const sp = await searchParams;
   const one = (k: string, def = "") => { const v = sp[k]; return ((Array.isArray(v) ? v[0] : v) ?? def) || def; };
-  const slug = one("app") || defaultApp()?.slug || null;
   const app = slug ? getApp(slug) : null;
   const s = slug ? encodeURIComponent(slug) : "";
   const brands = slug ? brandsOf(slug) : [];
@@ -58,7 +62,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
   const nHeld = found.filter((r) => r.held).length;
   const quoted = quote(search);
 
-  const tabHref = (t: string, keep = search) => `/posts?app=${s}${t === "held" ? "" : `&tab=${t}`}${keep ? `&search=${encodeURIComponent(keep)}` : ""}`;
+  const tabHref = (t: string, keep = search) => { const u = new URLSearchParams(); if (t !== "held") u.set("tab", t); if (keep) u.set("search", keep); const q = u.toString(); return `/app/${s}/posts${q ? `?${q}` : ""}`; };
   const tabs = (
     <nav className="tabs" aria-label="Set">
       <Link className={`tabs__tab${tab === "held" ? " is-on" : ""}`} aria-current={tab === "held" ? "true" : undefined} href={tabHref("held")}>Atlas · held <span className="tabs__n">{commas(nHeld)}</span></Link>
@@ -106,21 +110,22 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
   const sortPicks: Pick[] = [{ key: "sort", label: "sort", def: "views", opts: sortOpts }, { key: "order", label: "order", def: "desc", opts: orderOpts(q.sort) }];
   const pageHref = (n: number, over: Partial<typeof q> = {}) => {
     const u = new URLSearchParams();
-    if (slug) u.set("app", slug);
     for (const [k, v] of Object.entries({ ...q, ...over })) if (v && v !== defaults[k]) u.set(k, v);
     if (n > 1) u.set("page", String(n));
-    return `/posts?${u.toString()}#grid`;
+    const qs = u.toString();
+    return `/app/${s}/posts${qs ? `?${qs}` : ""}#grid`;
   };
 
   return (
     <div className="page stack xp">
+      <PhaseTracker slug={slug} />
       {head}
       <section id="grid">
         {tabs}
         {rows.length ? (
           <>
             <PostSearch value={search} placeholder="hook, caption, handle, post id, date… &quot;exact phrase&quot;" count={words.length ? `${commas(inTab.length)} of ${commas(inTabAll)} in this tab match` : ""} />
-            <NicheFilters picks={picks} checks={tab === "held" ? [{ key: "media", label: "media downloaded" }] : []} values={{ ...q, app: slug ?? "" }} sort={sortPicks} range="date" keep={["app", "tab"]} anchor="grid" />
+            <NicheFilters picks={picks} checks={tab === "held" ? [{ key: "media", label: "media downloaded" }] : []} values={q} sort={sortPicks} range="date" keep={["tab"]} anchor="grid" />
             <p className="state hx__count">
               {q.handle ? <>@{q.handle} · <Link href={pageHref(1, { handle: "" })}>every handle</Link> · </> : null}
               {commas(slice.length)} of {commas(match.length)}{tab === "held" ? " · a tile plays in place; + opens the text" : " · the cover is not on disk; the text and the link are"}
@@ -135,7 +140,7 @@ export default async function PostsPage({ searchParams }: { searchParams: Promis
                         <div className="xcard__id">
                           <span className="xcard__brand">{r.b.fullName || r.b.name}</span>
                           {p.format === "slideshow" ? <span className="xcard__badge">carousel{p.slideCount ? ` · ${p.slideCount} images` : ""}</span> : null}
-                          <Link className="xcard__handle" href={`/posts?app=${s}${q.tab ? "&tab=unheld" : ""}&handle=${encodeURIComponent(p.handle)}`}>@{p.handle}</Link>
+                          <Link className="xcard__handle" href={`/app/${s}/posts?${q.tab ? "tab=unheld&" : ""}handle=${encodeURIComponent(p.handle)}`}>@{p.handle}</Link>
                           <span className="xcard__date">{p.date || "no date"}</span>
                         </div>
                         <p className="xcard__field"><span className="xcard__label">Views</span> {commas(p.views)} · {commas(p.likes)} likes · {commas(p.bookmarks)} saves · {commas(p.shares)} shares · {commas(p.comments)} comments</p>

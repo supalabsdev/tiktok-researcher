@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Ticker corpus={corpus} />
               </div>
               <Suspense fallback={<nav className="crumb" />}>
-                <Breadcrumb />
+                <Breadcrumb apps={apps} />
               </Suspense>
             </div>
           </ResearchRow>

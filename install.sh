@@ -251,12 +251,17 @@ ok "brain/ (read-only)"
 copy_once "apps/README.md"
 
 # Files an earlier version shipped and this one does not. Left in place, a retired skill
-# is still a skill the agent can pick up, so they go. Only ever paths we authored. None yet.
-RETIRED=""
+# is still a skill the agent can pick up, and a retired Atlas page is still a route, so they
+# go. Only ever paths we authored. One per line.
+RETIRED="atlas/app/atlas
+atlas/app/posts
+atlas/app/app/[slug]/canvas
+atlas/lib/canvas.ts"
 GONE=""
-for rel in $RETIRED; do
+while IFS= read -r rel; do
+  [ -n "$rel" ] || continue
   if [ -e "$DEST/$rel" ]; then rm -rf "$DEST/$rel"; GONE="${GONE:+$GONE, }$rel"; fi
-done
+done <<< "$RETIRED"
 [ -z "$GONE" ] || hm "removed retired: $GONE"
 
 for f in .env.example .gitignore requirements.txt requirements-video.txt; do copy_once "$f"; done

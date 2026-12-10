@@ -1,7 +1,7 @@
 /**
- * The canvas: the phases the workspace moves through, and the state of
+ * The Setup page: the phases the workspace moves through, and the state of
  * each, derived from the files on disk and nothing else. The Atlas never
- * records "done" in the log, so the canvas cannot lie: a phase is done when
+ * records "done" in the log, so the Setup page cannot lie: a phase is done when
  * its files exist and parse, in progress when some do, not started otherwise.
  *
  * The phases are 04-SYSTEM-DESIGN's, down to the niche: setup · the app ·
@@ -41,7 +41,7 @@ export type Phase = {
   at: number;
 };
 
-export type Canvas = { slug: string; app: App | null; phases: Phase[]; done: number; now: Phase | null; ask: string | null; nowSentence: string };
+export type Setup = { slug: string; app: App | null; phases: Phase[]; done: number; now: Phase | null; ask: string | null; nowSentence: string };
 
 export const PHASES: { key: PhaseKey; title: string; line: string }[] = [
   { key: "setup", title: "Setup", line: "The first question is your app. The kit checks the machine, and opens this page as soon as it knows your app’s name. No key is asked here." },
@@ -70,7 +70,7 @@ function findingsDate(dir: string): string | null {
   return dates.length ? dates[dates.length - 1] : null;
 }
 
-export function canvasOf(slug: string): Canvas {
+export function setupOf(slug: string): Setup {
   const app = getApp(slug);
   const dir = appDir(slug);
   const s = encodeURIComponent(slug);
@@ -133,7 +133,7 @@ export function canvasOf(slug: string): Canvas {
       : apps.length && !apps.every((a) => a.row.confirmed === "yes")
         ? "your yes on the list of competitor apps, in the conversation: the promoter search starts after it"
         : appsStarted && !appsDone ? "a yes on each step’s cost" : null,
-    page: { label: "Competitors", href: `/atlas?app=${s}` }, what: W.apps, at: newestIn(join(RESEARCH_DIR, slug)),
+    page: { label: "Competitors", href: `/app/${s}/competitors` }, what: W.apps, at: newestIn(join(RESEARCH_DIR, slug)),
   };
 
   /* ---- the niche */

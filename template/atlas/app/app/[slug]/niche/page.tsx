@@ -22,7 +22,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 
 import { getApp } from "@/lib/apps";
-import { canvasOf } from "@/lib/canvas";
+import { setupOf } from "@/lib/setup";
+import { PhaseTracker } from "@/components/factory/PhaseTracker";
 import { readAccountTable, readFindings, readPostTable, readValues, type FindingBlock } from "@/lib/findings";
 import { getNiche, listBatches, type BatchPost, type NichePost } from "@/lib/niche";
 import { markKey, markViewOf, inMarkView, readMarks, shownMark, type MarkEntry } from "@/lib/niche-marks";
@@ -185,7 +186,7 @@ export default async function NichePage({ params, searchParams }: { params: Prom
   if (!app) notFound();
   const one = (k: string, def = "") => { const v = sp[k]; return ((Array.isArray(v) ? v[0] : v) ?? def) || def; };
   const s = encodeURIComponent(slug);
-  const phase = canvasOf(slug).phases.find((p) => p.key === "niche")!;
+  const phase = setupOf(slug).phases.find((p) => p.key === "niche")!;
   const raw = app?.niche ?? "The niche";
   const nicheName = raw.charAt(0).toUpperCase() + raw.slice(1);
   const niche = getNiche(slug);
@@ -211,6 +212,7 @@ export default async function NichePage({ params, searchParams }: { params: Prom
   if (!niche && !batches.length && !findings) {
     return (
       <div className="page stack">
+        <PhaseTracker slug={slug} />
         <header className="prod__head"><div><h1 className="prod__title">{nicheName} <em>· the niche</em></h1><p className="prod__counts">Nothing read yet</p></div></header>
         {band}
         <Section title="The posts"><Room text="One tile per post, searched or from your own scroll: cover, handle, views, saves per view. The winners marked; your marks, Rule out and Study, in edit mode." small="fills at the niche" /></Section>
@@ -310,6 +312,7 @@ export default async function NichePage({ params, searchParams }: { params: Prom
 
   return (
     <div className="page stack">
+      <PhaseTracker slug={slug} />
       <header className="prod__head">
         <div>
           <h1 className="prod__title">{nicheName} <em>· the niche</em></h1>

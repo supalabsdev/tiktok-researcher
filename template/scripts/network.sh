@@ -9,7 +9,7 @@
 # list is theirs to approve before anything is spent on it.
 #
 # --free writes candidates.tsv from R1's searches alone, with no call and no key. Run it
-# for every confirmed app when R2 starts: the Atlas's flat view (/atlas?app=<project>)
+# for every confirmed app when R2 starts: the Atlas's flat view (/app/<project>/competitors)
 # lists every creator found at once, before the first R2 search.
 #
 # It starts from the creators R1 already found: every post in R1's searches that names

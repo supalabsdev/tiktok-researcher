@@ -1,6 +1,6 @@
 ---
 name: apps
-description: Stage R1 — find up to five apps in the niche that are promoting on TikTok. Keyword searches through Monid in rounds, with keyword expansion between rounds. At most about 44 cents a round of six keywords, often less. The Monid step (how Monid is used, its cost, the yes on a cap, then ./researcher key) comes right before the first search; while round 1 runs, ask the user which rival apps they already know and add them to the ledger and the next keywords. The Atlas stays on the app's canvas (/app/<project>/canvas): the phase 3 card, Competitor apps, fills one of its five slots per app found, with the app's icon and name. The stage ends with the user's yes on the app list, in chat.
+description: Stage R1 — find up to five apps in the niche that are promoting on TikTok. Keyword searches through Monid in rounds, with keyword expansion between rounds. At most about 44 cents a round of six keywords, often less. The Monid step (how Monid is used, its cost, the yes on a cap, then ./researcher key) comes right before the first search; while round 1 runs, ask the user which rival apps they already know and add them to the ledger and the next keywords. The Atlas stays on the app's Setup page (/app/<project>/setup): the phase 3 card, Competitor apps, fills one of its five slots per app found, with the app's icon and name. The stage ends with the user's yes on the app list, in chat.
 ---
 
 # Stage R1 — apps
@@ -19,7 +19,7 @@ after 3 pages (44 posts, 17 of the last six months) and "cat care" after 6 (113,
 Writes `research/<project>/searches/*.json`, then rebuilds three tables from every
 search ever run: `scan.tsv` (recurring terms), `handles.tsv` (one row per handle with
 its best post) and `searches.tsv` (the search log). While a round searches, it writes
-`research/<project>/searching.json`: the canvas's phase 3 card shows its empty
+`research/<project>/searching.json`: the Setup page's phase 3 card shows its empty
 slots searching. The search files are kept for R2 and shown nowhere in the Atlas.
 
 ## What this stage is for
@@ -110,15 +110,15 @@ When the user says yes and the check is green, record the cap:
 
     scripts/state.py cap <project> r1 <usd>
 
-**The Atlas stays on the app's canvas for this whole stage.** Do not open All Posts or
+**The Atlas stays on the app's Setup page for this whole stage.** Do not open All Posts or
 any other page. If the user left it, send it back once, right before round 1 starts:
 
-    scripts/atlas.sh --open "/app/<project>/canvas"
+    scripts/atlas.sh --open "/app/<project>/setup"
 
-On the canvas, the phase 3 card, Competitor apps, has five slots. While a round runs, the empty
+On the Setup page, the phase 3 card, Competitor apps, has five slots. While a round runs, the empty
 slots show a slow searching state; each slot fills with an app's icon and name when you
 add the app (§ Rounds, step 3). The searches' posts are saved for R2 and shown nowhere.
-Say so in one line: "Watch the Competitor apps card on the canvas: each app fills a slot
+Say so in one line: "Watch the Competitor apps card on the Setup page: each app fills a slot
 as I find it." Do it once, not per round.
 
 Then the rounds run without a yes each. `apps.sh` prints the R1 spend against the cap
@@ -178,7 +178,7 @@ carries the apps the user named while round 1 ran.
    a channel name, across **several handles**. One handle using a hashtag is an account,
    not an app. When a term looks like an app but you are not sure, open the best post's
    URL from `handles.tsv` and look. Add what you are sure of, and fetch its icon at once
-   (free, the App Store), so its slot on the canvas fills:
+   (free, the App Store), so its slot on the Setup page fills:
 
         scripts/state.py app <project> <app> "<evidence: N handles, hashtag #x, best post 1.2M>"
         scripts/state.py app-set <project> <app> round <n>
@@ -240,7 +240,7 @@ Wait for the answer. Then record it:
 An app the user removes: `scripts/state.py app-set <project> <app> note "removed by the
 user: <their words>"`, and leave it out of the confirmation. An app they add goes in as
 in § While round 1 runs, then into the confirmation. `network.sh` refuses an app that is
-not confirmed, before any call. The slots on the canvas show "confirmed".
+not confirmed, before any call. The slots on the Setup page show "confirmed".
 
 ## Finish
 

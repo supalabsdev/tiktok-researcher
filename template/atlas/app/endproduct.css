@@ -14,7 +14,7 @@
   .pbar__links { flex-basis: 100%; flex-wrap: wrap; gap: 10px 14px; }
 }
 
-/* A reading column for pages that are mostly prose (a handle, the canvas). */
+/* A reading column for pages that are mostly prose (a handle, the Setup page). */
 .column { max-width: 960px; }
 
 /* The head can carry one primary action at the right, like the decision rail. */
@@ -66,7 +66,7 @@
 .door.is-later:hover { border-color: var(--rule-2); background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(47, 34, 19, 0.035) 6px 12px); }
 .door.is-later .door__h { color: var(--ink-3); }
 
-/* The set-up, folded to one line on the home base. The canvas holds the detail. */
+/* The set-up, folded to one line on the home base. The Setup page holds the detail. */
 .setup {
   margin: 0;
   font-size: 13px;
@@ -76,7 +76,7 @@
 .setup a:hover { color: var(--ember-deep); }
 .setup .is-you { color: var(--ember-deep); font-weight: 600; }
 
-/* --------------------------------------------------------------- canvas */
+/* --------------------------------------------------------------- the Setup page */
 
 /* One card per stage, stacked. The number, the title and the state on one
    line; the sentence under; the tasks only where there are tasks; the detail
@@ -447,7 +447,7 @@
   .figures .read { grid-template-columns: 1fr; }
 }
 
-/* Pictures on the board and the canvas: a thumbnail of the first slide, or the stage's own picture. */
+/* Pictures on the board and the Setup page: a thumbnail of the first slide, or the stage's own picture. */
 .week__post--pic { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 8px; }
 .week__post--pic .week__state .state { overflow: visible; }
 .week__post--pic .week__state { flex-wrap: wrap; }
@@ -971,7 +971,7 @@ a.show__body:hover .show__topic { color: var(--ember-deep); }
   .track__t { font-size: 11px; }
 }
 
-/* round 7b: the tracker band is the door into the canvas */
+/* round 7b: the tracker band is the door into the Setup page */
 .track { transition: border-color 160ms ease, background-color 160ms ease; }
 .track:hover { border-color: var(--ink-4); background: rgba(255, 253, 245, 0.8); }
 .track__head h2 a { color: inherit; text-decoration: none; }
@@ -990,7 +990,7 @@ a.track__step:focus-visible { outline: 2px solid var(--ember); outline-offset: 2
 .filt__range input { border: 0; background: transparent; font: inherit; font-size: 12.5px; color: var(--ink); padding: 2px 4px; }
 .filt__sort { display: inline-flex; flex-wrap: wrap; gap: 8px; }
 
-/* The competitor slots in the phase 3 card of the canvas (components/factory/CompetitorSlots.tsx): five slots, each fills
+/* The competitor slots in the phase 3 card of the Setup page (components/factory/CompetitorSlots.tsx): five slots, each fills
    with an app's icon and name. While a round searches, the empty slots breathe, slowly; nothing moves. */
 .comp { padding: 14px 18px; border: 1px solid var(--rule-2); border-radius: 4px; background: rgba(255, 253, 245, 0.55); }
 .comp__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
@@ -1022,3 +1022,15 @@ a.track__step:focus-visible { outline: 2px solid var(--ember); outline-offset: 2
 .hx .plist__num small { font-size: 10.5px; color: var(--ink-4); }
 .hx tr.hx__rejected td { color: var(--ink-4); }
 .hx tr.hx__rejected b { font-weight: 500; }
+
+/* The phase tracker at the top of an app's pages (components/factory/PhaseTracker.tsx): one quiet row,
+   the phases and their state, a door into the Setup page. Gone once every phase is done. */
+.phasebar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 7px 12px; border: 1px solid var(--rule-2); border-radius: 4px; background: rgba(255, 253, 245, 0.55); font-size: 12.5px; line-height: 1.3; }
+.phasebar__lead { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+.phasebar__lead:hover { text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 3px; }
+.phasebar__row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.phasebar__step { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); text-decoration: none; }
+.phasebar__step.is-done { color: var(--ink-2); }
+.phasebar__step.is-now { color: var(--ink); font-weight: 600; }
+.phasebar__step:hover span { text-decoration: underline; text-decoration-color: var(--ember); text-underline-offset: 3px; }
+.phasebar__step:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 3px; }

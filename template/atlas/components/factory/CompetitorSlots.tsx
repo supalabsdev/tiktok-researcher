@@ -1,11 +1,11 @@
 /**
  * The competitor slots, inside the phase 3 card (Competitor apps) of the
- * canvas, /app/<slug>/canvas, in place of the card's thumbnail (R1). Five
+ * Setup page, /app/<slug>/setup, in place of the card's thumbnail (R1). Five
  * slots: each fills with an app's icon and store name as the search confirms
  * it (state.py app, then scripts/app-icon.sh). While a round runs
  * (research/<p>/searching.json), the empty slots show a slow searching
  * shimmer, so the step reads as alive without a page change. The search's
- * posts are kept on disk and shown nowhere: the Atlas stays on the canvas for
+ * posts are kept on disk and shown nowhere: the Atlas stays on the Setup page for
  * the whole step. The slots are keyed by place, so when the live Atlas
  * refreshes the page, nothing moves: a slot that fills takes its class and
  * fades in (app/endproduct.css, .comp__slot.is-filled).

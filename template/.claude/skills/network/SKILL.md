@@ -24,7 +24,7 @@ On the user's yes on the app list, in the same turn:
    `candidates.tsv`. It takes seconds for all apps.
 2. **Open the Atlas on its flat view:**
 
-        scripts/atlas.sh --open "/atlas?app=<project>#handles"
+        scripts/atlas.sh --open "/app/<project>/competitors#handles"
 
    The handles table lists every creator found, for every app, with the numbers the
    searches saw (followers, posts found, the top post) and the state: found, kept · to
@@ -63,7 +63,7 @@ waits for the other to finish and two calls never run together:
 
 **Short updates on both.** After each step of either, one or two lines in chat: the
 promoters (app, creators found, kept, spend) or the niche (keywords, posts, winners,
-spend). The Atlas stays on the flat view (`/atlas?app=<project>#handles`): a niche
+spend). The Atlas stays on the flat view (`/app/<project>/competitors#handles`): a niche
 update is chat only, because the niche page has nothing to show until the first small
 search is done. The niche page opens once, at the handoff (`niche-search` § Finish).
 After the handoff, send the Atlas back to the flat view at the next promoter update,
