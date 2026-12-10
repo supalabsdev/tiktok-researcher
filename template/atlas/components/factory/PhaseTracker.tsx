@@ -1,6 +1,7 @@
 /**
  * The phase tracker: one small row at the top of each page of an app (Niche,
- * All posts, Competitors) while the research phases are not all done. Each
+ * All posts, Competitors, and the Strategy page before it is written) while the
+ * five research phases are not all done; the strategy is the fifth. Each
  * phase shows in order with its state (lib/setup.ts, read from the files);
  * the row links to the Setup page, and each phase to its card there. When
  * every phase is done, the tracker is gone.

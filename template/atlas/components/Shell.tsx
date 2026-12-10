@@ -2,7 +2,7 @@
 
 /**
  * The one chrome of the TikTok Researcher: the wordmark, the workspace picker
- * and the three sections (Niche, All posts, Competitors), each at /app/<slug>/<page>. There is no Home tab. It sits on every route. The route decides which section is
+ * and the four sections (Strategy, Niche, All posts, Competitors), each at /app/<slug>/<page>. There is no Home tab. It sits on every route. The route decides which section is
  * current and which app is meant, so nothing hides in component memory.
  *
  * The research leaf pages (the orb, an app's front door, a dossier, a post,
@@ -29,6 +29,7 @@ export function slugOf(pathname: string, app: string | null, apps: ShellApp[]): 
 export function sections(slug: string | null) {
   const s = slug ? encodeURIComponent(slug) : null;
   return [
+    { key: "strategy", label: "Strategy", href: s ? `/app/${s}/strategy` : "/" },
     { key: "niche", label: "Niche", href: s ? `/app/${s}/niche` : "/" },
     { key: "posts", label: "All posts", href: s ? `/app/${s}/posts` : "/" },
     { key: "competitors", label: "Competitors", href: s ? `/app/${s}/competitors` : "/" },
@@ -36,6 +37,7 @@ export function sections(slug: string | null) {
 }
 
 export function currentSection(pathname: string): string | null {
+  if (/^\/app\/[^/]+\/strategy(\/|$)/.test(pathname)) return "strategy";
   if (/^\/app\/[^/]+\/niche/.test(pathname)) return "niche";
   if (/^\/app\/[^/]+\/posts(\/|$)/.test(pathname)) return "posts";
   if (/^\/app\/[^/]+\/competitors(\/|$)/.test(pathname) || RESEARCH_LEAF.test(pathname)) return "competitors";

@@ -4,19 +4,22 @@
  * records "done" in the log, so the Setup page cannot lie: a phase is done when
  * its files exist and parse, in progress when some do, not started otherwise.
  *
- * The phases are 04-SYSTEM-DESIGN's, down to the niche: setup · the app ·
- * competitor apps · the niche. The phases after the niche (account
- * architecture, handle identities, app fit and plan, production) are
- * ugckit's. The order is a guide, not a gate.
+ * The phases are 04-SYSTEM-DESIGN's, down to the strategy: setup · the app ·
+ * competitor apps · the niche · the strategy (apps/<slug>/STRATEGY.md, the
+ * research's end). The phases after it (account architecture, handle
+ * identities, app fit and plan, production) are ugckit's. The order is a
+ * guide, not a gate.
  */
 
 import { join } from "node:path";
 
 import { getApp, type App } from "./apps";
 import { ledgerApps, readLedger } from "./ledger";
+import { readStrategy } from "./strategy-file";
+import { hookCount } from "./strategy";
 import { appDir, ENV_FILE, exists, listDirs, listFiles, monidKeyIn, mtimeOf, newestIn, readJson, readText, RESEARCH_DIR, STATE_FILE } from "./root";
 
-export type PhaseKey = "setup" | "app" | "apps" | "niche";
+export type PhaseKey = "setup" | "app" | "apps" | "niche" | "strategy";
 export type PhaseState = "done" | "now" | "todo";
 
 export type Phase = {
@@ -48,6 +51,7 @@ export const PHASES: { key: PhaseKey; title: string; line: string }[] = [
   { key: "app", title: "The app", line: "The store listing, the website or the repository read: the niche phrase, the hero features, the store facts." },
   { key: "apps", title: "Competitor apps", line: "Your Monid key, asked for just before the first search. Then apps in the niche found, their networks harvested, each app's top posts read and torn down, and one read across all of them." },
   { key: "niche", title: "The niche", line: "The TikTok searches, then the posts you bring from your own scroll, read slide by slide. The findings written." },
+  { key: "strategy", title: "The strategy", line: "What works, what to make, how each post must look and where the app sits, chosen from the research and written in one short file. No cost." },
 ];
 
 const what = (slug: string): Record<PhaseKey, Phase["what"]> => ({
@@ -55,6 +59,7 @@ const what = (slug: string): Record<PhaseKey, Phase["what"]> => ({
   app: { you: "the website, the repository path or the App Store link", agent: `apps/${slug}/APP.md, product.json, icon.jpg`, shows: "" },
   apps: { you: "your Monid key, once, before the first search (./researcher key); a yes on the cost; your yes on the list of apps found; then your check of their promoters", agent: `the ledger, research/${slug}/…, one TEARDOWN.md per app, the cross-app findings`, shows: "the Competitors tab’s flat view while their promoters are found; All posts from the harvest on" },
   niche: { you: "up to ten post links, handles or screenshots from your own scroll", agent: "niche/searches/, niche/batches/<date>/, the findings learnings.md · anatomy.md · architecture.md", shows: "the niche page" },
+  strategy: { you: "nothing: the agent writes it right after the niche read", agent: `apps/${slug}/STRATEGY.md, HOOKS.tsv`, shows: "the Strategy page" },
 });
 
 const n = (v: number) => v.toLocaleString("en-US");
@@ -163,11 +168,31 @@ export function setupOf(slug: string): Setup {
     page: { label: "Niche", href: `/app/${s}/niche` }, what: W.niche, at: nicheAt,
   };
 
+  /* ---- the strategy */
+  const st = readStrategy(slug);
+  const sg = st?.strategy ?? null;
+  const strategyDone = !!sg && (sg.works.length > 0 || sg.formats.length > 0);
+  const hooksAt = mtimeOf(join(dir, "HOOKS.tsv"));
+  const strategyStarted = !!st || hooksAt > 0;
+  const sgFacts = sg ? [plural(sg.formats.length, "format"), plural(sg.topics.length, "topic"), plural(sg.angles.length, "angle"), plural(hookCount(sg), "hook")] : [];
+  const strategyPhase: Omit<Phase, "state" | "changedUpstream"> = {
+    key: "strategy", n: 5, title: PHASES[4].title, line: PHASES[4].line,
+    sentence: strategyDone
+      ? `What to make, how it must look, and where the app sits, chosen from the research${sg!.date ? `; written on ${sg!.date}` : ""}.`
+      : strategyStarted
+        ? "The hook bank is gathered. The strategy is being written from the research on disk."
+        : "The agent writes the strategy right after the niche read, from the research on disk. It costs nothing.",
+    facts: sgFacts,
+    ask: null,
+    page: { label: "Strategy", href: `/app/${s}/strategy` }, what: W.strategy, at: Math.max(st?.at ?? 0, hooksAt),
+  };
+
   const raw: { p: Omit<Phase, "state" | "changedUpstream">; done: boolean; started: boolean }[] = [
     { p: setup, done: setupDone, started: true },
     { p: appPhase, done: appDone, started: appStarted },
     { p: appsPhase, done: appsDone, started: appsStarted },
     { p: nichePhase, done: nicheDone, started: nicheStarted },
+    { p: strategyPhase, done: strategyDone, started: strategyStarted },
   ];
   /* Done from the files; in progress where some files exist; else the first phase not done is the one in progress. */
   let phases: Phase[] = raw.map(({ p, done, started }) => ({ ...p, state: done ? "done" : started ? "now" : "todo", changedUpstream: null }));

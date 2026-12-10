@@ -1,12 +1,13 @@
 /**
- * /app/<slug>/setup — the Setup page: the phases as cards, from setup down to the niche,
+ * /app/<slug>/setup — the Setup page: the phases as cards, from setup down to the strategy,
  * each in the state the files give it, with its facts, what the agent
  * asked for, and what fills it folded under. A pending act of yours is a
  * line, not a control. #phase-N opens the page at one card. The agent keeps
  * the Atlas here from the moment the app's name is known through the
  * competitor search (R1): the phase 3 card, Competitor apps, holds the five
  * competitor slots in place of a thumbnail, and they fill as the search
- * confirms each app.
+ * confirms each app. When all five phases are done, one line under the head
+ * leads to the strategy, the research's end.
  */
 
 import type { Metadata } from "next";
@@ -53,7 +54,9 @@ export default async function SetupPage({ params }: { params: Promise<{ slug: st
           <p className="prod__counts"><b>{setup.done} of {setup.phases.length}</b> phases done{setup.now ? ` · ${setup.now.title} in progress` : ""}</p>
         </div>
       </header>
-      <p className="lede lede--full">{setup.nowSentence}</p>
+      {setup.done === setup.phases.length
+        ? <p className="sg-lead">The research is done. <Link href={`/app/${encodeURIComponent(slug)}/strategy`}>Read the strategy</Link></p>
+        : <p className="lede lede--full">{setup.nowSentence}</p>}
       <ol className="stages">
         {setup.phases.map((p) => {
           const you = p.state === "now" && !!p.ask;

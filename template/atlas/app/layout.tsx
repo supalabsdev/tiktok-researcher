@@ -11,6 +11,7 @@ import "./endproduct.css";
 import "./niche.css";
 import "./factory.css";
 import "./platform.css";
+import "./strategy.css";
 import CommandBar from "@/components/CommandBar";
 import Live from "@/components/Live";
 import { Breadcrumb, RouteFlag, Ticker } from "@/components/Chrome";

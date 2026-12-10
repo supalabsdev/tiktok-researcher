@@ -4,10 +4,10 @@
  * source pick tells them apart), one row of pickers with the search box and
  * the sort at its right end, every pick a URL, the platform too when the
  * searches hold Instagram posts. Then the findings the agent wrote, the
- * verdict open and one fold per note, the post table, the parameter values
+ * verdict open and one fold per note, the post table
  * and the accounts. Before the phase starts the page shows the rooms; the
  * phase tracker at the top says where the research stands. The search box
- * (`search=`, lib/search.ts) narrows the grid and the three tables together,
+ * (`search=`, lib/search.ts) narrows the grid and the two tables together,
  * and stays with every other filter.
  *
  * The curation marks (lib/niche-marks.ts, apps/<slug>/niche/marks.json): in
@@ -24,7 +24,7 @@ import Link from "next/link";
 
 import { getApp } from "@/lib/apps";
 import { PhaseTracker } from "@/components/factory/PhaseTracker";
-import { readAccountTable, readFindings, readPostTable, readValues, type FindingBlock } from "@/lib/findings";
+import { readAccountTable, readFindings, readPostTable, type FindingBlock } from "@/lib/findings";
 import { getNiche, listBatches, type BatchPost, type NichePost } from "@/lib/niche";
 import { markKey, markViewOf, inMarkView, readMarks, shownMark, type MarkEntry } from "@/lib/niche-marks";
 import { markWins, overFloor, WIN_VIEWS, type Rated } from "@/lib/niche-win";
@@ -195,7 +195,6 @@ export default async function NichePage({ params, searchParams }: { params: Prom
   const scrolled = read.flatMap((b) => b.posts.filter((p) => p.slides.length || p.video)).filter((p) => !seen.has(p.id) && seen.add(p.id));
   const findings = readFindings(slug);
   const postTable = readPostTable(slug);
-  const values = readValues(slug);
   const accounts = readAccountTable(slug);
 
   if (!niche && !batches.length && !findings) {
@@ -229,7 +228,6 @@ export default async function NichePage({ params, searchParams }: { params: Prom
   const found = words.length ? tiles.filter((t) => matches(words, tileFields(t, t.rows.map((r) => r.kw), t.rows.map((r) => winLabel(r.win))))) : tiles;
   const rowsFound = (rows: string[][]) => (words.length ? rows.filter((r) => matches(words, r)) : rows);
   const postRows = postTable ? rowsFound(postTable.rows) : [];
-  const valueRows = rowsFound(values.map((v) => [v.layer, v.param, v.value, v.seen, v.evidence]));
   const accountRows = accounts ? rowsFound(accounts.rows) : [];
   const hits = (k: number) => (words.length ? ` · ${k} ${k === 1 ? "row matches" : "rows match"} ${quoted}` : "");
   const onIg = tiles.some((t) => t.platform === "instagram");
@@ -308,7 +306,7 @@ export default async function NichePage({ params, searchParams }: { params: Prom
         </div>
       </header>
 
-      {!tiles.length && (postTable || values.length || accounts) ? searchBox(false) : null}
+      {!tiles.length && (postTable || accounts) ? searchBox(false) : null}
 
       <section id="wins">
         <div className="section__head">
@@ -373,11 +371,6 @@ export default async function NichePage({ params, searchParams }: { params: Prom
                   <Anat head={postTable.head} rows={postRows} keys={["#", "Handle / post", "Persona", "Slides", "Hook shape", "Text density", "Keepable", "Product slot", "Last-slide ask", "Views", "Saves/view"]} lede="One row per post read, one column per part of the post: who posts, how many slides, the hook, how dense the text is, what the viewer keeps, where the product sits, what the last slide asks. Blank means the slides do not say." />
                 </Fold>
               ) : null}
-              {values.length ? (
-                <Fold id="values" open={words.length > 0 && valueRows.length > 0} title={`The values seen: ${values.length} across ${new Set(values.map((v) => v.param)).size} parameters${hits(valueRows.length)}`} gist={[...new Set(values.map((v) => v.value))].slice(0, 6).join(" · ")}>
-                  <Anat head={["Layer", "Parameter", "Value", "Seen in", "Evidence"]} rows={valueRows} lede="Every part of a post has a list of values seen so far, with where each was seen. A value stays on the list once it is seen; a new niche or a new batch adds to it." />
-                </Fold>
-              ) : null}
               {accounts ? (
                 <Fold id="accounts" open={words.length > 0 && accountRows.length > 0} title={`The accounts behind the posts${hits(accountRows.length)}`} gist={`${accounts.rows.length} accounts`}>
                   <Anat head={accounts.head} rows={accountRows} lede="One row per account behind the scrolled posts: how the handle is named, what the bio says, whether one persona holds, whether one format is locked, and what tier the account is." />
@@ -387,7 +380,7 @@ export default async function NichePage({ params, searchParams }: { params: Prom
           </>
         ) : (
           <>
-            <p className="lede lede--full">What the posts from your scroll teach, read slide by slide: the verdict, one note per pattern, the post table, the parameter values, the accounts behind the posts. Written by the agent into three files and shown here as they are.</p>
+            <p className="lede lede--full">What the posts from your scroll teach, read slide by slide: the verdict, one note per pattern, the post table, the accounts behind the posts. Written by the agent into three files and shown here as they are.</p>
             <Room text="The verdict, the notes, the post table." small="fills once the batch is read" n={2} />
           </>
         )}

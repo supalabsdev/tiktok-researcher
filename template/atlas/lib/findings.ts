@@ -6,8 +6,9 @@
  *   learnings.md     dated sections (`## YYYY-MM-DD — title`); the newest is
  *                    the read shown: a source line, then one block per bold
  *                    lead with its bullets; a "Confirms …" block is the verdict.
- *   anatomy.md       `## Post table`: one row per post read; and the value
- *                    tables (`| Value | Seen in | …`) under each parameter.
+ *   anatomy.md       `## Post table`: one row per post read. The value tables
+ *                    of older reads stay in the file and are not shown: the
+ *                    strategy's format designs say which values matter.
  *   architecture.md  `## Account table`: one row per account behind the posts.
  */
 
@@ -62,28 +63,6 @@ export function readPostTable(slug: string): Table | null {
   if (!sec) return null;
   const t = tableOf(sec);
   return t.head.length ? t : null;
-}
-
-/** Every parameter's values in anatomy.md: the layer, the parameter, the value, where it was seen, the evidence. */
-export function readValues(slug: string): { layer: string; param: string; value: string; seen: string; evidence: string }[] {
-  const text = readText(join(appDir(slug), "niche", "anatomy.md"));
-  if (!text) return [];
-  const out: { layer: string; param: string; value: string; seen: string; evidence: string }[] = [];
-  let layer = "", param = "";
-  const lines = text.split("\n");
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
-    if (/^##\s+Layer/.test(l)) layer = l.replace(/^##\s+/, "").split(/—|-/).pop()!.trim();
-    else if (/^###\s/.test(l)) param = l.replace(/^###\s+/, "").trim();
-    else if (/^\|\s*Value\s*\|/i.test(l)) {
-      let j = i;
-      while (j < lines.length && /^\|/.test(lines[j])) j++;
-      const t = tableOf(lines.slice(i, j).join("\n"));
-      for (const r of t.rows) if (r.length >= 2) out.push({ layer, param, value: r[0], seen: r[1] ?? "", evidence: r[2] ?? "" });
-      i = j - 1;
-    }
-  }
-  return out;
 }
 
 /** The account table of architecture.md. */

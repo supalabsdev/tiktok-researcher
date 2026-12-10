@@ -1,0 +1,121 @@
+/* The Strategy page (app/app/[slug]/strategy/page.tsx) and the Setup page's line that
+   leads to it: drawn from the approved mock, docs/mocks/strategy.html, with the Atlas
+   tokens. The frames are drawn from a format's fields, not from the posts. */
+
+.sg-when { margin: 6px 0 0; font-size: 13px; color: var(--ink-3); }
+.sg-when a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+
+.sg-short { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+.sg-short li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); font-size: 18px; line-height: 1.45; color: var(--ink); max-width: 64ch; }
+.sg-short li::before { content: counter(s); font-family: var(--font-instrument), var(--serif); font-style: italic; font-size: 22px; line-height: 1.1; color: var(--ember-deep); }
+
+.sg-sec { margin-top: 44px; }
+.prod__head + .sg-sec { margin-top: 0; }
+.sg-sec > .section__head h2 { font-size: 22px; }
+.sg-intro { margin: -4px 0 14px; font-size: 13.5px; color: var(--ink-3); max-width: 70ch; }
+
+.sg-card { padding: 16px 18px 14px; border: 1px solid var(--rule-2); border-radius: 4px; background: rgba(255, 253, 245, 0.55); }
+.sg-card + .sg-card { margin-top: 12px; }
+.sg-card__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: 17px; font-weight: 600; }
+.sg-job { font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ember-deep); }
+.sg-kind { font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+.sg-card dl { margin: 14px 0 0; border-top: 1px solid var(--rule); }
+.sg-card .packaging__row { grid-template-columns: 112px minmax(0, 1fr); padding: 7px 0; }
+.sg-card .packaging__row:last-child { border-bottom: 0; }
+.sg-card .packaging__row.is-cta dt { color: var(--ember-deep); }
+.sg-for { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.sg-for b { color: var(--ink); font-weight: 600; }
+
+/* the frames: the design drawn from its fields, across the card's full width */
+.sg-frames { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+@media (max-width: 560px) { .sg-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sg-frames figure { margin: 0; }
+.sg-frames figcaption { margin-top: 7px; font-size: 12px; line-height: 1.35; color: var(--ink-3); }
+.sg-frames figcaption b { font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fr { position: relative; aspect-ratio: 9 / 16; border-radius: 6px; overflow: hidden; border: 1px solid rgba(47, 34, 19, 0.28); }
+.fr .b { position: absolute; border-radius: 2px; }
+.b--ink { background: #241d13; } .b--green { background: #3f8f5a; } .b--soft { background: rgba(36, 29, 19, 0.38); }
+.b--white { background: #fff; box-shadow: 0 0 0 1.5px #111; } .b--cream { background: #fffbe8; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+.b--cap { background: #fff; box-shadow: 0 1px 0 #111; }
+.b--pill { border-radius: 99px; background: #3f8f5a; }
+.fr--drawn { background: #f3ead6; }
+.fr .cat { position: absolute; left: 50%; bottom: 8%; width: 44%; transform: translateX(-50%); }
+.fr--p1 { background: radial-gradient(ellipse 46% 30% at 52% 66%, #e9a35a 0 55%, transparent 57%), radial-gradient(circle at 42% 52%, #e9a35a 0 10%, transparent 11%), linear-gradient(180deg, #8d7b66 0 58%, #6e5d4b 58% 100%); }
+.fr--p2 { background: radial-gradient(ellipse 40% 26% at 46% 70%, #e9a35a 0 55%, transparent 57%), linear-gradient(180deg, #a89780 0 62%, #7d6c58 62% 100%); }
+.fr--p3 { background: radial-gradient(ellipse 34% 22% at 60% 60%, #e9a35a 0 55%, transparent 57%), linear-gradient(180deg, #6f6252 0 50%, #574a3c 50% 100%); }
+.fr--list { background: linear-gradient(180deg, #b9a487 0 100%); }
+.fr--list .made { position: absolute; left: 10%; right: 10%; top: 42%; bottom: 9%; border-radius: 3px; background: radial-gradient(circle at 30% 40%, #d26a4b 0 14%, transparent 15%), radial-gradient(circle at 66% 58%, #4f86a8 0 12%, transparent 13%), radial-gradient(ellipse 22% 14% at 50% 86%, #e9a35a 0 60%, transparent 62%), #e5d6bb; }
+.fr .appcard { position: absolute; left: 12%; right: 12%; top: 34%; bottom: 20%; border-radius: 8px; background: #fffdf5; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.fr .appcard .b { left: 12%; }
+/* a video keyframe: one person, chest-up, a bedroom corner */
+.fr--vid { background: radial-gradient(ellipse 60% 40% at 80% 12%, rgba(255, 214, 150, 0.55), transparent 70%), linear-gradient(180deg, #8a7563 0 60%, #6d5a4a 60% 100%); }
+.fr--vid .person { position: absolute; left: 50%; bottom: 0; width: 78%; transform: translateX(-50%); }
+.fr--vid .title { position: absolute; left: 8%; right: 8%; top: 7%; padding: 5% 6%; border-radius: 3px; background: #fff; }
+.fr--vid .title .b { position: static; display: block; height: 4px; margin: 3px 0; }
+.fr .ts { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.35); }
+.fr .ts i { display: block; height: 100%; background: #fff; }
+.fr .photo { position: absolute; right: 8%; top: 30%; width: 34%; aspect-ratio: 3 / 4; border-radius: 3px; border: 2px solid #fff; background: radial-gradient(ellipse 40% 30% at 50% 60%, #2b241c 0 55%, transparent 57%), #cdbb9f; }
+
+/* what works: one summary list, then the agree and differ line */
+.sg-works { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 80ch; }
+.sg-works li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.sg-works li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--ember); }
+.sg-works li.is-not::before { content: "✕"; width: auto; height: auto; border-radius: 0; background: none; top: 0; left: 2px; font-size: 13px; color: var(--ember-deep); }
+.sg-works li b { color: var(--ink); font-weight: 600; }
+.sg-works li .chip-post { margin-left: 4px; vertical-align: 1px; }
+.sg-meet { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--rule-2); font-size: 16px; line-height: 1.55; color: var(--ink); max-width: 80ch; }
+.sg-meet b { font-weight: 600; }
+
+/* proof chips: a post, its handle and its numbers; a chip opens the post */
+.sg-proof { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip-post { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 9px 3px; border: 1px solid var(--rule-2); border-radius: 999px; background: rgba(255, 253, 245, 0.6); font: 500 12px/1.4 var(--font-inter), var(--sans); color: var(--ink-2); text-decoration: none; font-variant-numeric: tabular-nums; cursor: pointer; }
+.chip-post:hover { border-color: var(--ember); color: var(--ink); }
+.chip-post:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.chip-post b { color: var(--ink); font-weight: 600; }
+.chip-post i { font-style: normal; color: var(--ink-3); }
+
+/* angles, topics, rules: one row each */
+.sg-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.sg-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.sg-rows__name { font-size: 15px; font-weight: 600; color: var(--ink); }
+.sg-rows__name .sg-job { margin-left: 8px; }
+.sg-rows__line { grid-column: 1; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 66ch; }
+.sg-rows__proof { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+@media (max-width: 640px) { .sg-rows > li { grid-template-columns: 1fr; } .sg-rows__proof { grid-column: 1; grid-row: auto; align-items: flex-start; } }
+.sg-avoid { margin: 12px 0 0; font-size: 13.5px; color: var(--ink-3); }
+.sg-avoid b { font-weight: 600; color: var(--ink-2); }
+
+/* the hooks */
+.sg-shape { margin: 18px 0 6px; }
+.sg-shape:first-of-type { margin-top: 4px; }
+.sg-hooks { list-style: none; margin: 0; padding: 0; }
+.sg-hooks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.sg-hook { font-size: 16px; line-height: 1.4; color: var(--ink); }
+.sg-hook::before { content: "“"; color: var(--ink-4); } .sg-hook::after { content: "”"; color: var(--ink-4); }
+.sg-bank { margin-top: 18px; }
+.sg-bank > summary { font-size: 13px; }
+.sg-bank ol { list-style: none; margin: 8px 0 0; padding: 0; columns: 1; }
+.sg-bank li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+.sg-bank li .v { font-variant-numeric: tabular-nums; color: var(--ink-3); text-align: right; }
+.sg-bank li .h { color: var(--ink-2); }
+.sg-bank li a { font-size: 12px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.sg-bank li a:hover { color: var(--ember-deep); }
+.sg-bank li .s { font-size: 11.5px; color: var(--ink-4); }
+.sg-bank .sg-note { margin: 10px 0 0; font-size: 12px; color: var(--ink-4); }
+
+.sg-place { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 66ch; }
+.sg-later { margin-top: 44px; }
+.sg-later > summary { font-size: 14px; }
+.sg-later h3 { margin: 14px 0 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.sg-later p { margin: 0; font-size: 13.5px; color: var(--ink-3); }
+.sg-end { margin: 40px 0 0; font-size: 12.5px; color: var(--ink-4); }
+.sg-end a { color: var(--ink-3); }
+
+/* the Setup page, all done: the line that leads to the strategy */
+.sg-lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--ember); border-radius: 4px; background: rgba(255, 253, 245, 0.55); font-size: 15px; color: var(--ink); }
+.sg-lead a { font-weight: 600; color: var(--ember-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+.chip-post.is-missing { border-style: dashed; color: var(--ink-4); cursor: default; }
+.sg-short li em, .sg-works li em { font-style: italic; }
+.sg-changed { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+.sg-changed li + li { margin-top: 4px; }

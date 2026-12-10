@@ -9,7 +9,7 @@
     "dev:fast": "next dev -p 3220",
     "build": "npm run index && next build",
     "start": "next start -p 3220",
-    "test": "node --test lib/monid-key.test.ts lib/niche-detail.test.ts lib/niche-marks.test.ts lib/niche-posts.test.ts lib/niche-win.test.ts lib/post-filters.test.ts lib/search.test.ts lib/text.test.ts"
+    "test": "node --test lib/monid-key.test.ts lib/niche-detail.test.ts lib/niche-marks.test.ts lib/niche-posts.test.ts lib/niche-win.test.ts lib/post-filters.test.ts lib/search.test.ts lib/strategy.test.ts lib/text.test.ts"
   },
   "dependencies": {
     "next": "15.5.4",
