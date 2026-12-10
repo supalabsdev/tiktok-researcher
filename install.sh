@@ -2,7 +2,7 @@
 # The TikTok Researcher installer — scaffolds a research workspace in the target folder.
 #
 #   ./install.sh [target-dir]                                    # from a clone
-#   curl -fsSL <raw-url>/install.sh | sh -s -- my-project        # standalone
+#   curl -fsSL -H "Authorization: Bearer $(gh auth token)" <raw-url>/install.sh | bash -s -- my-project
 #
 # Idempotent: re-running upgrades scripts and skills and never touches your .env,
 # your prompts or anything you have generated.
