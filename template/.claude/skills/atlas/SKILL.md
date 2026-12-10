@@ -1,12 +1,12 @@
 ---
 name: atlas
-description: Starts the Atlas on http://localhost:3210 and walks the user through it by URL. Three tabs, Atlas, Niche and All posts; under the Atlas tab, the orb, a page per app, account, post and thread, and the map; and each app's canvas, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
+description: Starts the Atlas on http://localhost:3210 and walks the user through it by URL. Three tabs, Competitors, Niche and All posts; under the Competitors tab, the orb, a page per app, account, post and thread, and the map; and each app's canvas, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
 ---
 
 # The Atlas
 
 The Atlas is the one interface of the researcher. It has three tabs, in this order:
-**Niche**, **All posts** and **Atlas**. There is no Home tab: `/` goes to the Atlas tab.
+**Niche**, **All posts** and **Competitors** (at `/atlas`). There is no Home tab: `/` goes to the Competitors tab.
 Each app also has its canvas, `/app/<slug>/canvas`: the phases as cards, one under the
 other, from setup down to the niche. It has no tab. The folder is `atlas/` and the command `researcher atlas`.
 
@@ -83,7 +83,7 @@ looking at in one sentence each.
 
 The three tabs:
 
-1. `http://localhost:3210/atlas?app=<slug>` — the Atlas tab:
+1. `http://localhost:3210/atlas?app=<slug>` — the Competitors tab:
    one card per torn-down app, then every handle the research holds, filterable and
    sortable (the flat view); `&view=orb` frames the orb.
 2. `/app/<slug>/niche` — the Niche tab: one explorer over the searched posts, the batches
@@ -93,7 +93,7 @@ The three tabs:
 3. `/posts?app=<slug>` — the All posts tab: every harvested post as a grid that plays in
    place; "held" and "not held"; `&media=1` keeps the posts with their media on disk.
 
-Under the Atlas tab, the research pages:
+Under the Competitors tab, the research pages:
 
 4. `/orb` — the sphere. One cluster per app; plate size is views. Drag to spin, click a
    plate to open that creator.

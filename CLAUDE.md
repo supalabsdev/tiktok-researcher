@@ -19,7 +19,7 @@ the posting and every video) stays in ugckit, which uses this repo for its resea
   - `scripts/` — the scripts the skills run. `monid.sh` holds every Monid and TikHub call
     and its fallback chain; `search_norm.py` writes one row format for every endpoint.
   - `atlas/` — the Next.js Atlas, carved out of ugckit's as it is. Three tabs only: Niche,
-    All posts, Atlas. No Home tab. The canvas (`/app/<slug>/canvas`) stays, with the
+    All posts, Competitors (at `/atlas`). No Home tab. The canvas (`/app/<slug>/canvas`) stays, with the
     phases down to the niche.
   - `brain/` — three read-only reference files, shipped as they are.
   - `researcher` — the workspace command (`./researcher key`, `./researcher atlas`, …).

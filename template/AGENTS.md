@@ -130,7 +130,7 @@ niche and the findings live in `apps/<slug>/` (see `apps/README.md`).
 
 **The Atlas is how the user sees the research.** `scripts/atlas.sh` (the `atlas` skill)
 serves it at http://localhost:3210. It has three tabs: **Niche**, **All posts** and
-**Atlas**; there is no Home tab. Under the Atlas tab are the orb and a page per app,
+**Competitors** (`/atlas`); there is no Home tab. Under the Competitors tab are the orb and a page per app,
 account, post and hook thread, read in place from `research/`. Each app also has its
 canvas (`/app/<slug>/canvas`): the phases as cards, from setup down to the niche.
 **Start it in setup**, right after the install checks, in the background, and open no
@@ -139,7 +139,7 @@ and open its canvas, http://localhost:3210/app/<slug>/canvas, so the user sees e
 fill in. It keeps running, and it is live: it watches `research/` and `apps/` and
 refreshes the open page as files land. Which page, when: the app's canvas for the whole
 competitor search (its phase 3 card, Competitor apps, fills one of five slots per app
-found); the Atlas tab's flat view (`/atlas?app=<project>#handles`) from
+found); the Competitors tab's flat view (`/atlas?app=<project>#handles`) from
 the user's yes on the app list, for the promoter search; the Niche tab once, with Edit
 marks on, when the first small niche search is done and ready for the user's cleanup
 (the `niche-search` skill, § Finish: the sample marks and the scroll links are asked

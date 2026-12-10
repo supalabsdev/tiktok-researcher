@@ -74,7 +74,7 @@ export function Breadcrumb() {
 
   const parts = pathname.split("/").filter(Boolean);
   const app = params.get("app");
-  const trail: { href: string; label: string }[] = [{ href: app ? `/atlas?app=${encodeURIComponent(app)}` : "/atlas", label: "Atlas" }];
+  const trail: { href: string; label: string }[] = [{ href: app ? `/atlas?app=${encodeURIComponent(app)}` : "/atlas", label: "Competitors" }];
 
   if (parts[0] === "orb") {
     const cluster = params.get("cluster");

@@ -31,7 +31,7 @@ export function sections(slug: string | null) {
   return [
     { key: "niche", label: "Niche", href: s ? `/app/${s}/niche` : "/" },
     { key: "posts", label: "All posts", href: s ? `/posts?app=${s}` : "/posts" },
-    { key: "atlas", label: "Atlas", href: s ? `/atlas?app=${s}` : "/atlas" },
+    { key: "atlas", label: "Competitors", href: s ? `/atlas?app=${s}` : "/atlas" },
   ];
 }
 

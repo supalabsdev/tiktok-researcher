@@ -28,7 +28,7 @@ import { LiveList } from "@/components/LiveList";
 import { NicheFilters, type Pick } from "@/components/factory/NicheFilters";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Atlas — TikTok Researcher" };
+export const metadata: Metadata = { title: "Competitors — TikTok Researcher" };
 
 type SP = Record<string, string | string[] | undefined>;
 type AppStore = { rating?: number; ratingCount?: string; revenue7d?: string; revenueNote?: string; downloads7d?: string; rank?: string | null; checked?: string; source?: string };
@@ -104,7 +104,7 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
   if (!brands.length && !waiting.length && !found.length) {
     return (
       <div className="page stack">
-        <header className="prod__head"><div><h1 className="prod__title">Atlas</h1><p className="prod__counts">{app ? "No app torn down yet" : "No app yet"}</p></div></header>
+        <header className="prod__head"><div><h1 className="prod__title">Competitors</h1><p className="prod__counts">{app ? "No app torn down yet" : "No app yet"}</p></div></header>
         <Section title="The apps"><Room text="One card per app torn down: the store facts, the network in numbers, the top posts." small="fills at competitor apps" /></Section>
         <Section title="The handles"><Room text="Every account the research holds, filterable and sortable." small="fills at competitor apps" n={1} /></Section>
       </div>
@@ -143,7 +143,7 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
     <div className="page stack">
       <header className="prod__head">
         <div>
-          <h1 className="prod__title">Atlas</h1>
+          <h1 className="prod__title">Competitors</h1>
           <p className="prod__counts">{!accounts.length ? <>No creator harvested yet · <b>{waiting.length + found.length}</b> {waiting.length + found.length === 1 ? "creator" : "creators"} found · <b>{waiting.length}</b> confirmed</> : <>{torn === brands.length ? <><b>{brands.length}</b> {brands.length === 1 ? "app" : "apps"} torn down</> : <><b>{torn} of {brands.length}</b> apps torn down</>} · <b>{accounts.length}</b> handles scraped of <b>{known}</b> known · <b>{commas(posts)}</b> posts · <b>{views(tv)}</b> views{first ? <> · {ym(first)} → {ym(last)}</> : null}</>}</p>
         </div>
         <div className="settoggle" aria-label="View">

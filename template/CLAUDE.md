@@ -21,7 +21,7 @@ The research ends at the niche read. The account set, the handles, the plan, pro
 and video belong to the content factory, ugckit. Do not start them here.
 
 `atlas` is not a stage: it shows the user the work, in a browser. It has three tabs,
-Niche, All posts and Atlas, and no Home tab; each app also has its canvas
+Niche, All posts and Competitors, and no Home tab; each app also has its canvas
 (`/app/<slug>/canvas`), the phases as cards down to the niche. Start its server in setup,
 right after the install checks, and open no page yet. As soon as the app's name is known,
 make the app's workspace and open its canvas (`/app/<slug>/canvas`), in the same turn. It
@@ -35,7 +35,7 @@ with Edit marks on, when the first small niche search is ready for the user's cl
 If this is a fresh checkout, start with the `setup` skill. The app comes first: your
 first message asks about the user's app (the repo, the App Store link or the website);
 in the same turn you check the tools and the brain and start the Atlas server. When the
-answer names the app, you open its Atlas tab in that turn. The Monid key is asked for
+answer names the app, you open its Competitors tab in that turn. The Monid key is asked for
 later, right before the first search (the `apps` skill: first how Monid is used, what it
 costs, and that it is spent only with their yes on a cap; then `./researcher key`). While
 that first search runs, ask which competitor apps they already know. The user confirms

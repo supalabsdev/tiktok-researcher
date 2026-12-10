@@ -27,7 +27,7 @@ The key moments. Do not skip any of them:
   search, never earlier.
 - Run long searches in the background and keep talking to me while they run.
 - Get my yes on the list of competitor apps before you search for their promoters.
-- At each step, send the Atlas to the page that shows that step: the canvas, Atlas, Niche or All posts.
+- At each step, send the Atlas to the page that shows that step: the canvas, Competitors, Niche or All posts.
 
 How to treat me while you do this:
 - Assume I have never used a terminal. Give me ONE command at a time, written out
@@ -105,7 +105,7 @@ cost and waits for your yes. A round costs a few cents.
    read (`niche-search`, `niche-hunt`, `niche-fetch`, `niche-curate`, `niche-read`).
 
 The work shows in the Atlas: each app's canvas (the phases as cards, down to the niche)
-and three tabs, Niche, All posts and Atlas. To open it again
+and three tabs, Niche, All posts and Competitors. To open it again
 later, run `./researcher atlas`. The research ends at the niche read. The content factory
 is in ugckit.
 
@@ -120,7 +120,7 @@ your niche. An AI agent (Claude Code or Codex) runs every step; you answer its q
 and give a yes before each spend. The searches run through Monid, with TikHub and other
 fallback endpoints, and cost cents.
 
-The Atlas shows the work in your browser, in three tabs: Niche, All posts and Atlas.
+The Atlas shows the work in your browser, in three tabs: Niche, All posts and Competitors.
 
 ## What it covers
 
