@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# The install test: install.sh into a temporary folder, then check the workspace it made.
+# Free: no network except the Atlas packages (npm), and no Monid call.
+#
+#   tests/install/run.sh            # skips the Atlas packages (SKIP_NPM=1 is the default)
+#   SKIP_NPM=0 tests/install/run.sh # installs them too (a minute or two)
+#
+# Exit 1 when any expectation fails.
+set -uo pipefail
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+W="$(mktemp -d)/ws"
+trap 'rm -rf "$(dirname "$W")"' EXIT
+PASS=0; FAIL=0
+expect() { if eval "$2"; then echo "ok   $1"; PASS=$((PASS+1)); else echo "FAIL $1"; FAIL=$((FAIL+1)); fi; }
+
+if [ "${SKIP_NPM:-1}" = 1 ]; then
+  # A PATH without npm: the installer says the packages come at the first atlas run.
+  NONPM="$(mktemp -d)"; for t in ffmpeg ffprobe curl git python3 node monid; do p="$(command -v $t)" && ln -s "$p" "$NONPM/$t"; done
+  PATH="$NONPM:/usr/bin:/bin" bash "$REPO/install.sh" "$W" > "$W.log" 2>&1; rc=$?; rm -rf "$NONPM"
+else
+  bash "$REPO/install.sh" "$W" > "$W.log" 2>&1; rc=$?
+fi
+expect "install.sh exits 0" '[ "$rc" = 0 ]'
+expect "the contract and the command" '[ -f "$W/AGENTS.md" ] && [ -f "$W/CLAUDE.md" ] && [ -x "$W/researcher" ]'
+expect "the 13 research skills, no other" '[ "$(ls "$W/.claude/skills" | sort | tr "\n" " ")" = "apps apps-learnings atlas harvest network niche-curate niche-fetch niche-hunt niche-read niche-search product setup teardown " ]'
+expect "Codex sees the same skills" '[ -L "$W/.agents/skills" ]'
+expect "the brain: three files, read-only" '[ "$(ls "$W/brain" | grep -c "\.md$")" = 4 ] && [ ! -w "$W/brain/SLIDESHOW-ANATOMY.md" ]'
+expect "no factory script" '! ls "$W/scripts" | grep -qE "supagen|images|posting|render|hashtag|codex|library" && [ ! -d "$W/scripts/character" ] && [ ! -d "$W/scripts/reference" ]'
+expect "no factory page in the Atlas" '[ ! -d "$W/atlas/app/production" ] && [ ! -d "$W/atlas/app/reactions" ] && [ ! -d "$W/atlas/app/app/[slug]/canvas" ]'
+expect "the Atlas rule files, no built index" '[ -f "$W/atlas/data/hook-rules.json" ] && [ ! -f "$W/atlas/data/index.json" ]'
+expect "an empty .env from the example" '[ -f "$W/.env" ] && grep -q "^MONID_API_KEY=$" "$W/.env"'
+expect "a .venv" '[ -x "$W/.venv/bin/python3" ]'
+expect "the doctor passes with no key" '"$W/researcher" doctor --quiet'
+expect "state init works" '"$W/researcher" state init demo >/dev/null && "$W/researcher" state show demo >/dev/null'
+expect "a search with no key stops before any call" '! (cd "$W" && env -u MONID_API_KEY ./researcher apps demo "demo app" >/dev/null 2>&1)'
+echo "upgrade" >> "$W/.claude/skills/apps/SKILL.md"
+bash "$REPO/install.sh" "$W" > "$W.log2" 2>&1; rc=$?
+expect "a second install (the upgrade) exits 0" '[ "$rc" = 0 ]'
+expect "the upgrade keeps a file the user changed" '[ "$(tail -1 "$W/.claude/skills/apps/SKILL.md")" = upgrade ]'
+echo; echo "$PASS/$((PASS+FAIL)) passed"
+[ "$FAIL" = 0 ]
