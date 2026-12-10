@@ -40,7 +40,7 @@ the agent to choose. The whole file stays under 150 lines and about 10 KB.
 
 | # | Section | Limit | Each item holds |
 |---|---|---|---|
-| 1 | **What works** | exactly 2 takes, at most 35 words each | one take **from the competitor apps** and one **from the niche**: what wins there, with one number and its source |
+| 1 | **What works** | 2 sides, then 2 closing lines; one screen at most | for each side, **from the competitor apps** and **from the niche**: the point (one sentence, at most 15 words), then 3 to 5 evidence lines (at most 30 words each, each with its number and its proof, and at least one line on what does not work), then its source; then **They agree** and **They differ**, one line each |
 | 2 | **In three lines** | exactly 3 lines, at most 30 words each | the three decisions, in plain words |
 | 3 | **Formats** | 2 to 4, slideshows and videos | a name; its kind (slideshow or video); its job (reach, saves, or both); **the frames** and **the design** in fixed fields; 2 or 3 proof posts; one line on how the app uses it |
 | 4 | **Topics** | 4 to 6, plus one **Avoid** line (at most 5 topics) | a name; its job; 1 proof post |
@@ -51,11 +51,15 @@ the agent to choose. The whole file stays under 150 lines and about 10 KB.
 | 9 | **Later** | at most 3 post picks, at most 5 reaction candidates | the post key and one line. For the content factory; folded on the page |
 | 10 | **Changed** | at most 3 lines, only on a rewrite | what changed since the last strategy, and why |
 
-**What works** comes first because it is the "why" under the three decisions: the
-competitor take says what the app accounts do that reaches; the niche take says what
-wins with the audience. Each take names its source (the teardowns, or the batches read).
-The first sentence of a take is its point: short, and readable alone. The page sets it
-in bold.
+**What works** comes first because it is the "why" under the three decisions, and it
+must brief the user well enough to act on. The competitor side says how the app
+accounts reach: what the accounts do, their count, cadence and shape. The niche side
+says what wins with the audience: what the top posts share, what gets views, what gets
+saves or shares. Each side states its point first, readable alone, then 3 to 5 evidence
+lines. Each line holds its number and links its proof: a post key (`tiktok:<id>`) for a
+post, or `app:<slug>` for a competitor app's teardown. At least one line on each side
+says what does **not** work; it starts with `Not:`. The section ends with where the two
+sides agree and where they differ, one line each.
 
 **The design of a format** is what makes a strategy usable: the post as it must look.
 A format is a **slideshow** or a **video**, and each kind has its own fixed fields, one
@@ -108,10 +112,21 @@ bold-led lines, no free tables. A post is always named by its key, `tiktok:<id>`
 Written 2026-12-10 from 71 niche posts in 30 batches and 5 competitor apps.
 
 ## What works
-**From the competitor apps:** the reach sits on persona accounts, one face each, …
-Source: the teardowns of jobstep, potto, roamy, stronger, umax
-**From the niche:** one cat and one behavior, read as a verdict on the owner, …
-Source: 71 posts in 30 batches
+### From the competitor apps
+**The reach sits on persona accounts: one face each, a few posts a day.**
+- Roamy's 16 personas made 23.8M views on 774 posts; the top persona holds 29.7% of it. app:roamy
+- A brand handle with a format of its own wins: Stronger's 5 brand handles hold 60.6% of its reach. app:stronger
+- Not: a brand handle that plays a persona: @strongerwithlinda, 24,869 views in a 228M-view network. app:stronger
+- …
+Source: 5 teardowns: jobstep, potto, roamy, stronger, umax · 110 accounts, 4,832 posts
+### From the niche
+**One cat and one habit, read as a verdict on the owner.**
+- The top slideshows are owner confessions: the same line on two accounts a day apart. tiktok:7648424634030771477 tiktok:7648638581749206294
+- Not: an app slide in an advice deck gets the lowest saves of its batch, 0.53 to 0.88%. tiktok:7657658973415410977 tiktok:7660605513754823968
+- …
+Source: 71 posts in 30 batches · 20 videos in the talking-head study
+**They agree:** one face or one cat, the same shape again and again, wins on both sides.
+**They differ:** none of the five apps posts in the cat niche: they teach how to run the accounts, the niche teaches what to post.
 
 ## In three lines
 - Lead with what your cat's habits say about *you*: those posts are shared, not only saved.
@@ -158,7 +173,7 @@ row, not typed into the strategy. The agent decides; the files prove.
 
 | Section | Read from | Chosen by |
 |---|---|---|
-| What works | from the competitor apps: the `competitor apps` section of the findings (`apps-learnings`) and the teardowns (`research/<slug>/<app>/TEARDOWN.md`); from the niche: the batch tables and the Niche tab's winners | the one pattern with the most reach behind it on each side, with its number |
+| What works | from the competitor apps: the `competitor apps` section of the findings (`apps-learnings`) and the teardowns (`research/<slug>/<app>/TEARDOWN.md`); from the niche: the batch tables and the Niche tab's winners | on each side, the pattern with the most reach behind it as the point; the lines are the numbers that prove it, and the clearest failure. Agree and differ: the agent, after both sides |
 | In three lines | the sections below | the agent, after it writes them |
 | Formats | the niche post tables (`batches/<date>/BATCH.md`, the `Kind` and format tag columns); the per-post notes (picture, text, slides; for a video, the beats with their times, the camera and the transcript's first and last lines); the competitor teardowns, § formats (`research/<slug>/<app>/TEARDOWN.md`) | formats seen on 2 or more handles with winners; the design fields from the per-post notes of their best posts; the CTA from what the winners ask for, on the last slide, in the caption or in the voice |
 | Topics | the BATCH.md topic tag; the user's Study marks (`niche/marks.json`); `niche/CLEANUP.md` for **Avoid** | topics of winner posts; a topic only of Rule-out posts goes to Avoid |
@@ -211,12 +226,16 @@ fold goes in the Atlas change.
 at a time.
 
 - **The head**: "Strategy" and one line: what it was written from, and when.
-- **What works**: a full section, with a heading like every other section. The two takes
-  sit side by side in two cards, "From the competitor apps" and "From the niche", in body
-  text as large as the three lines. Each take starts with its point in bold, so it reads
-  at a glance; its source is in small type below it. On a narrow screen the cards stack.
+- **What works**: a full section, with a heading like every other section, and no boxes.
+  Two columns, "From the competitor apps" and "From the niche". Each column has its point
+  in bold, large type, then its evidence lines in body text. Each line ends with its
+  proof as a small chip: a post chip (handle, views, saves or shares) opens the post; an
+  app chip opens that app on the Competitors tab. A `Not:` line is marked with a small
+  ✕. The source is in small type under the column. Under both columns, after a rule:
+  **They agree** and **They differ**, one line each. The whole section fits one screen.
+  On a narrow screen the columns stack.
 - **In three lines**: the three decisions, numbered, in large type, under their own
-  heading. With What works, the only thing above the fold besides the head.
+  heading, right under What works.
 - **Formats**: one card each, with its kind (slideshow or video) and its job. The frames
   come first, across the full width of the card: 5 slides, or 5 video keyframes with their
   times, each with a short label. The fields come below the frames, one row each, and
