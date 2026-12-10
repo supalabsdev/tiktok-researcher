@@ -1,5 +1,6 @@
 /**
- * The competitor slots, at the top of the Atlas tab, /atlas?app=<slug> (R1). Five
+ * The competitor slots, inside the phase 3 card (Competitor apps) of the
+ * canvas, /app/<slug>/canvas, in place of the card's thumbnail (R1). Five
  * slots: each fills with an app's icon and store name as the search confirms
  * it (state.py app, then scripts/app-icon.sh). While a round runs
  * (research/<p>/searching.json), the empty slots show a slow searching

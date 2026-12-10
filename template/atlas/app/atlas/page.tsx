@@ -9,11 +9,7 @@
  * candidates.tsv and the ledger, read live (lib/competitors.ts). They sit in
  * the same handles table with the numbers the searches saw (followers, posts
  * found, the top post) and their state (found, kept, confirmed: to harvest,
- * rejected); the handle opens the TikTok profile. Above them, the five
- * competitor slots of R1 (components/factory/CompetitorSlots.tsx): the agent
- * opens this tab as soon as the app's name is known and keeps it here through
- * the competitor search; each slot fills as an app is confirmed. There is no
- * canvas and no home page. The agent opens the flat view
+ * rejected); the handle opens the TikTok profile. The agent opens this view
  * when R2 starts, after a free run fills the table with the creators R1
  * already found. When a creator's harvest lands, its row fills in place (the
  * same key). A new creator joins the list's end with a short fade
@@ -26,14 +22,13 @@ import Link from "next/link";
 
 import { defaultApp, getApp } from "@/lib/apps";
 import { canvasOf } from "@/lib/canvas";
-import { competitorSlots, evidenceOf, promotersFound } from "@/lib/competitors";
+import { evidenceOf, promotersFound } from "@/lib/competitors";
 import { brandsOf, commas, views, type Account, type Brand } from "@/lib/data";
 import { ledgerApps } from "@/lib/ledger";
 import { Face, Room, Section } from "@/components/factory/Bits";
 import { LiveList } from "@/components/LiveList";
 import { NicheFilters, type Pick } from "@/components/factory/NicheFilters";
 import { StateBand } from "@/components/factory/StateBand";
-import { CompetitorSlots } from "@/components/factory/CompetitorSlots";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Atlas — TikTok Researcher" };
@@ -90,7 +85,6 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
   const brands = slug ? brandsOf(slug) : [];
   const view = one("view", "flat") === "orb" ? "orb" : "flat";
   const phase = slug ? canvasOf(slug).phases.find((p) => p.key === "apps") ?? null : null;
-  const slots = app && slug ? <Section title="The competitor apps" small="up to five, found by the competitor app search"><CompetitorSlots c={competitorSlots(slug)} /></Section> : null;
 
   const base = (patch: Record<string, string | null>) => {
     const u = new URLSearchParams();
@@ -118,7 +112,6 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
         {phase ? (
           <StateBand state={phase.state === "done" ? "done" : phase.state} text="The competitor apps phase fills this page: the apps in the niche found from the niche phrase, their networks harvested, one teardown each, then one read across all of them. Every claim one click from the post that proves it." ask={phase.ask ?? (phase.state === "todo" ? "nothing yet; the phase starts once the app is read" : null)} phase="phase 3 · competitor apps" />
         ) : null}
-        {slots}
         <Section title="The apps"><Room text="One card per app torn down: the store facts, the network in numbers, the top posts." small="fills at competitor apps" /></Section>
         <Section title="The handles"><Room text="Every account the research holds, filterable and sortable." small="fills at competitor apps" n={1} /></Section>
       </div>
@@ -174,8 +167,7 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
         </section>
       ) : (
         <section className="rview" aria-label="The flat view">
-          {slots}
-          <Section title="The apps" small="a card opens the app’s home">
+          <Section title="The apps" small="a card opens the app’s home" link={{ href: `/app/${s}/canvas#phase-3`, label: "Phase 3 on the canvas" }}>
             {brands.length ? <ul className="strip strip--apps">{brands.map((b) => <AppCard key={b.id} b={b} />)}</ul> : <Room text="One card per app torn down: the store facts, the network in numbers, the top posts." small="fills at the harvest" />}
           </Section>
           <Section id="handles" title="The handles" small="every account the Atlas holds · a row opens the account" link={{ href: `/posts?app=${s}`, label: "All posts" }}>

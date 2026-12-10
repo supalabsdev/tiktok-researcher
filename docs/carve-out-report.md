@@ -14,8 +14,8 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
 - Tests: `tests/run-all.sh`. On 2026-12-10, all pass: niche marks 12/12, install 15/15,
   Atlas libraries 56/56, the type check, and `next build` (15 routes).
 - A live run of the installed Atlas: `/` goes to `/atlas`; the Atlas tab, the orb, All
-  posts, the Niche tab and the map answer 200; the canvas, the home base, the studio,
-  strategy and reactions answer 404. `./researcher atlas --open` works.
+  posts, the Niche tab and the map answer 200; the home base, the studio,
+  strategy and reactions answer 404. (Since the correction below, the canvas answers 200.) `./researcher atlas --open` works.
 - Money: no paid search ran. Each paid script ran with no key and stopped before any
   call. Spend: $0.00.
 
@@ -23,7 +23,7 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
 
 | Part | Kept | Notes |
 |---|---|---|
-| Skills | `setup`, `product`, `apps`, `network`, `harvest`, `teardown`, `apps-learnings`, `niche-search`, `niche-hunt`, `niche-fetch`, `niche-curate`, `niche-read`, `atlas` (13 of 42) | Trimmed to the research. The Atlas tab replaces the canvas. |
+| Skills | `setup`, `product`, `apps`, `network`, `harvest`, `teardown`, `apps-learnings`, `niche-search`, `niche-hunt`, `niche-fetch`, `niche-curate`, `niche-read`, `atlas` (13 of 42) | Trimmed to the research. They open the canvas as ugckit does. |
 | Scripts | `apps.sh`, `network.sh`, `harvest.sh`, `teardown.sh`, `monid.sh`, `search_norm.py`, `research_rows.py`, `niche-search.sh`, `niche-import.sh`, `niche-fetch.sh`, `niche-raw.py`, `niche-stats.py`, `niche-marks.py`, `product-facts.sh`, `app-icon.sh`, `state.py`, `doctor.py`, `setkey.py`, `atlas.sh`, `lib/post-media.sh` | `doctor.py`, `setkey.py` and `state.py` lost their video, Supagen, Codex and Post Bridge parts. |
 | Monid and TikHub endpoints | Every chain of steps 5 to 20, in the flow doc's order | The post search (TikHub video search → ScrapeCreators → apidojo); the Photo tab (TikHub → AnyAPI); the general search (TikHub → ScrapeCreators top); the account search (EveryInfra → AnyAPI → ScrapeCreators); the bios (LiteScrape → Crawl4AI → AnyAPI); the comments (scraptik first in R2, then TikHub → ScrapeCreators → AnyAPI); a creator's posts (popular: apidojo → ScrapeCreators → TikHub; latest: apidojo → TikHub → ScrapeCreators); one post with fresh links (LiteScrape → ScrapeCreators); the Monid lock, the run recovery and the wallet check. |
 | Brain | `learnings-slideshows.md`, `SLIDESHOW-ANATOMY.md`, `ACCOUNT-ARCHITECTURE.md`, `README.md` | The three files `apps-learnings` and `niche-read` read. |
@@ -47,7 +47,7 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
 - **Brain:** `VIDEO-ANATOMY.md`, `video-patterns.json`, `learnings-video.md`.
 - **Docs:** `docs/character/`, `character-model-known.md`, `instagram.md`,
   `product-screens.example.md`, `reading.example.json`.
-- **Atlas:** the Home tab and the root workspace page, the canvas, the Studio, Handles,
+- **Atlas:** the Home tab and the root workspace page, phases 5 to 8 of the canvas, the Studio, Handles,
   Strategy and Reactions tabs and their pages, the production and reaction APIs, "Our
   posts" in All posts, the reaction control on the post pages, and the libraries,
   components and tests that only they used (production, video, Post Bridge, outcome,
@@ -61,9 +61,12 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
 
 ## Changes beyond cutting
 
-1. **The canvas is gone.** It belonged to the Home section. Its competitor slots now sit
-   at the top of the Atlas tab, and setup, `product` and `apps` open
-   `/atlas?app=<slug>` where the flow doc opens `/app/<slug>/canvas` (steps 3 to 7).
+1. **The canvas stays, cut to phases 1 to 4.** (Corrected on 2026-12-10: the first cut
+   removed the canvas and put its competitor slots at the top of the Atlas tab. That
+   was a redesign, and it was reverted.) The canvas is at `/app/<slug>/canvas`, as in
+   ugckit, with no tab in the nav. The Atlas tab is ugckit's again, with its link
+   "Phase 3 on the canvas". Setup, `product` and `apps` open the canvas, as the flow doc
+   says (steps 3 to 7).
 2. **The command is `./researcher`,** not `./ugckit`. The install files are
    `.researcher-version`, `.researcher-manifest` and `.researcher-backup/`. The Monid CLI
    key label is `tiktok-researcher`. The Atlas wordmark says "TikTok Researcher". The tab
@@ -81,9 +84,8 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
 
 ## Open decisions for the user
 
-1. **The canvas.** Is the Atlas tab the right home for the competitor slots and the
-   state band in steps 3 to 7? The other way is to keep the canvas page with four phase
-   cards and no tab.
+1. **The canvas.** Decided: the canvas stays as in ugckit, with the four research phases
+   and no tab.
 2. **The names.** Is `./researcher` the right command name, and "TikTok Researcher" the
    right wordmark?
 3. **How ugckit uses this repo.** Options: (a) ugckit's installer runs this repo's
@@ -94,8 +96,7 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
 4. **The Atlas in ugckit.** ugckit needs its Home, Studio, Handles, Strategy and
    Reactions tabs back. Should ugckit keep its own full Atlas, or add its tabs to this
    one?
-5. **The flow doc.** Step 1's install command (the ugckit clone) and the canvas lines of
-   steps 3 to 7 differ here. Should the flow doc get a research-only version?
+5. **The flow doc.** Step 1's install command (the ugckit clone) differs here. Should the flow doc get a research-only version?
 6. **The remote install path.** `curl … | sh` and `./researcher update` fetch
    `github.com/supalabsdev/tiktok-researcher`, branch `main`. They work only after a
    push. Nothing was pushed. Push when you approve.

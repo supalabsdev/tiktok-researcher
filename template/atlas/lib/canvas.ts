@@ -1,13 +1,13 @@
 /**
- * The research phases: the four phases the workspace moves through, and the state of
+ * The canvas: the phases the workspace moves through, and the state of
  * each, derived from the files on disk and nothing else. The Atlas never
  * records "done" in the log, so the canvas cannot lie: a phase is done when
  * its files exist and parse, in progress when some do, not started otherwise.
  *
- * The phases are the research's: setup · the app · competitor apps · the
- * niche. The content factory (ugckit) adds its own phases after these. There
- * is no canvas page: the Atlas tab shows the competitor apps phase, the Niche
- * tab the niche phase. The order is a guide, not a gate.
+ * The phases are 04-SYSTEM-DESIGN's, down to the niche: setup · the app ·
+ * competitor apps · the niche. The phases after the niche (account
+ * architecture, handle identities, app fit and plan, production) are
+ * ugckit's. The order is a guide, not a gate.
  */
 
 import { join } from "node:path";
@@ -44,16 +44,16 @@ export type Phase = {
 export type Canvas = { slug: string; app: App | null; phases: Phase[]; done: number; now: Phase | null; ask: string | null; nowSentence: string };
 
 export const PHASES: { key: PhaseKey; title: string; line: string }[] = [
-  { key: "setup", title: "Setup", line: "The first question is your app. The researcher checks the machine, and opens the Atlas as soon as it knows your app’s name. No key is asked here." },
+  { key: "setup", title: "Setup", line: "The first question is your app. The kit checks the machine, and opens this page as soon as it knows your app’s name. No key is asked here." },
   { key: "app", title: "The app", line: "The store listing, the website or the repository read: the niche phrase, the hero features, the store facts." },
   { key: "apps", title: "Competitor apps", line: "Your Monid key, asked for just before the first search. Then apps in the niche found, their networks harvested, each app's top posts read and torn down, and one read across all of them." },
   { key: "niche", title: "The niche", line: "The TikTok searches, then the posts you bring from your own scroll, read slide by slide. The findings written." },
 ];
 
 const what = (slug: string): Record<PhaseKey, Phase["what"]> => ({
-  setup: { you: "nothing: the kit runs its own check, then asks about your app", agent: "pipeline.json, the folders", shows: "the state band of the Atlas tab" },
-  app: { you: "the website, the repository path or the App Store link", agent: `apps/${slug}/APP.md, product.json, icon.jpg`, shows: "the app cards of the Atlas tab" },
-  apps: { you: "your Monid key, once, before the first search (./researcher key); a yes on the cost; your yes on the list of apps found; then your check of their promoters", agent: `the ledger, research/${slug}/…, one TEARDOWN.md per app, the cross-app findings`, shows: "the competitor slots of the Atlas tab while the apps are found; its flat view while their promoters are found; All posts from the harvest on" },
+  setup: { you: "nothing: the kit runs its own check, then asks about your app", agent: "pipeline.json, the folders, this page", shows: "this tracker" },
+  app: { you: "the website, the repository path or the App Store link", agent: `apps/${slug}/APP.md, product.json, icon.jpg`, shows: "the head of the home base, the callout card" },
+  apps: { you: "your Monid key, once, before the first search (./researcher key); a yes on the cost; your yes on the list of apps found; then your check of their promoters", agent: `the ledger, research/${slug}/…, one TEARDOWN.md per app, the cross-app findings`, shows: "the competitor card on the home base while the apps are found; the Atlas tab’s flat view while their promoters are found; All posts from the harvest on" },
   niche: { you: "up to ten post links, handles or screenshots from your own scroll", agent: "niche/searches/, niche/batches/<date>/, the findings learnings.md · anatomy.md · architecture.md", shows: "the niche page" },
 });
 
@@ -83,7 +83,7 @@ export function canvasOf(slug: string): Canvas {
   const setupDone = ledger?.setup?.status ? ledger.setup.status === "done" : exists(STATE_FILE);
   const setup: Omit<Phase, "state" | "changedUpstream"> = {
     key: "setup", n: 1, title: PHASES[0].title, line: PHASES[0].line,
-    sentence: setupDone ? `The researcher is installed, checked, and the Atlas is open.${project?.entry ? ` The way in: ${project.entry === "research" ? "the app" : project.entry}.` : ""}` : "The researcher is checking the machine: the tools, the brain, Node. Then it asks about your app.",
+    sentence: setupDone ? `The kit is installed, checked, and this page is open.${project?.entry ? ` The way in: ${project.entry === "research" ? "the app" : project.entry}.` : ""}` : "The kit is checking the machine: the tools, the brain, Node. Then it asks about your app.",
     facts: setupDone ? [`state file present`, ...(project?.entry ? [`way in: ${project.entry === "research" ? "the app" : project.entry}`] : [])] : [],
     ask: setupDone ? null : "which app we grow: the repository path, the App Store link or the website",
     page: null, what: W.setup, at: mtimeOf(STATE_FILE),
@@ -184,6 +184,6 @@ export function canvasOf(slug: string): Canvas {
   const nows = phases.filter((p) => p.state === "now");
   const now = nows.length ? nows[nows.length - 1] : null;
   const ask = nows.map((p) => p.ask).filter(Boolean).join("; ") || null;
-  const nowSentence = nows.length ? nows.map((p) => p.sentence).join(" ") : "Every research phase is done. A new scroll batch or the weekly refresh adds to the niche.";
+  const nowSentence = nows.length ? nows.map((p) => p.sentence).join(" ") : "Every phase is done.";
   return { slug, app, phases, done: phases.filter((p) => p.state === "done").length, now, ask, nowSentence };
 }

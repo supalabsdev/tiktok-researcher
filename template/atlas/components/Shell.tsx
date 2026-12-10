@@ -2,7 +2,7 @@
 
 /**
  * The one chrome of the TikTok Researcher: the wordmark, the workspace picker
- * and the three sections (Niche, All posts, Atlas). There is no Home. It sits on every route. The route decides which section is
+ * and the three sections (Niche, All posts, Atlas). There is no Home tab. It sits on every route. The route decides which section is
  * current and which app is meant, so nothing hides in component memory.
  *
  * The research leaf pages (the orb, an app's front door, a dossier, a post,
@@ -29,7 +29,7 @@ export function slugOf(pathname: string, app: string | null, apps: ShellApp[]): 
 export function sections(slug: string | null) {
   const s = slug ? encodeURIComponent(slug) : null;
   return [
-    { key: "niche", label: "Niche", href: s ? `/app/${s}/niche` : "/atlas" },
+    { key: "niche", label: "Niche", href: s ? `/app/${s}/niche` : "/" },
     { key: "posts", label: "All posts", href: s ? `/posts?app=${s}` : "/posts" },
     { key: "atlas", label: "Atlas", href: s ? `/atlas?app=${s}` : "/atlas" },
   ];
@@ -52,7 +52,7 @@ export function Pbar({ apps }: { apps: ShellApp[] }) {
   if (params?.get("embed") === "1") return null;
   return (
     <header className="pbar above">
-      <Link className="wordmark" href="/atlas">
+      <Link className="wordmark" href="/">
         TikTok <em>Researcher</em>
       </Link>
       <details className="pick pbar__ws">

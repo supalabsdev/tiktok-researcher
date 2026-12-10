@@ -1,5 +1,5 @@
 /**
- * The competitor search, as the Atlas tab shows it while it runs (phase 3, R1),
+ * The competitor search, as the home base shows it while it runs (phase 3, R1),
  * and the promoters it finds after (R2). Read live from the ledger and the
  * research folder; nothing here is indexed.
  *

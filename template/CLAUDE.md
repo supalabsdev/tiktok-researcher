@@ -21,11 +21,12 @@ The research ends at the niche read. The account set, the handles, the plan, pro
 and video belong to the content factory, ugckit. Do not start them here.
 
 `atlas` is not a stage: it shows the user the work, in a browser. It has three tabs,
-Niche, All posts and Atlas, and no Home tab. Start its server in setup, right after the
-install checks, and open no page yet. As soon as the app's name is known, make the app's
-workspace and open the Atlas tab for it (`/atlas?app=<slug>`), in the same turn. It is
-live: it stays on the Atlas tab for the competitor search (its five competitor slots
-fill one per app found), goes to the flat view for the promoter search
+Niche, All posts and Atlas, and no Home tab; each app also has its canvas
+(`/app/<slug>/canvas`), the phases as cards down to the niche. Start its server in setup,
+right after the install checks, and open no page yet. As soon as the app's name is known,
+make the app's workspace and open its canvas (`/app/<slug>/canvas`), in the same turn. It
+is live: it stays on the canvas for the competitor search (the phase 3 card, Competitor
+apps, fills one of five slots per app found), goes to the flat view for the promoter search
 (`scripts/atlas.sh --open "/atlas?app=<project>#handles"`), to the Niche tab only once,
 with Edit marks on, when the first small niche search is ready for the user's cleanup
 (`/app/<slug>/niche?edit=1`), to All posts while the harvest runs

@@ -110,7 +110,7 @@ it. Same instructions either way.
 
 | # | Phase | Skill(s) | Produces |
 |---|---|---|---|
-| 1 | Setup | `setup` | the question about the app, the checks, the state file, the Atlas server; the Atlas tab opens as soon as the app's name is known |
+| 1 | Setup | `setup` | the question about the app, the checks, the state file, the Atlas server; the Atlas opens on the app's canvas (`/app/<slug>/canvas`) as soon as the app's name is known |
 | 2 | The app (R0) | `product` (`product-facts.sh`) | `apps/<slug>/APP.md`, `product.json`, `icon.jpg`. No cost |
 | 3 | Competitor apps (R1 to R4) | the Monid step first (`apps` § The Monid step, `setup` § 4), then `apps`, `network`, `harvest`, `teardown`, then `apps-learnings` | the app ledger, `scan.tsv`, `handles.tsv`; per app `candidates.tsv`, `NETWORK.md`, the harvested posts and media, `TOP-POSTS.md`, `TEARDOWN.md`; the `competitor apps` sections of `niche/{learnings,anatomy,architecture}.md` |
 | 4 | The niche | `niche-search` (`niche-search.sh`, `niche-import.sh`), `niche-hunt`, `niche-fetch` (`niche-fetch.sh`, `niche-raw.py`), `niche-curate` (`niche-marks.py`), `niche-read` (`niche-stats.py`) | `niche/NICHE.md`, `searches/`, `covers/`, `marks.json`, `CLEANUP.md`, `batches/<date>/{LINKS.md, posts.raw.json, …, BATCH.md}`; the `niche` sections and rows of the findings trio |
@@ -131,13 +131,15 @@ niche and the findings live in `apps/<slug>/` (see `apps/README.md`).
 **The Atlas is how the user sees the research.** `scripts/atlas.sh` (the `atlas` skill)
 serves it at http://localhost:3210. It has three tabs: **Niche**, **All posts** and
 **Atlas**; there is no Home tab. Under the Atlas tab are the orb and a page per app,
-account, post and hook thread, read in place from `research/`. **Start it in setup**,
-right after the install checks, in the background, and open no page yet. As soon as the
-app's name is known, make its workspace (`state.py init <slug>`) and open its Atlas tab,
-http://localhost:3210/atlas?app=<slug>: the state band and the five competitor slots. It
-keeps running, and it is live: it watches `research/` and `apps/` and refreshes the open
-page as files land. Which page, when: the Atlas tab for the whole competitor search (its
-five slots fill one per app found); its flat view (`/atlas?app=<project>#handles`) from
+account, post and hook thread, read in place from `research/`. Each app also has its
+canvas (`/app/<slug>/canvas`): the phases as cards, from setup down to the niche.
+**Start it in setup**, right after the install checks, in the background, and open no
+page yet. As soon as the app's name is known, make its workspace (`state.py init <slug>`)
+and open its canvas, http://localhost:3210/app/<slug>/canvas, so the user sees each phase
+fill in. It keeps running, and it is live: it watches `research/` and `apps/` and
+refreshes the open page as files land. Which page, when: the app's canvas for the whole
+competitor search (its phase 3 card, Competitor apps, fills one of five slots per app
+found); the Atlas tab's flat view (`/atlas?app=<project>#handles`) from
 the user's yes on the app list, for the promoter search; the Niche tab once, with Edit
 marks on, when the first small niche search is done and ready for the user's cleanup
 (the `niche-search` skill, § Finish: the sample marks and the scroll links are asked
@@ -264,7 +266,7 @@ Setup is short, and **the app comes first**: your first message asks which app y
 researching (the repo they can share, the App Store link or the website). In the same
 turn you run the checks (the tools, the brain, Node), start the Atlas server in the
 background, and record setup done. As soon as the answer names the app, you make its
-workspace and open its Atlas tab, in that same turn, then read the app. The Monid key is
+workspace and open the Atlas on its canvas, in that same turn, then read the app. The Monid key is
 not part of setup: it is asked for just in time, before the research first spends.
 
 Assume the user has never used a terminal, unless they show you otherwise:

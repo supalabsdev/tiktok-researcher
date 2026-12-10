@@ -1,13 +1,14 @@
 ---
 name: atlas
-description: Starts the Atlas on http://localhost:3210 and walks the user through it by URL. Three tabs, Atlas, Niche and All posts; under the Atlas tab, the orb, a page per app, account, post and thread, and the map. There is no Home tab. Not a stage; run it whenever there is something new to look at.
+description: Starts the Atlas on http://localhost:3210 and walks the user through it by URL. Three tabs, Atlas, Niche and All posts; under the Atlas tab, the orb, a page per app, account, post and thread, and the map; and each app's canvas, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
 ---
 
 # The Atlas
 
 The Atlas is the one interface of the researcher. It has three tabs, in this order:
-**Niche**, **All posts** and **Atlas**. There is no Home tab and no canvas: `/` goes to
-the Atlas tab. The folder is `atlas/` and the command `researcher atlas`.
+**Niche**, **All posts** and **Atlas**. There is no Home tab: `/` goes to the Atlas tab.
+Each app also has its canvas, `/app/<slug>/canvas`: the phases as cards, one under the
+other, from setup down to the niche. It has no tab. The folder is `atlas/` and the command `researcher atlas`.
 
     scripts/atlas.sh            # rebuilds the index, serves http://localhost:3210
     scripts/atlas.sh --index    # rebuild the index only
@@ -21,11 +22,10 @@ it. It needs Node 22.18+; if `node` is missing, say how to install it and stop.
 ## When to run it
 
 - **In setup, right after the install checks** (the `setup` skill, step 1): start the
-  server in the background, and open no page.
+  server in the background, and open no page. There is no blank canvas.
 - **As soon as the app's name is known** (the `setup` skill, § 2): make its workspace
-  (`state.py init <slug>`) and open `http://localhost:3210/atlas?app=<slug>`, the Atlas tab,
-  in the same turn. Its state band says where the research is, and its five competitor
-  slots fill during R1. It stays running.
+  (`state.py init <slug>`) and open `http://localhost:3210/app/<slug>/canvas`, its canvas
+  (the phase cards), in the same turn. The user watches each phase fill in from there. It stays running.
 - When the `harvest` starts: send it to `/posts?app=<project>`. Each creator lands as
   it is pulled, a creator below the bar with its 10 popular posts and the mark; start the
   Atlas again only if it is not running.
@@ -62,8 +62,8 @@ Which page, at which step:
 
 | Step | Page |
 |---|---|
-| Setup, as soon as the app's name is known | `/atlas?app=<slug>` (the Atlas tab: the state band and the five competitor slots) |
-| R1 `apps`, the whole stage | `/atlas?app=<project>`: the five competitor slots at the top, searching while a round runs, each filling with an app's icon and name. The searches' posts are shown nowhere |
+| Setup, as soon as the app's name is known | `/app/<slug>/canvas` (the app's canvas: the phase cards) |
+| R1 `apps`, the whole stage | `/app/<project>/canvas`, the canvas: the five slots in the phase 3 card, Competitor apps, searching while a round runs, each filling with an app's icon and name. The searches' posts are shown nowhere |
 | R2 `network`, from the user's yes on the app list | `/atlas?app=<project>#handles` (the flat view: every creator found, for every app, from the free `--free` runs on; state found, kept, to harvest, rejected; a handle opens its TikTok profile) |
 | R2 with the niche search beside it | the flat view stays; a niche update is chat only |
 | The niche handoff, once: the first small niche search is done (`niche-search` § Finish) | `/app/<project>/niche?edit=1` (the Niche tab, Edit marks on), with the request for sample marks and the scroll links; back to the flat view at the next promoter update after both are in |
@@ -83,7 +83,7 @@ looking at in one sentence each.
 
 The three tabs:
 
-1. `http://localhost:3210/atlas?app=<slug>` — the Atlas tab: the five competitor slots,
+1. `http://localhost:3210/atlas?app=<slug>` — the Atlas tab:
    one card per torn-down app, then every handle the research holds, filterable and
    sortable (the flat view); `&view=orb` frames the orb.
 2. `/app/<slug>/niche` — the Niche tab: one explorer over the searched posts, the batches
@@ -106,10 +106,15 @@ Under the Atlas tab, the research pages:
 8. `/thread/hook/<id>` — the same hook across every app studied.
 9. `/map` — every URL that currently resolves, on one page.
 
+The canvas, with no tab:
+
+10. `/app/<slug>/canvas` — the canvas, the phases as cards, from setup down to the niche,
+    open during onboarding and R1.
+
 `scripts/atlas.sh --index` rebuilds every index (the research and the niche).
 
 The command bar at the top of the research pages takes an app name, an `@handle`,
-`hook: <name>`, a post id, `niche`, `posts`, `orb`, `map` or `atlas`. `/` focuses it.
+`hook: <name>`, a post id, `canvas`, `niche`, `posts`, `orb`, `map` or `atlas`. `/` focuses it.
 
 ## What it will not show
 
