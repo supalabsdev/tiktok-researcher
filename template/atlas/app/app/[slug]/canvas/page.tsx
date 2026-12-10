@@ -79,7 +79,7 @@ export default async function CanvasPage({ params }: { params: Promise<{ slug: s
                 <dl className="stage__what">
                   <div className="packaging__row"><dt>You bring</dt><dd>{p.what.you}</dd></div>
                   <div className="packaging__row"><dt>The agent writes</dt><dd><code>{p.what.agent}</code></dd></div>
-                  <div className="packaging__row"><dt>The page shows</dt><dd>{p.what.shows}</dd></div>
+                  {p.what.shows ? <div className="packaging__row"><dt>The page shows</dt><dd>{p.what.shows}</dd></div> : null}
                 </dl>
               </details>
             </li>
