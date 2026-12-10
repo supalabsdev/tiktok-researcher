@@ -1,6 +1,6 @@
 """One row format for every endpoint of a fallback chain (monid.sh: post_search,
 photo_search, general_search, account_search, profile_lookup, user_posts, post_detail,
-comments_read, hashtag_info).
+comments_read).
 
 Each chain writes the shape its readers already know, whatever endpoint answered:
 
@@ -23,15 +23,13 @@ Each chain writes the shape its readers already know, whatever endpoint answered
     post_one  one post by its link (post_detail): a list of one apidojo-shaped row
     comments_of  one post's comments (comments_read): {"comments": [...], "total"}, TikTok's
               comment shape (text, digg_count, user.unique_id, reply_comment)
-    hashtag   one tag's size (hashtag_info): TikHub's {"challenge_list": [{"challenge_info":
-              {cha_name, view_count, user_count}}]}; prints 1 only for an exact name match
 
 The raw answers stay in .raw/ beside the file, so a normalised file can be made again.
 
     search_norm.py posts <endpoint-tag> <max> <out> <raw> [<raw> ...]   prints the row count
     search_norm.py page <kind> <endpoint-tag> <raw> [<out>]              prints "<items> <more> <next>"
     search_norm.py accounts|profile <endpoint-tag> <raw> <out>          prints the row count
-    search_norm.py posts_of|post_one|comments_of|hashtag <endpoint-tag> <raw> <out>   the same
+    search_norm.py posts_of|post_one|comments_of <endpoint-tag> <raw> <out>   the same
 """
 import datetime, json, os, re, sys
 
@@ -222,23 +220,6 @@ def comments_of(src, d):
     return [c for c in dd.get("comments") or [] if isinstance(c, dict)], dd.get("total")
 
 
-def hashtag_of(src, tag, d):
-    """(found, the answer in TikHub's challenge_list shape) for one tag."""
-    if src == "mrscraper":
-        # {"summary": {"challengeInfo": {"challenge": {"title"}, "statsV2": {viewCount, videoCount}}}}
-        ci = ((d or {}).get("summary") or d or {}).get("challengeInfo") or {} if isinstance(d, dict) else {}
-        st = ci.get("statsV2") or ci.get("stats") or (ci.get("challenge") or {}).get("stats") or {}
-        name = ((ci.get("challenge") or {}).get("title") or "").lower()
-        views = num(st.get("viewCount"))
-        found = views > 0 and name == tag
-        info = {"cha_name": name, "view_count": views, "user_count": num(st.get("videoCount"))}
-        return found, {"challenge_list": [{"challenge_info": info}] if views else [], "source": src}
-    data = d.get("data") if isinstance(d, dict) and isinstance(d.get("data"), dict) else d
-    lst = (data or {}).get("challenge_list") or [] if isinstance(data, dict) else []
-    found = any(isinstance(c, dict) and ((c.get("challenge_info") or c).get("cha_name") or "").lower() == tag for c in lst)
-    return found, d
-
-
 # ---------------------------------------------------------------- pages
 
 
@@ -388,10 +369,6 @@ def main(a):
         rows, total = comments_of(a[1], load(a[2]) if a[1] != "scraptik" else json.loads(open(a[2], encoding="utf-8").read(), strict=False))
         write(a[3], {"comments": rows, "total": total if total is not None else len(rows), "source": a[1]})
         print(len(rows))
-    elif a[0] == "hashtag":
-        found, obj = hashtag_of(a[1], (os.environ.get("HT_TAG") or "").lower(), load(a[2]))
-        write(a[3], obj)
-        print(1 if found else 0)
     elif a[0] == "accounts":
         rows = account_rows(a[1], load(a[2]))
         write(a[3], {"results": rows, "source": a[1]})

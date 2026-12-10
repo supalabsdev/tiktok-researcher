@@ -1,6 +1,6 @@
 ---
 name: apps
-description: Stage R1 — find up to five apps in the niche that are promoting on TikTok. Keyword searches through Monid in rounds, with keyword expansion between rounds. At most about 44 cents a round of six keywords, often less. The Monid step (how Monid is used, its cost, the yes on a cap, then ./ugckit key) comes right before the first search; while round 1 runs, ask the user which rival apps they already know and add them to the ledger and the next keywords. The Atlas stays on the app's canvas (/app/<project>/canvas): the phase 3 card, Competitor apps, fills one of its five slots per app found, with the app's icon and name. The stage ends with the user's yes on the app list, in chat.
+description: Stage R1 — find up to five apps in the niche that are promoting on TikTok. Keyword searches through Monid in rounds, with keyword expansion between rounds. At most about 44 cents a round of six keywords, often less. The Monid step (how Monid is used, its cost, the yes on a cap, then ./researcher key) comes right before the first search; while round 1 runs, ask the user which rival apps they already know and add them to the ledger and the next keywords. The Atlas stays on the app's canvas (/app/<project>/canvas): the phase 3 card, Competitor apps, fills one of its five slots per app found, with the app's icon and name. The stage ends with the user's yes on the app list, in chat.
 ---
 
 # Stage R1 — apps
@@ -100,9 +100,9 @@ Do it in this order, in one message, once the round-1 keyword list is ready:
    is (https://app.monid.ai/access/api-keys, with a few dollars of credit), then the one
    command the user runs, character for character:
 
-        ./ugckit key
+        ./researcher key
 
-   In Claude Code they can type `! ./ugckit key` to run it inside the session. Wait until
+   In Claude Code they can type `! ./researcher key` to run it inside the session. Wait until
    they say it is done, then run `scripts/doctor.py --monid` again. Never ask for the key
    in the chat.
 

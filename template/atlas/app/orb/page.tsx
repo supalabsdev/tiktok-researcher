@@ -36,7 +36,7 @@ export default async function OrbPage({
           <h1 className="titlecard__head">Nothing here yet.</h1>
           <p className="titlecard__sub">
             Run the research — the <code>apps</code>, <code>network</code> and <code>harvest</code> skills — then{" "}
-            <code>./ugckit atlas</code>. Every app you study becomes a cluster on this sphere.
+            <code>./researcher atlas</code>. Every app you study becomes a cluster on this sphere.
           </p>
         </section>
       </div>

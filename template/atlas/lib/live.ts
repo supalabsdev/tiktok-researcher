@@ -59,8 +59,8 @@ type State = {
   lastOpen: number;
 };
 
-const G = globalThis as unknown as { __ugckitLive?: State };
-const S: State = (G.__ugckitLive ??= { listeners: new Set(), started: false, watchers: [], dirty: new Set(), timer: null, running: false, notifyTimer: null, lastOpen: 0 });
+const G = globalThis as unknown as { __researcherLive?: State };
+const S: State = (G.__researcherLive ??= { listeners: new Set(), started: false, watchers: [], dirty: new Set(), timer: null, running: false, notifyTimer: null, lastOpen: 0 });
 
 export function subscribe(fn: Listener): () => void {
   start();

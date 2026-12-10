@@ -4,15 +4,15 @@ A local web app that puts everything the research half scraped on one surface: a
 with one cluster per app, a front door per app, a dossier per account, a page per post,
 and threads that pull the same hook or mechanic across every app you studied.
 
-    ./ugckit atlas            # installs on first run, rebuilds the index, serves http://localhost:3210
-    ./ugckit atlas --index    # rebuild the index only
-    ./ugckit atlas --dev      # the development server (next dev), to change the Atlas code
+    ./researcher atlas            # installs on first run, rebuilds the index, serves http://localhost:3210
+    ./researcher atlas --index    # rebuild the index only
+    ./researcher atlas --dev      # the development server (next dev), to change the Atlas code
 
 It serves a production build (`next start`): the build runs when the code changed since
 the last one, and pages are not compiled on their first visit. The data is read per
 request, so a re-index needs no rebuild; a code change needs a restart.
 
-Do not run it by hand from this folder unless you know why; `ugckit atlas` does the
+Do not run it by hand from this folder unless you know why; `researcher atlas` does the
 same thing and checks Node first.
 
 ## The one thing to know
@@ -20,7 +20,7 @@ same thing and checks Node first.
 **`../research` is the source of truth and is read in place.** Nothing is copied. Covers,
 videos and slides stream straight out of `research/<project>/<app>/<handle>/` through
 `app/media/[...path]/route.ts`. The index (`data/index.json`, `public/search.json`) needs a
-re-run to *know* about new files — `./ugckit atlas` always re-runs it.
+re-run to *know* about new files — `./researcher atlas` always re-runs it.
 
 The app ledger in `pipeline/state/pipeline.json` supplies the names, the niche, and which
 handles are an app's own. An optional `research/<project>/<app>/app.json` adds App Store

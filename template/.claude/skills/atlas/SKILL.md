@@ -7,7 +7,7 @@ description: Starts the Organic Factory UI on http://localhost:3210 and walks th
 
 The whole interface is the **Organic Factory UI**. The **Atlas** is only its research
 part: the orb, the app, account, post and thread pages, and the map. The folder is still
-called `atlas/` and the command `ugckit atlas`.
+called `atlas/` and the command `researcher atlas`.
 
     scripts/atlas.sh            # rebuilds the index, serves http://localhost:3210
     scripts/atlas.sh --index    # rebuild the index only

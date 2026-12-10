@@ -19,7 +19,7 @@ import { getBrand, getThread, threadAccounts, threadPosts, views } from "@/lib/d
 import { Cover, TikTokLink } from "@/components/Bits";
 import "./thread.css";
 
-/* Rendered per request, as every page is: `ugckit atlas --index` may change the index while the server runs. */
+/* Rendered per request, as every page is: `researcher atlas --index` may change the index while the server runs. */
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ dimension: string; value: string }> }): Promise<Metadata> {

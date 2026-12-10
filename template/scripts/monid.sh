@@ -13,7 +13,6 @@
 #   user_posts <handle> <popular|latest> <n> <outfile>   a fallback chain (harvest, niche-fetch)
 #   post_detail <post-url> <outfile>                a fallback chain (one post, fresh media links)
 #   comments_read <post-url> <outfile>              a fallback chain
-#   hashtag_info <tag> <outfile>                    a fallback chain (hashtag-pool.sh)
 #   monid_cost_reset, monid_cost_total              the real cost of the calls made
 #   fetch_cdn <url> <outfile>
 #   verify_video <file>
@@ -58,8 +57,6 @@ PER_RESULT=0.00045
 #   the comments of a post: tikhub fetch_video_comments ($0.0015 in the kit's figures,
 #   billed $0.001), then scrapecreators /tiktok/video-comments ($0.00188), then anyapi
 #   /tiktok.video_comments (at most $0.0006); R2 puts apify scraptik ($0.00375) first.
-#   a hashtag's size: tikhub fetch_hashtag_search_result, then mrscraper /tiktok/hashtag
-#   ($0.001).
 #   The wallet counts as empty below one cent (_wallet_empty).
 POST_WINDOWS="LAST_SIX_MONTHS THIS_MONTH"
 PER_PHOTO_PAGE=0.0015
@@ -162,10 +159,10 @@ monid_unlock() {
 monid_ready() {
   command -v monid >/dev/null 2>&1 || {
     echo "monid not found -- the Monid step comes first (the setup skill, § 4, The Monid key):" >&2
-    echo "  npm install -g @monid-ai/cli, then ./ugckit key, then scripts/doctor.py --monid" >&2; return 1; }
+    echo "  npm install -g @monid-ai/cli, then ./researcher key, then scripts/doctor.py --monid" >&2; return 1; }
   if [ -z "${MONID_API_KEY:-}" ] && ! grep -qE '^[[:space:]]*MONID_API_KEY=[^[:space:]]' "$PROJ_ROOT/.env" 2>/dev/null; then
     echo "no Monid key yet -- the research spends through it. The Monid step comes first" >&2
-    echo "  (the setup skill, § 4, The Monid key): the user runs ./ugckit key, then scripts/doctor.py --monid" >&2
+    echo "  (the setup skill, § 4, The Monid key): the user runs ./researcher key, then scripts/doctor.py --monid" >&2
     return 1
   fi
 }
@@ -212,7 +209,7 @@ if st in ("COMPLETED", "FAILED", "BLOCKED", "STOPPED", "TIME_OUT", "TIMED_OUT"):
     link = res.get("data", {}).get("download_link") if isinstance(res, dict) and isinstance(res.get("data"), dict) else None
     if st == "COMPLETED" and link:
         try:
-            raw = urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "ugckit"}), timeout=120).read()
+            raw = urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "tiktok-researcher"}), timeout=120).read()
             res = json.loads(raw.decode("utf-8"), strict=False)
         except Exception as e:
             print("RUNNING", rid, "the result's download link did not answer:", str(e)[:80]); sys.exit(0)
@@ -384,7 +381,7 @@ monid_run() {
     [ -n "$why" ] || why=$(head -c 160 "$tmp" 2>/dev/null | tr '\n' ' ')
     echo "  attempt $attempt failed: $why" >&2
     if grep -qi 'unauthori\|401\|invalid.*key\|no api key' "$err" 2>/dev/null; then
-      echo "  that is the key, not the API. Fix it with: ./ugckit key" >&2
+      echo "  that is the key, not the API. Fix it with: ./researcher key" >&2
       monid_unlock; rm -f "$tmp"; return 3
     fi
     if [ "$attempt" -eq 1 ]; then
@@ -422,7 +419,7 @@ NORM="$PROJ_ROOT/scripts/search_norm.py"
 
 # The real cost of the runs read since monid_cost_reset, from the cost Monid reports for
 # each (deduplicated by run id).
-MONID_COSTS="${MONID_COSTS:-$(mktemp "${TMPDIR:-/tmp}/ugckit-monid-costs.XXXXXX")}"
+MONID_COSTS="${MONID_COSTS:-$(mktemp "${TMPDIR:-/tmp}/researcher-monid-costs.XXXXXX")}"
 export MONID_COSTS
 monid_cost_reset() { : > "$MONID_COSTS"; }
 monid_cost_total() {
@@ -781,17 +778,6 @@ _leg_comments_of_tikhub() {
 }
 _leg_comments_of_scrapecreators() { monid_run scrapecreators /tiktok/video-comments "{\"url\":\"$CR_URL\"}" "$1" query; }
 _leg_comments_of_anyapi() { monid_run anyapi /tiktok.video_comments "{\"url\":\"$CR_URL\",\"max_cost_usd\":0.0006}" "$1"; }
-
-# One hashtag's size (the hashtag pool): TikHub's shape, {"challenge_list": [{"challenge_info":
-# {cha_name, view_count, user_count}}]}. tikhub fetch_hashtag_search_result ($0.0015 in the
-# kit's figures), then mrscraper /tiktok/hashtag ($0.001), when TikHub fails or has no
-# exact match for the tag.
-#   hashtag_info <tag> <outfile>
-hashtag_info() { HT_TAG="$1" _chain "#$1" "$2" hashtag "tikhub mrscraper"; }
-_leg_hashtag_tikhub() {
-  monid_run tikhub /api/v1/tiktok/app/v3/fetch_hashtag_search_result "{\"keyword\":\"$HT_TAG\",\"count\":\"20\",\"offset\":\"0\"}" "$1"
-}
-_leg_hashtag_mrscraper() { monid_run mrscraper /tiktok/hashtag "{\"tag\":\"$HT_TAG\"}" "$1"; }
 
 # The pages one slideshow search may still pay for: 0 when its pages on disk already end
 # (has_more 0, or PHOTO_PAGES pages), else the pages left to PHOTO_PAGES. The worst case,

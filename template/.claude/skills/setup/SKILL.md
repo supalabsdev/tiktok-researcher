@@ -69,7 +69,7 @@ exist yet. The old file stays where it is; nothing under `research/`, `pipeline/
 `.env` is touched. Then say, in one line per project, what was read and what was
 written. A user with no `PRODUCT.md` is told "nothing to migrate" and setup goes on.
 
-From 0.3.1 on, `./ugckit update` fetches the kit and runs the installer; nothing moved
+From 0.3.1 on, `./researcher update` fetches the kit and runs the installer; nothing moved
 between 0.3.0 and 0.3.1, so the table above has nothing new to do.
 
 **0.4.0 (Instagram) moves nothing either.** Every file written before reads as TikTok
@@ -111,18 +111,18 @@ only their app has) is merged, not replaced. The installer's summary lists three
 
 - **kept as they are**: the new version does not change the file. Nothing to do.
 - **merged**: the kit's changes are in the user's file and the user's changes stayed.
-  The copy from before the merge is in `.ugckit-backup/<old version>/<path>`. Nothing to
+  The copy from before the merge is in `.researcher-backup/<old version>/<path>`. Nothing to
   do, unless something the user relies on stops working; then compare with that copy.
 - **could not be merged**: the user's file is untouched and the kit's version sits
-  beside it as `<path>.ugckit-new`. Find these with
-  `find . -name '*.ugckit-new' -not -path './node_modules/*'`. For each one, show the
+  beside it as `<path>.researcher-new`. Find these with
+  `find . -name '*.researcher-new' -not -path './node_modules/*'`. For each one, show the
   user in plain words what the kit changed and what they had changed, merge the two
   into `<path>` keeping both where they can live together, ask when they cannot, check
   the result (`node --check` for a script, `npm run build` in `atlas/` for the UI), and
-  then delete the `.ugckit-new` file. The next update merges from the kit's new version.
+  then delete the `.researcher-new` file. The next update merges from the kit's new version.
 
-A folder upgraded from 0.2 or older (no `.ugckit-manifest` before) had a changed file
-backed up to `.ugckit-backup/<old version>/` and replaced. Say once where it is; do not
+A folder upgraded from 0.2 or older (no `.researcher-manifest` before) had a changed file
+backed up to `.researcher-backup/<old version>/` and replaced. Say once where it is; do not
 merge it back unless asked.
 
 **Supagen, for a workspace set up before it left setup.** Run `scripts/supagen.py
@@ -226,7 +226,7 @@ After the user confirms the niche phrase and the search words, phase 3 (Competit
 apps) starts with the `apps` skill. Its first keyword round is the first search and the
 first spend, so the Monid step comes right before it (the `apps` skill, § The Monid
 step, with § 4 below for the key): in plain words, what Monid searches, what it costs,
-and that it is spent only with the user's yes on a cap; then `./ugckit key`. No search
+and that it is spent only with the user's yes on a cap; then `./researcher key`. No search
 starts before that. Say that nothing costs money until then, and that you will say the
 figure first. While round 1 runs, the `apps` skill asks the user which competitor apps
 they already know; those go into the ledger and into the next rounds' keywords. The
@@ -254,17 +254,17 @@ the scripts cannot pass. Then: "It needs your Monid key, once." Then the steps b
 
 **The CLI.** `monid` missing → `npm install -g @monid-ai/cli` (Node is in place since
 step 1). Monid publishes its own agent instructions at https://monid.ai/SKILL.md —
-`./ugckit key` is their "keys add" step done safely; the optional `monid setup --client
+`./researcher key` is their "keys add" step done safely; the optional `monid setup --client
 <your-agent-name> --email <their email>` signal you may run if they agree.
 
 **The key.** One secret ends up in `.env`: `MONID_API_KEY`. The command also registers
 the key with the monid CLI, which keeps its own store and ignores `.env`; `doctor.py`
 checks both places. There is one command, and it takes no arguments:
 
-    ./ugckit key
+    ./researcher key
 
 It asks for the value and hides what the user types. **Give them exactly that, character
-for character.** Do not write `./ugckit key MONID_API_KEY` — a name after `key` reads
+for character.** Do not write `./researcher key MONID_API_KEY` — a name after `key` reads
 like a blank to fill in, and what people fill it in with is the secret itself, which
 then sits in their shell history.
 
@@ -277,7 +277,7 @@ first — which is the thing being avoided. So:
 
 1. Tell them where the value is: https://app.monid.ai/access/api-keys (an account at
    app.monid.ai first). They also need credit there; a few dollars covers many teardowns.
-2. Give them `./ugckit key`. In Claude Code they can put `!` in front of it to run it
+2. Give them `./researcher key`. In Claude Code they can put `!` in front of it to run it
    inside the session.
 3. **Wait.** Do not move on until they say they are done.
 4. Verify with `scripts/doctor.py --monid` — never by reading `.env`. The Monid key is

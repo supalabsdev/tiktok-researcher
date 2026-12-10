@@ -1,3 +1,3 @@
-# What install.sh puts in .venv. The research scripts use only the standard library, and
-# the Review UI is gone, so no package is needed here yet. The heavy video packages
-# (transcription, QC, compositing) are in requirements-video.txt, installed just in time.
+# What install.sh puts in .venv. The research scripts use only the standard library, so
+# no package is needed here yet. The transcription package for niche videos is in
+# requirements-video.txt, installed just in time.

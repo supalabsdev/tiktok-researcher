@@ -15,7 +15,7 @@ import { Cover, Pending, TikTokLink } from "@/components/Bits";
 import PostTable from "@/components/PostTable";
 import "./account.css";
 
-/* Rendered per request, as every page is: `ugckit atlas --index` may change the index while the server runs. */
+/* Rendered per request, as every page is: `researcher atlas --index` may change the index while the server runs. */
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {

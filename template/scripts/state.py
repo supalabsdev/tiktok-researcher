@@ -8,8 +8,7 @@ attempt. Only this file counts.
     state.py init <project>
     state.py set <project> <stage> <pending|running|done|failed> [note]
                                                     # stages: setup, product..teardown (R0-R4),
-                                                    # apps-learnings, niche, accounts, handles,
-                                                    # strategy, production (S1-S6)
+                                                    # apps-learnings, niche (S1-S2)
     state.py note <project> <text>
     state.py cost <project> <usd> <what>
     state.py cap <project> r1 [usd]                 # the R1 cost cap the user approved once,
@@ -17,10 +16,9 @@ attempt. Only this file counts.
                                                     # (cap "none" when there is none)
     state.py projects
 
-A video's state is not here: a recreation is a planned video (the reference-read skill,
-then video planning), and production keeps pipeline/character/state.json. The stages 1-9
-of the recreation path from before, a project's flow and entry, the model record and the
-feedback notes of a state file written before are shown read-only by `show`.
+The researcher keeps the research stages only. A state file that a content factory
+(ugckit) also writes keeps its other stages: this script leaves them as they are. The
+stages of an old recreation path are shown read-only by `show`.
     state.py niche <project> <text>                 # the niche: a short phrase
     state.py app <project> <app> [note]             # an app in the niche (the unit of research)
     state.py app-set <project> <app> <key> <value>  # round, posts, views, evidence, note
@@ -45,20 +43,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "pipeline", "state", "pipeline.json")
 
 RESEARCH = ["product", "apps", "network", "harvest", "teardown"]
-# The slideshow path (AGENTS.md § The slideshow path): after the teardowns, the cross-app
-# read, the niche, the account set, the handles, the strategy, then production. The
-# canvas in the Atlas derives "filled" from files; these flags are the orchestrator's own
-# "what is done" record, set by the skill that finishes each phase.
-SLIDESHOW = ["apps-learnings", "niche", "accounts", "handles", "strategy", "production"]
+# After the teardowns: the cross-app read and the niche. The Atlas derives "filled" from
+# files; these flags are the orchestrator's own "what is done" record, set by the skill
+# that finishes each phase. (ugckit adds accounts, handles, strategy and production.)
+SLIDESHOW = ["apps-learnings", "niche"]
 STAGES = ["setup"] + RESEARCH + SLIDESHOW
 # The stages of the recreation path before it became a planned video. A state file written
 # before keeps them; `show` prints them read-only and `set` refuses them.
 LEGACY = ["ingest", "watch", "transcribe", "breakdown", "script", "generate", "review",
           "composite", "deliver"]
-LEGACY_MSG = ("a recreation is a planned video now: read the reference (the reference-read skill), plan it "
-              "(video-plan), and make it in the character pipeline")
+LEGACY_MSG = "the researcher has no video path; recreations and models belong to the content factory (ugckit)"
 
-# Display numbers. The research half is R0-R4, the slideshow path S1-S6.
+# Display numbers. The research half is R0-R4, then S1-S2.
 NUM = {s: f"R{i}" for i, s in enumerate(RESEARCH, 0)}
 NUM.update({s: f"S{i}" for i, s in enumerate(SLIDESHOW, 1)})
 NUM["setup"] = "0"
@@ -167,7 +163,7 @@ def cmd_show(name):
         mark = {"done": "[x]", "running": "[~]", "failed": "[!]"}.get(st["status"], "[ ]")
         extra = f"   {st.get('note','')}" if st.get("note") else ""
         print(f"  {mark} {NUM[s]:<3} {s:<14} {st['status']:<9}{extra}")
-        if s in ("teardown", "production"):
+        if s == "teardown":
             print()
     old = {s: p["stages"][s] for s in LEGACY if p["stages"].get(s, {}).get("status", "pending") != "pending"}
     m = d.get("model") or {}
@@ -198,8 +194,7 @@ def main():
     a = sys.argv[2:]
 
     if cmd in ("model", "entry", "feedback", "feedback-done"):
-        sys.exit(f"state.py {cmd}: {LEGACY_MSG}. A model is chosen per route: "
-                 "scripts/character/state.py model set <slug> <seconds>")
+        sys.exit(f"state.py {cmd}: {LEGACY_MSG}.")
 
     if cmd == "projects":
         d = load()

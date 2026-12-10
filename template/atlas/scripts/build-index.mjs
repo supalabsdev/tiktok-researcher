@@ -2,7 +2,7 @@
 /**
  * build-index.mjs — walk research/ and emit one index.json.
  *
- * ugckit's research half writes research/<project>/<app>/<handle>/ — the same
+ * The researcher writes research/<project>/<app>/<handle>/ — the same
  * files, the same join key — so this walks every project and every app and
  * makes one cluster per app. The app ledger in pipeline/state/pipeline.json is
  * the source of names, notes and which handles are the app's own; an optional

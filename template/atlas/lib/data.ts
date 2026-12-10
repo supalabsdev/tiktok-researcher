@@ -232,7 +232,7 @@ const EMPTY: Index = {
 };
 
 /**
- * Read once, then re-read only when the file changes. `ugckit atlas --index`
+ * Read once, then re-read only when the file changes. `researcher atlas --index`
  * runs while the server is up — after a harvest lands — and the next request
  * must see the new corpus without a restart. One stat per request is the price.
  */
@@ -242,7 +242,7 @@ export function getIndex(): Index {
   try {
     mtime = statSync(path).mtimeMs;
   } catch {
-    cached = EMPTY; // `./ugckit atlas` rebuilds it; until then, render empty and say so
+    cached = EMPTY; // `./researcher atlas` rebuilds it; until then, render empty and say so
     cachedMtime = 0;
     return cached;
   }
