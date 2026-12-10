@@ -1,0 +1,16 @@
+node_modules
+.next
+next-env.d.ts
+tsconfig.tsbuildinfo
+# Built outputs: npm run index writes them from the workspace tree.
+data/index.json
+data/apps.json
+data/niche-*.json
+data/production-*.json
+data/handles-*.json
+public/search.json
+data/live-open.json
+# Secrets
+.env
+.env.local
+.env.*.local

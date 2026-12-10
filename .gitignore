@@ -21,6 +21,10 @@ coverage/
 
 # Data and caches
 data/
+!template/atlas/data/
+template/atlas/data/*
+!template/atlas/data/hook-rules.json
+!template/atlas/data/thread-rules.json
 cache/
 .cache/
 *.log
@@ -31,3 +35,8 @@ cache/
 .vscode/
 *.swp
 .claude/settings.local.json
+
+# The Atlas build outputs
+template/atlas/next-env.d.ts
+template/atlas/tsconfig.tsbuildinfo
+template/atlas/public/search.json

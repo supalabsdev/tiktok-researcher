@@ -1,0 +1,24 @@
+/*
+ * Organic Factory: the few rules the end-product pages need on top of the
+ * stylesheets they share (paper, chrome, components, production, reporting,
+ * endproduct). No new colour, face or texture.
+ */
+
+/* The research leaf pages keep the command bar and the corpus counter on a
+   second row under the one chrome; the wordmark is not repeated. */
+.topbar--row { top: 44px; padding-top: 10px; }
+.topbar--row .topbar__row { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 720px) {
+  .topbar--row { position: static; }
+  .topbar--row .topbar__row { grid-template-columns: 1fr; }
+}
+
+/* A posted day card carries its numbers under the state, in the text column,
+   not in the right-hand column the plain cell keeps. */
+.cell--thumb .cell__read { grid-column: 2; grid-row: auto; flex-direction: row; align-items: baseline; gap: 10px; text-align: left; margin-top: 6px; }
+.cell--thumb .cell__read b { font-size: 16px; }
+
+/* The Atlas tab: the four numbers of an app card stay on one row. */
+.rcard .stats { gap: 14px; flex-wrap: nowrap; }
+.rcard .stats dd { font-size: 17px; }
+.rcard .stats dt { font-size: 9.5px; letter-spacing: 0.06em; }

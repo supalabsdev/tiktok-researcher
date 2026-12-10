@@ -1,0 +1,152 @@
+/* /niche — the throwaway niche explorer. Own styles, nothing shared. */
+
+.niche { padding: 0 var(--pad) 48px; }
+
+.niche-head { padding: 18px 0 10px; border-bottom: 1px solid var(--rule); }
+.niche-head h1 { font: italic 400 2rem var(--serif); margin: 0 0 6px; color: var(--ink); }
+.niche-totals { margin: 0; font: 500 0.9rem var(--sans); color: var(--ink-2); }
+.niche-totals strong { color: var(--ink); }
+
+.niche-filters {
+  display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end;
+  padding: 14px 0; border-bottom: 1px solid var(--rule); margin-bottom: 18px;
+}
+.niche-filters label {
+  display: flex; flex-direction: column; gap: 4px;
+  font: 500 0.72rem var(--sans); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3);
+}
+.niche-filters select, .niche-filters input {
+  font: 400 0.9rem var(--sans); color: var(--ink); background: var(--paper-hi);
+  border: 1px solid var(--rule-2); border-radius: 4px; padding: 5px 8px; min-width: 120px;
+}
+.niche-filters__count { font: 500 0.85rem var(--mono); color: var(--ink-2); padding-bottom: 6px; }
+
+.niche-empty { font: 400 1rem var(--sans); color: var(--ink-2); max-width: var(--measure); }
+
+.niche-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px;
+}
+
+.niche-tile {
+  display: flex; flex-direction: column; background: var(--paper-hi);
+  border: 1px solid var(--rule); border-radius: 6px; overflow: hidden;
+}
+.niche-tile--slideshow { border-color: var(--ember); }
+
+.niche-tile__cover {
+  position: relative; display: block; aspect-ratio: 3 / 4; background: var(--paper-lo);
+}
+.niche-tile__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.niche-tile__nocover {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: italic 400 1rem var(--serif); color: var(--ink-3);
+}
+.niche-video { position: relative; display: block; aspect-ratio: 3 / 4; background: #171612; }
+.niche-video img, .niche-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post__videobox.niche-video { aspect-ratio: auto; min-height: 320px; border-radius: 3px; overflow: hidden; }
+.post__videobox.niche-video video { height: auto; max-height: 80vh; background: #171612; }
+.post__videobox.niche-video img { height: auto; }
+.niche-video__play {
+  position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer;
+  background: rgba(20, 18, 14, 0.18); color: #fff; font-size: 1.2rem; transition: background 120ms ease;
+}
+.niche-video__play:hover, .niche-video__play:focus-visible { background: rgba(20, 18, 14, 0.38); }
+.niche-video__play span {
+  display: grid; place-items: center; width: 48px; height: 48px; padding-left: 4px; border-radius: 50%;
+  background: rgba(20, 18, 14, 0.62); box-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+.niche-tile__badge {
+  position: absolute; left: 8px; top: 8px; padding: 2px 7px; border-radius: 3px;
+  background: var(--slab); color: var(--slab-ink); font: 500 0.7rem var(--mono);
+}
+.niche-tile--slideshow .niche-tile__badge { background: var(--ember-deep); }
+
+.niche-tile__body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.niche-tile__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.niche-tile__head a {
+  font: 500 0.85rem var(--sans); color: var(--ink); text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.niche-tile__head a:hover { text-decoration: underline; }
+.niche-tile__head strong { font: 600 1.05rem var(--sans); color: var(--ember-deep); }
+
+.niche-tile__stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0;
+}
+.niche-tile__stats div { display: flex; flex-direction: column; }
+.niche-tile__stats dt { font: 500 0.62rem var(--sans); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-4); }
+.niche-tile__stats dd { margin: 0; font: 500 0.82rem var(--mono); color: var(--ink-2); }
+
+.niche-tile__caption { margin: 0; font: 400 0.82rem var(--sans); color: var(--ink-2); line-height: 1.35; }
+
+.niche-tile__foot {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between;
+  font: 400 0.7rem var(--mono); color: var(--ink-3);
+}
+.niche-tile__foot a { color: var(--ember-deep); text-decoration: none; }
+.niche-tile__foot a:hover { text-decoration: underline; }
+
+.niche-filters__check {
+  flex-direction: row !important; align-items: center; gap: 6px !important;
+  padding-bottom: 6px; text-transform: none !important; letter-spacing: 0 !important;
+  font: 400 0.9rem var(--sans) !important; color: var(--ink) !important;
+}
+
+/* A niche with Instagram posts: the platform icon before the handle, and no views on a photo or a carousel. */
+.niche-tile__head a .pf { margin-right: 4px; }
+.niche-tile__head strong.is-none { color: var(--ink-4); }
+
+/* The explorer's filter bar: the search box at the right end, with the sort and the edit switch. */
+.filt__sort { align-items: center; }
+.psearch--compact { margin: 0; flex-wrap: nowrap; }
+.psearch--compact .psearch__box { flex: 0 1 300px; width: 300px; }
+
+/* The curation marks (NicheMarks.tsx): the edit switch, the two buttons under a tile, the unsaved bar. */
+.marks__toggle {
+  font: 500 0.8rem var(--sans); color: var(--ink-2); background: transparent; cursor: pointer;
+  border: 1px solid var(--rule-2); border-radius: 999px; padding: 4px 12px;
+}
+.marks__toggle:hover { border-color: var(--ember); color: var(--ink); }
+.marks__toggle.is-on { background: var(--ember-deep); border-color: var(--ember-deep); color: #fff; }
+.marks__toggle:focus-visible, .mark-btn:focus-visible, .marks__bar button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+/* The buttons sit right under the cover, so they line up across a row of tiles. */
+.mark-btns { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 12px 0; }
+.niche-tile > .niche-tile__body { order: 2; }
+.mark-btn {
+  font: 500 0.8rem var(--sans); padding: 7px 6px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--rule-2); background: var(--paper-hi); color: var(--ink-2);
+}
+.mark-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+.mark-btn--out[aria-pressed="true"] { background: #6f2a20; border-color: #6f2a20; color: #fff; }
+.mark-btn--study[aria-pressed="true"] { background: #1f5c4a; border-color: #1f5c4a; color: #fff; }
+
+.niche-tile.is-mark-out { opacity: 0.55; }
+.niche-tile.is-mark-out:hover { opacity: 0.85; }
+.niche-tile.is-mark-study { border-color: #1f5c4a; box-shadow: inset 0 0 0 1px #1f5c4a; }
+.niche-tile.is-changed { outline: 2px dashed var(--ember); outline-offset: 2px; }
+.niche-tile__mark { margin: 0; font: 400 0.74rem var(--sans); color: var(--ink-3); }
+.niche-tile__mark.is-study b { color: #1f5c4a; }
+.niche-tile__mark.is-out b { color: #6f2a20; }
+
+.marks__bar {
+  position: sticky; bottom: 12px; z-index: 6; margin-top: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: 10px 14px; border: 1px solid var(--rule-2); border-radius: 6px;
+  background: rgba(255, 253, 245, 0.97); box-shadow: 0 6px 18px rgba(58, 48, 32, 0.16);
+}
+.marks__bar p { margin: 0; font: 400 0.86rem var(--sans); color: var(--ink-2); }
+.marks__bar p b { color: var(--ink); }
+.marks__err { color: #6f2a20; font-weight: 600; }
+.marks__acts { display: inline-flex; gap: 8px; }
+.marks__bar button {
+  font: 500 0.82rem var(--sans); padding: 6px 14px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--rule-2); background: var(--paper-hi); color: var(--ink);
+}
+.marks__bar button:disabled { opacity: 0.45; cursor: default; }
+.marks__bar .marks__save { background: var(--ember-deep); border-color: var(--ember-deep); color: #fff; }
+
+@media (max-width: 650px) {
+  .psearch--compact, .psearch--compact .psearch__box { width: 100%; flex-basis: 100%; }
+}

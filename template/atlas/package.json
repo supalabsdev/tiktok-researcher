@@ -1,0 +1,28 @@
+{
+  "name": "tiktok-researcher-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Atlas of the TikTok Researcher: the competitor apps, their promoters, their posts and the niche, read in place from the workspace",
+  "scripts": {
+    "index": "node scripts/build-index.mjs && node scripts/build-niche.mjs",
+    "dev": "npm run index && next dev -p 3210",
+    "dev:fast": "next dev -p 3210",
+    "build": "npm run index && next build",
+    "start": "next start -p 3210",
+    "test": "node --test lib/monid-key.test.ts lib/niche-detail.test.ts lib/niche-marks.test.ts lib/niche-posts.test.ts lib/niche-win.test.ts lib/post-filters.test.ts lib/search.test.ts lib/text.test.ts"
+  },
+  "dependencies": {
+    "next": "15.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "three": "0.149.0",
+    "typescript": "^5.6.0"
+  }
+}
