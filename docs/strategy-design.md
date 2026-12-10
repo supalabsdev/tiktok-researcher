@@ -40,18 +40,26 @@ the agent to choose. The whole file stays under 150 lines and about 10 KB.
 
 | # | Section | Limit | Each item holds |
 |---|---|---|---|
-| 1 | **In short** | exactly 3 lines, at most 30 words each | the three decisions, in plain words |
-| 2 | **Formats** | 2 or 3 | a name; its job (reach, saves, or both); **the design** in 5 fixed fields; 2 or 3 proof posts; one line on how the app uses it |
-| 3 | **Angles** | 3 or 4 | a name; one line; its job; 1 or 2 proof posts |
+| 1 | **What works** | exactly 2 takes, at most 35 words each | one take **from the competitor apps** and one **from the niche**: what wins there, with one number and its source |
+| 2 | **In short** | exactly 3 lines, at most 30 words each | the three decisions, in plain words |
+| 3 | **Formats** | 2 to 4, slideshows and videos | a name; its kind (slideshow or video); its job (reach, saves, or both); **the frames** and **the design** in fixed fields; 2 or 3 proof posts; one line on how the app uses it |
 | 4 | **Topics** | 4 to 6, plus one **Avoid** line (at most 5 topics) | a name; its job; 1 proof post |
-| 5 | **Hooks** | 8 to 12, under at most 5 hook shapes | the hook **verbatim**; its proof post. The whole hook bank is in `HOOKS.tsv` (§ 5) |
-| 6 | **Rules** | 3 to 5 | one do or don't line; its source (a post, a user decision, the brain) |
-| 7 | **The app's place** | one paragraph, at most 60 words | where the app sits in a post, and the proof |
-| 8 | **Later** | at most 3 post picks, at most 5 reaction candidates | the post key and one line. For the content factory; folded on the page |
-| 9 | **Changed** | at most 3 lines, only on a rewrite | what changed since the last strategy, and why |
+| 5 | **Angles** | 3 or 4 | a name; one line; its job; 1 or 2 proof posts |
+| 6 | **Hooks** | 8 to 12, under at most 5 hook shapes | the hook **verbatim**; its proof post. The whole hook bank is in `HOOKS.tsv` (§ 5) |
+| 7 | **Rules** | 3 to 5 | one do or don't line; its source (a post, a user decision, the brain) |
+| 8 | **The app's place** | one paragraph, at most 60 words | where the app sits in a post, and the proof |
+| 9 | **Later** | at most 3 post picks, at most 5 reaction candidates | the post key and one line. For the content factory; folded on the page |
+| 10 | **Changed** | at most 3 lines, only on a rewrite | what changed since the last strategy, and why |
 
-**The design of a format** is what makes a strategy usable: the slideshow as it must look.
-It has five fixed fields, one line each:
+**What works** comes first because it is the "why" under the three decisions: the
+competitor take says what the app accounts do that reaches; the niche take says what
+wins with the audience. Each take names its source (the teardowns, or the batches read).
+
+**The design of a format** is what makes a strategy usable: the post as it must look.
+A format is a **slideshow** or a **video**, and each kind has its own fixed fields, one
+line each. Both kinds end with **CTA**.
+
+A slideshow has six fields:
 
 - **Slides** — how many, and the shape (for example, "hook, then 7 tips, no end slide").
 - **Picture** — origin, subject and style (for example, "own iPhone photos of one cat at
@@ -59,8 +67,28 @@ It has five fixed fields, one line each:
   white").
 - **Text** — how much, where, what size (for example, "one line, top third, white with
   a black outline").
-- **Last slide** — the ask, or none.
+- **Last slide** — what the last slide shows, or none.
 - **Sound** — the kind of sound, when the posts share one.
+- **CTA** — the one thing the viewer is asked to do (follow, save, comment, get the app),
+  and where the ask sits (a slide, the caption, the voice); or "none", when the winners
+  end without an ask.
+
+A video has seven fields:
+
+- **Length** — the seconds the winners run (for example, "55 to 80 s").
+- **Beats** — the order, with times (for example, "hook 0–3 s, who I am, the question,
+  the answer, a surprise, one thing to try").
+- **Camera** — who or what is on screen, the framing and the set (for example, "one
+  person, front camera, chest-up, a bedroom corner, jump cuts").
+- **Text on screen** — the title card and the captions.
+- **Ending** — the last line or shot.
+- **Sound** — the voice, the music, or both.
+- **CTA** — as for a slideshow.
+
+**The frames.** Each format also has 4 or 5 frames: for a slideshow, the slides in order;
+for a video, keyframes at their times. The page draws them from the fields, not from the
+posts' pictures, and gives each frame one short label (for example, "1 the cover",
+"0 s the hook"). The frames show what the fields say.
 
 The examples in the brief fit the same fields: recipes as slideshows in a food app
 (Picture: the dish, step by step, own camera; Slides: one step a slide), messy-house
@@ -77,20 +105,43 @@ bold-led lines, no free tables. A post is always named by its key, `tiktok:<id>`
 # Strategy — Catwise
 Written 2026-12-10 from 71 niche posts in 30 batches and 5 competitor apps.
 
+## What works
+**From the competitor apps:** the reach sits on persona accounts, one face each, …
+Source: the teardowns of jobstep, potto, roamy, stronger, umax
+**From the niche:** one cat and one behavior, read as a verdict on the owner, …
+Source: 71 posts in 30 batches
+
 ## In short
 - Lead with what your cat's habits say about *you*: those posts are shared, not only saved.
 - …
 
 ## Formats
 ### Owner confession, real photos
+**Kind:** slideshow
 **Job:** reach
+**Frames:** the hook | a worry | a worry | the answer | the last confession
 **Slides:** 6 to 9; the hook, then one confession a slide; no end slide
 **Picture:** own iPhone photos of one cat at home, plain light, no staging
 **Text:** one line a slide, top third, white with a black outline
 **Last slide:** none, or the app as one more confession
 **Sound:** a trending sound, low
+**CTA:** none; the winners end on the last confession
 **Proof:** tiktok:7648424634030771477, tiktok:7648638581749206294
 **For Catwise:** the last confession is "I filmed her and the app told me what it meant".
+
+### The cat explainer, a talking head
+**Kind:** video
+**Job:** reach
+**Frames:** 0 s the hook | 3 s who I am | 10 s the question | 30 s the answer | 50 s try it
+**Length:** 55 to 80 s
+**Beats:** the hook 0–3 s; who I am; "what's that about?"; the answer; a surprise; one thing to try
+**Camera:** one person, front camera, chest-up, a bedroom corner, jump cuts; no cat needed
+**Text on screen:** the hook as a title card for the whole video; word-by-word captions
+**Ending:** "so maybe you should try it back"
+**Sound:** the voice only, no music
+**CTA:** "drop yours in the comments", said in the voice
+**Proof:** tiktok:7675364042776513823, tiktok:7686828975573847326
+**For Catwise:** reply to a photo comment ("what does it mean when she sits like this") with the app's card.
 
 ## Hooks
 ### Decoder with ACTUALLY or SECRETLY
@@ -105,10 +156,11 @@ row, not typed into the strategy. The agent decides; the files prove.
 
 | Section | Read from | Chosen by |
 |---|---|---|
+| What works | from the competitor apps: the `competitor apps` section of the findings (`apps-learnings`) and the teardowns (`research/<slug>/<app>/TEARDOWN.md`); from the niche: the batch tables and the Niche tab's winners | the one pattern with the most reach behind it on each side, with its number |
 | In short | the sections below | the agent, after it writes them |
-| Formats | the niche post tables (`batches/<date>/BATCH.md`, the `Kind` and format tag columns); the per-post notes (picture, text, slides); the competitor teardowns, § formats (`research/<slug>/<app>/TEARDOWN.md`) | formats seen on 2 or more handles with winners; the design fields from the per-post notes of their best posts |
-| Angles | the BATCH.md angle tag; the learnings' "Hook patterns seen" families | angles with winners on 2 or more handles; the job from saves/view against shares/view |
+| Formats | the niche post tables (`batches/<date>/BATCH.md`, the `Kind` and format tag columns); the per-post notes (picture, text, slides; for a video, the beats with their times, the camera and the transcript's first and last lines); the competitor teardowns, § formats (`research/<slug>/<app>/TEARDOWN.md`) | formats seen on 2 or more handles with winners; the design fields from the per-post notes of their best posts; the CTA from what the winners ask for, on the last slide, in the caption or in the voice |
 | Topics | the BATCH.md topic tag; the user's Study marks (`niche/marks.json`); `niche/CLEANUP.md` for **Avoid** | topics of winner posts; a topic only of Rule-out posts goes to Avoid |
+| Angles | the BATCH.md angle tag; the learnings' "Hook patterns seen" families | angles with winners on 2 or more handles; the job from saves/view against shares/view |
 | Hooks | the hook bank `HOOKS.tsv`: the niche hooks (BATCH.md per-post notes) and the competitor apps' hooks (`TOP-POSTS.md`) | the best hook of each shape by views, the hook shapes from the brain's list |
 | Rules | the user's decisions in chat and in `CLEANUP.md`; the learnings' "Contradicts" lines; the brain | rules that change what gets made; not general advice |
 | The app's place | the `competitor apps` section of the findings (`apps-learnings`); the anatomy's product slot; `APP.md` hero features | the slot the app accounts use, matched to one hero feature that reads as a still |
@@ -157,11 +209,17 @@ fold goes in the Atlas change.
 at a time.
 
 - **The head**: "Strategy" and one line: what it was written from, and when.
-- **In short**: three lines in large type. The only thing above the fold besides the head.
-- **Formats**: one card each. The card shows the design as a row of three small slide
-  sketches drawn from the design fields, then the five fields, then the proof posts as
-  small chips (handle, views, saves or shares per view). A chip opens the post.
-- **Angles** and **Topics**: one row each, with the job and one proof chip. **Avoid** is
+- **What works**: two short takes side by side in one quiet band, "From the competitor
+  apps" and "From the niche", each with its source in small type. It is small on purpose:
+  the three lines under it are the page's main text.
+- **In short**: three lines in large type. With What works, the only thing above the fold
+  besides the head.
+- **Formats**: one card each, with its kind (slideshow or video) and its job. The frames
+  come first, across the full width of the card: 5 slides, or 5 video keyframes with their
+  times, each with a short label. The fields come below the frames, one row each, and
+  end with CTA. Then the proof posts as small chips (handle, views, saves or shares per
+  view). A chip opens the post.
+- **Topics**, then **Angles**: one row each, with the job and one proof chip. **Avoid** is
   one quiet line under the topics.
 - **Hooks**: the chosen hooks under their shape, each with its proof chip; then the bank
   fold.
@@ -208,9 +266,9 @@ No side column, no filters, no edit mode. The only controls are links and folds.
   with a ugckit change. The overlap with ugckit's `app-fit` must be settled: the
   proposal is that `app-fit` reads `STRATEGY.md` and decides only the account set and
   the plan.
-- **Video formats.** The limit of 3 formats counts videos too. A niche led by video (a
-  talking head, a POV clip) gets a video format with the same five fields (Slides becomes
-  "Length and beats").
+- **Four formats at most.** The limit is now 2 to 4, slideshows and videos together, so a
+  niche with both kinds can show its best of each. The mock shows four for catwise: three
+  slideshows and one talking-head video, taken from the 2026-10-01 talking-head study.
 - **A rewrite.** After each later niche read the agent rewrites the file. The old one is
   kept as `STRATEGY.md.bak-<date>`, as ugckit keeps its other files, and **Changed** says
   what moved.
