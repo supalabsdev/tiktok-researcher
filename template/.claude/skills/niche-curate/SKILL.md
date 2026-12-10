@@ -117,5 +117,5 @@ to fetch, and the change to `CLEANUP.md` if any. Do not send the Atlas anywhere:
 is. Give the two views as links in chat, so the user can check them and take back a
 mark if they want:
 
-    http://localhost:3210/app/<slug>/niche?marks=out      the ruled-out posts
-    http://localhost:3210/app/<slug>/niche?marks=study    the Study posts
+    http://localhost:3220/app/<slug>/niche?marks=out      the ruled-out posts
+    http://localhost:3220/app/<slug>/niche?marks=study    the Study posts

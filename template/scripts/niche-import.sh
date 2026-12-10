@@ -101,4 +101,4 @@ else
   echo "  no node or no atlas/: the index is built at the next scripts/atlas.sh --index"
 fi
 echo
-echo "the niche page: http://localhost:3210/app/$SLUG/niche"
+echo "the niche page: http://localhost:3220/app/$SLUG/niche"

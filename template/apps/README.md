@@ -1,6 +1,6 @@
 # apps/ — one folder per app you research
 
-The agent writes every file here; the Atlas (`./researcher atlas`, http://localhost:3210)
+The agent writes every file here; the Atlas (`./researcher atlas`, http://localhost:3220)
 reads them in place. Files are the interface: fixed paths, fixed headings. A missing file
 is an empty room on its page, never an error.
 

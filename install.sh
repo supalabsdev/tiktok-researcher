@@ -371,6 +371,6 @@ $(b "installed.")
   No key now. The Monid key (the research spends through it, a few cents a round) is
   asked for just before the first search: the agent gives you ./researcher key then.
 
-    ./researcher atlas                    the Atlas at http://localhost:3210
+    ./researcher atlas                    the Atlas at http://localhost:3220
 
 EOF

@@ -5,10 +5,10 @@
   "description": "The Atlas of the TikTok Researcher: the competitor apps, their promoters, their posts and the niche, read in place from the workspace",
   "scripts": {
     "index": "node scripts/build-index.mjs && node scripts/build-niche.mjs",
-    "dev": "npm run index && next dev -p 3210",
-    "dev:fast": "next dev -p 3210",
+    "dev": "npm run index && next dev -p 3220",
+    "dev:fast": "next dev -p 3220",
     "build": "npm run index && next build",
-    "start": "next start -p 3210",
+    "start": "next start -p 3220",
     "test": "node --test lib/monid-key.test.ts lib/niche-detail.test.ts lib/niche-marks.test.ts lib/niche-posts.test.ts lib/niche-win.test.ts lib/post-filters.test.ts lib/search.test.ts lib/text.test.ts"
   },
   "dependencies": {

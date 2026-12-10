@@ -4,7 +4,7 @@ A local web app that puts everything the research half scraped on one surface: a
 with one cluster per app, a front door per app, a dossier per account, a page per post,
 and threads that pull the same hook or mechanic across every app you studied.
 
-    ./researcher atlas            # installs on first run, rebuilds the index, serves http://localhost:3210
+    ./researcher atlas            # installs on first run, rebuilds the index, serves http://localhost:3220
     ./researcher atlas --index    # rebuild the index only
     ./researcher atlas --dev      # the development server (next dev), to change the Atlas code
 

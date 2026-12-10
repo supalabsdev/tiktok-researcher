@@ -180,5 +180,5 @@ if python3 -c "import sys; sys.exit(0 if $USD > 0 else 1)"; then spend "$SLUG" "
 # ------------------------------------------------------------ covers, now, before the urls die; the index
 "$SCRIPTS/niche-import.sh" "$SLUG" || echo "  covers or the index did not finish: run scripts/niche-import.sh $SLUG again, soon (the urls expire)" >&2
 echo
-echo "next: the spread is on http://localhost:3210/app/$SLUG/niche. The Photo tab is not recency-sorted:"
+echo "next: the spread is on http://localhost:3220/app/$SLUG/niche. The Photo tab is not recency-sorted:"
 echo "      what wins now comes from the scroll. Run the niche-hunt skill."

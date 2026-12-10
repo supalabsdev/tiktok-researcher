@@ -78,7 +78,7 @@ Say this first:
     take me through setup
 
 The agent asks for your app first: the repo, the App Store link or the website. In the
-same turn it checks the machine and opens the Atlas at http://localhost:3210.
+same turn it checks the machine and opens the Atlas at http://localhost:3220.
 
 ### 4. The Monid key
 

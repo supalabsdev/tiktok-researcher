@@ -56,7 +56,7 @@ researcher — your app in; its competitor apps, their promoters, their top post
   researcher update [--branch B] get the latest researcher; apps/, research/ and .env stay
   researcher state show <proj>   research progress, and spend
   researcher state projects      list projects
-  researcher atlas [--index | --dev]   the Atlas, at http://localhost:3210
+  researcher atlas [--index | --dev]   the Atlas, at http://localhost:3220
   researcher atlas --open <path>       send the open Atlas to a page (it is live)
 
   the research (costs Monid credit, in cents; the agent says the figure first):

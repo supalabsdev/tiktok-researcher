@@ -136,6 +136,6 @@ video to measure. Pick the best *video* post instead.
 Report, per app: the posts read (how many were slideshows), the thirteen headings'
 one-line findings, and the post you picked; then the total computed spend for the whole
 research phase. Then run the `atlas` skill: `scripts/atlas.sh` puts the whole network on
-screen at http://localhost:3210, and that is how the user should see what was found — not
+screen at http://localhost:3220, and that is how the user should see what was found — not
 as a list in the chat. If heading 1 gave you App Store numbers with a source, write them to
 `research/<project>/<app>/app.json` first so the app's page shows them.

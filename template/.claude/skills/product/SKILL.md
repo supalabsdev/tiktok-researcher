@@ -123,6 +123,6 @@ Setup page shows stage 1 as waiting for the user. When the app exists, come back
 Report the niche phrase, the search-word list and the store facts as written (name,
 subtitle, source), and ask the user to confirm the phrase and the words before phase 3
 spends on them. Phase 2 is filled when `APP.md` exists and `product.json` has a source:
-give the user http://localhost:3210/app/<slug>/setup (the Atlas runs since setup; start it
+give the user http://localhost:3220/app/<slug>/setup (the Atlas runs since setup; start it
 with the `atlas` skill if it does not). The Setup page then shows phase 3 waiting
 on the Monid key, which the `apps` skill asks for before its first round.

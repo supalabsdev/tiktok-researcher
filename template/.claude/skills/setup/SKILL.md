@@ -121,7 +121,7 @@ When the user answers, do these three things in one turn, in this order:
         mkdir -p apps/<slug>
         scripts/state.py init <slug>
 
-   Then open `http://localhost:3210/app/<slug>/setup` for the user (`open` on macOS,
+   Then open `http://localhost:3220/app/<slug>/setup` for the user (`open` on macOS,
    `xdg-open` on Linux, or the agent's own browser pane when it has one) and give the
    URL as well. If the server is not serving yet, wait for its "serving" line first.
    Say in one sentence why: "This is where you watch the work: each phase fills in as

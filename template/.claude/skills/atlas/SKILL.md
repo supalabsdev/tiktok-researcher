@@ -1,6 +1,6 @@
 ---
 name: atlas
-description: Starts the Atlas on http://localhost:3210 and walks the user through it by URL. Three tabs, Competitors, Niche and All posts; under the Competitors tab, the orb, a page per app, account, post and thread, and the map; and each app's Setup page, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
+description: Starts the Atlas on http://localhost:3220 and walks the user through it by URL. Three tabs, Competitors, Niche and All posts; under the Competitors tab, the orb, a page per app, account, post and thread, and the map; and each app's Setup page, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
 ---
 
 # The Atlas
@@ -11,7 +11,7 @@ Each app also has its Setup page, `/app/<slug>/setup`: the phases as cards, one 
 other, from setup down to the niche. It has no tab. Every page of an app lives at
 `/app/<slug>/<page>`. The folder is `atlas/` and the command `researcher atlas`.
 
-    scripts/atlas.sh            # rebuilds the index, serves http://localhost:3210
+    scripts/atlas.sh            # rebuilds the index, serves http://localhost:3220
     scripts/atlas.sh --index    # rebuild the index only
     scripts/atlas.sh --dev      # the development server, only to change the Atlas code
     scripts/atlas.sh --open "<path>"   # send the open Atlas to a page (§ The live Atlas)
@@ -25,7 +25,7 @@ it. It needs Node 22.18+; if `node` is missing, say how to install it and stop.
 - **In setup, right after the install checks** (the `setup` skill, step 1): start the
   server in the background, and open no page. There is no blank Setup page.
 - **As soon as the app's name is known** (the `setup` skill, § 2): make its workspace
-  (`state.py init <slug>`) and open `http://localhost:3210/app/<slug>/setup`, its Setup page
+  (`state.py init <slug>`) and open `http://localhost:3220/app/<slug>/setup`, its Setup page
   (the phase cards), in the same turn. The user watches each phase fill in from there. It stays running.
 - When the `harvest` starts: send it to `/app/<project>/posts`. Each creator lands as
   it is pulled, a creator below the bar with its 10 popular posts and the mark; start the
@@ -84,7 +84,7 @@ looking at in one sentence each.
 
 The three tabs:
 
-1. `http://localhost:3210/app/<slug>/competitors` — the Competitors tab:
+1. `http://localhost:3220/app/<slug>/competitors` — the Competitors tab:
    one card per torn-down app, then every handle the research holds, filterable and
    sortable (the flat view); `?view=orb` frames the orb (the globe view).
 2. `/app/<slug>/niche` — the Niche tab: one explorer over the searched posts, the batches

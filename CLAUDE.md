@@ -22,7 +22,8 @@ the posting and every video) stays in ugckit, which uses this repo for its resea
     at `/app/<slug>/<page>`: `setup` (the phases as cards, down to the niche), and the
     three tabs `niche`, `posts` (All posts) and `competitors`. No Home tab: `/` goes to the
     default app's Setup page. A small phase tracker tops the three tabs until every phase
-    is done.
+    is done. It serves on port 3220 (`ATLAS_PORT` changes it): 3210 is the Organic
+    Factory (ugckit) Atlas, and both must run side by side.
   - `brain/` — three read-only reference files, shipped as they are.
   - `researcher` — the workspace command (`./researcher key`, `./researcher atlas`, …).
 - `tests/` — offline tests. `tests/run-all.sh` runs all of them.

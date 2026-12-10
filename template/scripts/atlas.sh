@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The Atlas: everything the research half scraped, on one surface.
 #
-#   scripts/atlas.sh            install on first run, rebuild the index, serve on :3210
+#   scripts/atlas.sh            install on first run, rebuild the index, serve on :3220
 #   scripts/atlas.sh --index    rebuild the index only, print what it found
 #   scripts/atlas.sh --dev      serve the development server instead, to change the Atlas itself
 #   scripts/atlas.sh --open <path>   send the open Atlas to a page, e.g. "/app/catwise/competitors"
@@ -25,7 +25,7 @@ set -euo pipefail
 SCRIPTS="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$SCRIPTS/.." && pwd)"
 ATLAS="$ROOT/atlas"
-PORT="${ATLAS_PORT:-3210}"
+PORT="${ATLAS_PORT:-3220}"
 
 command -v node >/dev/null 2>&1 || {
   echo "node not found -- the Atlas needs Node 22.18+: https://nodejs.org (or: brew install node)" >&2; exit 1; }

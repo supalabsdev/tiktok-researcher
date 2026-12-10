@@ -22,7 +22,8 @@ and video belong to the content factory, ugckit. Do not start them here.
 
 `atlas` is not a stage: it shows the user the work, in a browser. It has three tabs,
 Niche, All posts and Competitors, and no Home tab; each app also has its Setup page
-(`/app/<slug>/setup`), the phases as cards down to the niche. Start its server in setup,
+(`/app/<slug>/setup`), the phases as cards down to the niche. It serves on
+http://localhost:3220. Start its server in setup,
 right after the install checks, and open no page yet. As soon as the app's name is known,
 make the app's workspace and open its Setup page (`/app/<slug>/setup`), in the same turn. It
 is live: it stays on the Setup page for the competitor search (the phase 3 card, Competitor
