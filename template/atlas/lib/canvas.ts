@@ -53,7 +53,7 @@ export const PHASES: { key: PhaseKey; title: string; line: string }[] = [
 const what = (slug: string): Record<PhaseKey, Phase["what"]> => ({
   setup: { you: "nothing: the kit runs its own check, then asks about your app", agent: "pipeline.json, the folders, this page", shows: "this tracker" },
   app: { you: "the website, the repository path or the App Store link", agent: `apps/${slug}/APP.md, product.json, icon.jpg`, shows: "" },
-  apps: { you: "your Monid key, once, before the first search (./researcher key); a yes on the cost; your yes on the list of apps found; then your check of their promoters", agent: `the ledger, research/${slug}/…, one TEARDOWN.md per app, the cross-app findings`, shows: "the Atlas tab’s flat view while their promoters are found; All posts from the harvest on" },
+  apps: { you: "your Monid key, once, before the first search (./researcher key); a yes on the cost; your yes on the list of apps found; then your check of their promoters", agent: `the ledger, research/${slug}/…, one TEARDOWN.md per app, the cross-app findings`, shows: "the Competitors tab’s flat view while their promoters are found; All posts from the harvest on" },
   niche: { you: "up to ten post links, handles or screenshots from your own scroll", agent: "niche/searches/, niche/batches/<date>/, the findings learnings.md · anatomy.md · architecture.md", shows: "the niche page" },
 });
 
@@ -133,7 +133,7 @@ export function canvasOf(slug: string): Canvas {
       : apps.length && !apps.every((a) => a.row.confirmed === "yes")
         ? "your yes on the list of competitor apps, in the conversation: the promoter search starts after it"
         : appsStarted && !appsDone ? "a yes on each step’s cost" : null,
-    page: { label: "Atlas", href: `/atlas?app=${s}` }, what: W.apps, at: newestIn(join(RESEARCH_DIR, slug)),
+    page: { label: "Competitors", href: `/atlas?app=${s}` }, what: W.apps, at: newestIn(join(RESEARCH_DIR, slug)),
   };
 
   /* ---- the niche */
