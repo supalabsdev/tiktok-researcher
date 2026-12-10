@@ -256,7 +256,8 @@ copy_once "apps/README.md"
 RETIRED="atlas/app/atlas
 atlas/app/posts
 atlas/app/app/[slug]/canvas
-atlas/lib/canvas.ts"
+atlas/lib/canvas.ts
+atlas/components/factory/StateBand.tsx"
 GONE=""
 while IFS= read -r rel; do
   [ -n "$rel" ] || continue

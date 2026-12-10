@@ -926,7 +926,7 @@ a.show__body:hover .show__topic { color: var(--ember-deep); }
 @media (max-width: 900px) { .sgrid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
 @media (max-width: 650px) { .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
-/* ------------------------------------------------ round 7: the stages. The tracker on the home base, the state band on a section page, the stages index. */
+/* ------------------------------------------------ round 7: the stages. The tracker on the home base, the stages index. */
 .track { padding: 16px 18px 14px; border: 1px solid var(--rule-2); border-radius: 4px; background: rgba(255, 253, 245, 0.55); }
 .track__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
 .track__head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
@@ -940,18 +940,10 @@ a.show__body:hover .show__topic { color: var(--ember-deep); }
 .track__step.is-done .track__t { color: var(--ink-2); }
 .track__step.is-now .track__t { color: var(--ink); font-weight: 600; }
 .track__step.is-now .track__n { color: var(--ember-deep); }
-.track__now, .track__ask, .band__ask { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
-.track__ask, .band__ask { color: var(--ink-2); }
+.track__now, .track__ask { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.track__ask { color: var(--ink-2); }
 .track__k { display: inline-block; margin-right: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember-deep); vertical-align: 1px; }
 .track__note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-4); }
-.band { padding: 14px 16px; border: 1px solid var(--rule-2); border-radius: 4px; background: rgba(255, 253, 245, 0.55); }
-.band.is-todo { border-style: dashed; }
-.band.is-now { border-color: var(--ember); }
-.band__head { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-.band__head b { font-weight: 600; }
-.band__head .eyebrow { margin-left: auto; }
-.band__text { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); max-width: 90ch; }
-.band__ask { margin-top: 8px; }
 .stage__ask { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .stage__ask-k { display: inline-block; margin-right: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember-deep); }
 .stage__tasks { list-style: none; margin: 8px 0 0; padding: 0; }

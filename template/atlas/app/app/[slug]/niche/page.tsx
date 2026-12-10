@@ -5,9 +5,10 @@
  * the sort at its right end, every pick a URL, the platform too when the
  * searches hold Instagram posts. Then the findings the agent wrote, the
  * verdict open and one fold per note, the post table, the parameter values
- * and the accounts. Before the phase starts the page shows its state band
- * and the rooms. The search box (`search=`, lib/search.ts) narrows the grid
- * and the three tables together, and stays with every other filter.
+ * and the accounts. Before the phase starts the page shows the rooms; the
+ * phase tracker at the top says where the research stands. The search box
+ * (`search=`, lib/search.ts) narrows the grid and the three tables together,
+ * and stays with every other filter.
  *
  * The curation marks (lib/niche-marks.ts, apps/<slug>/niche/marks.json): in
  * edit mode (`edit=1`) every tile carries Rule out and Study. A ruled-out
@@ -22,7 +23,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 
 import { getApp } from "@/lib/apps";
-import { setupOf } from "@/lib/setup";
 import { PhaseTracker } from "@/components/factory/PhaseTracker";
 import { readAccountTable, readFindings, readPostTable, readValues, type FindingBlock } from "@/lib/findings";
 import { getNiche, listBatches, type BatchPost, type NichePost } from "@/lib/niche";
@@ -41,7 +41,6 @@ import { NicheFilters, type Pick } from "@/components/factory/NicheFilters";
 import { NicheVideo } from "@/components/factory/NicheVideo";
 import { PostSearch } from "@/components/factory/PostSearch";
 import { PlatformIcon, PlatformSwitch, viewOf } from "@/components/Platform";
-import { StateBand } from "@/components/factory/StateBand";
 
 export const dynamic = "force-dynamic";
 
@@ -186,7 +185,6 @@ export default async function NichePage({ params, searchParams }: { params: Prom
   if (!app) notFound();
   const one = (k: string, def = "") => { const v = sp[k]; return ((Array.isArray(v) ? v[0] : v) ?? def) || def; };
   const s = encodeURIComponent(slug);
-  const phase = setupOf(slug).phases.find((p) => p.key === "niche")!;
   const raw = app?.niche ?? "The niche";
   const nicheName = raw.charAt(0).toUpperCase() + raw.slice(1);
   const niche = getNiche(slug);
@@ -200,21 +198,11 @@ export default async function NichePage({ params, searchParams }: { params: Prom
   const values = readValues(slug);
   const accounts = readAccountTable(slug);
 
-  const band = phase.state !== "done" ? (
-    <StateBand
-      state={phase.state}
-      text="The niche phase fills this page: two TikTok searches, the Photo tab for slideshows and the general search for recent videos, then up to ten posts from your own scroll, pulled slide by slide and read. The findings are written into three files and shown here as they are."
-      ask={phase.ask ?? (phase.state === "todo" ? "nothing yet; the phase starts once the app is read" : null)}
-      phase="phase 4 · the niche"
-    />
-  ) : null;
-
   if (!niche && !batches.length && !findings) {
     return (
       <div className="page stack">
         <PhaseTracker slug={slug} />
         <header className="prod__head"><div><h1 className="prod__title">{nicheName} <em>· the niche</em></h1><p className="prod__counts">Nothing read yet</p></div></header>
-        {band}
         <Section title="The posts"><Room text="One tile per post, searched or from your own scroll: cover, handle, views, saves per view. The winners marked; your marks, Rule out and Study, in edit mode." small="fills at the niche" /></Section>
         <Section title="The findings"><Room text="What the posts taught, read slide by slide: the verdict, one fold per note, the post table." small="fills at the niche" n={2} /></Section>
       </div>
@@ -319,7 +307,6 @@ export default async function NichePage({ params, searchParams }: { params: Prom
           <p className="prod__counts">{counts.map((c, i) => <span key={i}>{i ? " · " : ""}{c}</span>)}</p>
         </div>
       </header>
-      {band}
 
       {!tiles.length && (postTable || values.length || accounts) ? searchBox(false) : null}
 
