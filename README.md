@@ -5,8 +5,6 @@
 ### 1. What you need first
 
 - A Mac or a Linux computer.
-- Access to the private GitHub repo `supalabsdev/tiktok-researcher`.
-- The GitHub CLI, signed in: `brew install gh`, then `gh auth login`, then `gh auth setup-git`.
 - git, curl, Python 3.9 or newer, and ffmpeg: `brew install git python ffmpeg`.
   On Debian or Ubuntu: `sudo apt install git curl python3 python3-venv ffmpeg`.
 - Node 22.18 or newer, for the Atlas and the Monid CLI: https://nodejs.org.
@@ -16,20 +14,18 @@
 
 ### 2. Install
 
-The one-liner. The repo is private, so curl sends your GitHub token:
+The one-liner:
 
-    curl -fsSL -H "Authorization: Bearer $(gh auth token)" \
-      https://raw.githubusercontent.com/supalabsdev/tiktok-researcher/main/install.sh \
-      | bash -s -- ~/tiktok-research
+    curl -fsSL https://raw.githubusercontent.com/supalabsdev/tiktok-researcher/main/install.sh | bash -s -- ~/tiktok-research
 
 Or, from a clone:
 
     git clone https://github.com/supalabsdev/tiktok-researcher.git
     ./tiktok-researcher/install.sh ~/tiktok-research
 
-Without a folder name, the installer uses `~/tiktok-research`. The installer checks the tools. Then it makes the folder with the 13 skills, the
-scripts, the brain, the Atlas, a `.venv` and the Atlas packages. It spends nothing and asks
-for no key. To upgrade later, run `./researcher update` in the folder, or run the same
+Without a folder name, the installer uses `~/tiktok-research`. The installer checks the
+tools. Then it makes the folder with the 13 skills, the scripts, the brain, the Atlas, a
+`.venv` and the Atlas packages. It spends nothing and asks for no key. To upgrade later, run `./researcher update` in the folder, or run the same
 install command again. Your changed files are kept.
 
 ### 3. Start the agent
