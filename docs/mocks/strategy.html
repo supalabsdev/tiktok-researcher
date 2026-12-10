@@ -73,18 +73,13 @@
 .fr .photo { position: absolute; right: 8%; top: 30%; width: 34%; aspect-ratio: 3 / 4; border-radius: 3px; border: 2px solid #fff; background: radial-gradient(ellipse 40% 30% at 50% 60%, #2b241c 0 55%, transparent 57%), #cdbb9f; }
 
 /* what works: two takes, one quiet band above the three lines */
-.sg-works { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 44px; }
-@media (max-width: 720px) { .sg-works { grid-template-columns: 1fr; } }
-.sg-works h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ember-deep); }
-.sg-works__point { margin: 0 0 12px; font-size: 18px; line-height: 1.4; font-weight: 600; color: var(--ink); }
-.sg-works ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
-.sg-works li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.sg-works li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 1px; background: var(--ink-3); }
-.sg-works li.is-not::before { content: "✕"; width: auto; height: auto; background: none; top: 0; left: 0; font-size: 11px; color: var(--ember-deep); }
+.sg-works { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 80ch; }
+.sg-works li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.sg-works li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--ember); }
+.sg-works li.is-not::before { content: "✕"; width: auto; height: auto; border-radius: 0; background: none; top: 0; left: 2px; font-size: 13px; color: var(--ember-deep); }
+.sg-works li b { color: var(--ink); font-weight: 600; }
 .sg-works li .chip-post { margin-left: 4px; vertical-align: 1px; }
-.sg-works__src { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); }
-.sg-meet { margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--rule-2); display: grid; gap: 6px; }
-.sg-meet p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); max-width: 92ch; }
+.sg-meet { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--rule-2); font-size: 16px; line-height: 1.55; color: var(--ink); max-width: 80ch; }
 .sg-meet b { font-weight: 600; }
 
 /* proof chips: a post, its handle and its numbers; a chip opens the post */
@@ -184,32 +179,17 @@ main { padding-bottom: 80px; }
   <!-- ---------------------------------------------------------- What works -->
   <section class="sg-sec" aria-labelledby="h-works">
     <div class="section__head"><h2 id="h-works">What works</h2></div>
-    <p class="sg-intro">What reaches, and what does not, on each side. Each line links its proof.</p>
-    <div class="sg-works">
-      <div><h3>From the competitor apps</h3>
-        <p class="sg-works__point">The reach sits on persona accounts: one face each, a few posts a day.</p>
-        <ul>
-          <li>Roamy's 16 personas made 23.8M views on 774 posts; the top persona holds 29.7% of it. <a class="chip-post" title="Opens the app on the Competitors tab" href="#app-roamy">Roamy <i>teardown</i></a></li>
-          <li>A persona posts 0.3 to 1.6 times a day and lives weeks to months. A brand handle posts once a week or less, for years. <a class="chip-post" title="Opens the app on the Competitors tab" href="#app-stronger">Stronger <i>teardown</i></a></li>
-          <li>A brand handle with a format of its own wins: Stronger's 5 brand handles hold 60.6% of its reach. Its top post, 41.8M, is a 2-slide photo carousel. <a class="chip-post" title="Opens the app on the Competitors tab" href="#app-stronger">Stronger <i>teardown</i></a></li>
-          <li class="is-not">A brand handle that plays a persona fails: @strongerwithlinda, 24,869 views in a 228M-view network. <a class="chip-post" title="Opens the app on the Competitors tab" href="#app-stronger">Stronger <i>teardown</i></a></li>
-        </ul>
-        <p class="sg-works__src">5 teardowns: jobstep, potto, roamy, stronger, umax · 110 accounts, 4,832 posts</p></div>
-      <div><h3>From the niche</h3>
-        <p class="sg-works__point">One cat and one habit, read as a verdict on the owner.</p>
-        <ul>
-          <li>The top slideshows are owner confessions: "Things I bothered the vet with…", the same line on two accounts a day apart. <a class="chip-post" data-post="7648424634030771477"></a><a class="chip-post" data-post="7648638581749206294"></a></li>
-          <li>Decoders ("what your cat ACTUALLY means") are shared more than saved. <a class="chip-post" data-post="7707660841314684191" data-show="shares"></a><a class="chip-post" data-post="7706903335038635277" data-show="shares"></a></li>
-          <li>On video, one person explains one habit to the camera, with no cat on screen. <a class="chip-post" data-post="7675364042776513823"></a><a class="chip-post" data-post="7686828975573847326"></a></li>
-          <li>Saves come from lists to keep: 3.6 to 4.8% saves, against a batch median of 1.9%. <a class="chip-post" data-post="7594583053415025975" data-show="saves"></a><a class="chip-post" data-post="7660148023472770324" data-show="saves"></a></li>
-          <li class="is-not">An app slide in an advice deck gets the lowest saves of its batch, 0.53 to 0.88%. <a class="chip-post" data-post="7657658973415410977" data-show="saves"></a><a class="chip-post" data-post="7660605513754823968" data-show="saves"></a></li>
-        </ul>
-        <p class="sg-works__src">71 posts in 30 batches · 20 videos in the talking-head study</p></div>
-    </div>
-    <div class="sg-meet">
-      <p><b>They agree:</b> one face or one cat, the same shape again and again, wins on both sides: Roamy's personas, @pet__rank's numbered decoders.</p>
-      <p><b>They differ:</b> none of the five apps posts in the cat niche, so they teach how to run the accounts, and the niche teaches what to post. In the niche, no top post shows an app.</p>
-    </div>
+    <p class="sg-intro">What works in this niche, in short: from the niche read and the findings on 5 competitor apps.</p>
+    <ul class="sg-works">
+      <li><b>Talk about the owner, not the cat.</b> The posts that reach furthest read a cat's habit as a verdict on its owner: a confession, a self-test, "your cat thinks you're its mom". <a class="chip-post" data-post="7648424634030771477"></a></li>
+      <li><b>Decoders get shared; lists get saved.</b> "What your cat actually means" is sent on more than it is kept. How-tos, hauls and schedules are kept, at about twice the median save rate. <a class="chip-post" data-post="7707660841314684191" data-show="shares"></a></li>
+      <li><b>One shape, again and again.</b> The accounts that grow repeat one layout and one cat or one face, often as a numbered series that teases the next part. The competitor apps grow the same way, on persona accounts that post most days.</li>
+      <li><b>On video, one person and one habit.</b> A person explains one behavior to the camera. The cat does not have to be on screen. <a class="chip-post" data-post="7675364042776513823"></a></li>
+      <li><b>Small accounts can reach.</b> Reach does not follow the follower count: a page with a few hundred followers can pass 150K views with the right post.</li>
+      <li class="is-not"><b>Not: the app in the middle of the advice.</b> An app slide inside an advice deck gets the lowest saves in its batch, and no top niche post shows an app. <a class="chip-post" data-post="7657658973415410977" data-show="saves"></a></li>
+      <li class="is-not"><b>Not: a brand account that plays a person.</b> In the competitor networks it fails. A brand account wins only with a format of its own.</li>
+    </ul>
+    <p class="sg-meet"><b>Agree and differ:</b> both sides reward one clear shape, posted often. But none of the five apps posts about cats, so the apps show how to run the accounts, and only the niche shows what to post.</p>
   </section>
 
   <!-- ---------------------------------------------------------- In three lines -->
@@ -428,7 +408,7 @@ main { padding-bottom: 80px; }
     </ol></nav>
   <header class="prod__head"><div><h1 class="prod__title">Strategy <em>· cat care</em></h1><p class="prod__counts">Not written yet</p></div></header>
   <p class="lede lede--full">The agent writes the strategy right after the niche read, from the research on disk. It costs nothing.</p>
-  <section><div class="section__head"><h2>What works</h2></div><ul class="strip strip--empty"><li><div class="pending">Each side's point, with its evidence and proof.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li></ul></section>
+  <section><div class="section__head"><h2>What works</h2></div><ul class="strip strip--empty"><li><div class="pending">A short summary of what works, from both sides.<small>fills at the strategy</small></div></li></ul></section>
   <section><div class="section__head"><h2>In three lines</h2></div><ul class="strip strip--empty"><li><div class="pending">Three lines: the decisions.<small>fills at the strategy</small></div></li></ul></section>
   <section><div class="section__head"><h2>Formats</h2></div><ul class="strip strip--empty"><li><div class="pending">Two to four formats, slideshows and videos, each with its frames, its design and the posts that prove it.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li><li><div class="pending"></div></li></ul></section>
   <section><div class="section__head"><h2>Hooks</h2></div><ul class="strip strip--empty"><li><div class="pending">The best hooks by shape, word for word, and the whole hook bank.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li></ul></section>
