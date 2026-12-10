@@ -40,7 +40,7 @@ the strategy is written (`/app/<slug>/strategy`), and to what they ask about.
 If this is a fresh checkout, start with the `setup` skill. The app comes first: your
 first message asks about the user's app (the repo, the App Store link or the website);
 in the same turn you check the tools and the brain and start the Atlas server. When the
-answer names the app, you open its Competitors tab in that turn. The Monid key is asked for
+answer names the app, you open its Setup page (`/app/<slug>/setup`) in that turn. The Monid key is asked for
 later, right before the first search (the `apps` skill: first how Monid is used, what it
 costs, and that it is spent only with their yes on a cap; then `./researcher key`). While
 that first search runs, ask which competitor apps they already know. The user confirms
