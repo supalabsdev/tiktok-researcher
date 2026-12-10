@@ -54,7 +54,7 @@ cost Monid reports.
 State the bill in one message, for the confirmed creators not harvested yet: about **one
 cent a creator** — 20 posts × $0.00045 = $0.009 above the bar, half that below it. So 20
 creators are at most $0.18. (Monid lists
-the scraper at $0.0003 a post in Dec 2026; the kit counts $0.00045.) Get one yes on that
+the scraper at $0.0003 a post in Dec 2026; the researcher counts $0.00045.) Get one yes on that
 number, not one for each app or creator.
 
 It is a long serial job: two Monid calls a creator, the covers, a headless read, the media

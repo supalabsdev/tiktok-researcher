@@ -1,6 +1,6 @@
 ---
 name: apps
-description: Stage R1 — find up to five apps in the niche that are promoting on TikTok. Keyword searches through Monid in rounds, with keyword expansion between rounds. At most about 44 cents a round of six keywords, often less. The Monid step (how Monid is used, its cost, the yes on a cap, then ./researcher key) comes right before the first search; while round 1 runs, ask the user which rival apps they already know and add them to the ledger and the next keywords. The Atlas stays on the app's canvas (/app/<project>/canvas): the phase 3 card, Competitor apps, fills one of its five slots per app found, with the app's icon and name. The stage ends with the user's yes on the app list, in chat.
+description: Stage R1 — find up to five apps in the niche that are promoting on TikTok. Keyword searches through Monid in rounds, with keyword expansion between rounds. At most about 44 cents a round of six keywords, often less. The Monid step (how Monid is used, its cost, the yes on a cap, then ./researcher key) comes right before the first search; while round 1 runs, ask the user which rival apps they already know and add them to the ledger and the next keywords. The Atlas stays on the Atlas tab (/atlas?app=<project>): its five competitor slots fill one per app found, with the app's icon and name. The stage ends with the user's yes on the app list, in chat.
 ---
 
 # Stage R1 — apps
@@ -19,8 +19,8 @@ after 3 pages (44 posts, 17 of the last six months) and "cat care" after 6 (113,
 Writes `research/<project>/searches/*.json`, then rebuilds three tables from every
 search ever run: `scan.tsv` (recurring terms), `handles.tsv` (one row per handle with
 its best post) and `searches.tsv` (the search log). While a round searches, it writes
-`research/<project>/searching.json`: the canvas's phase 3 card shows its empty
-slots searching. The search files are kept for R2 and shown nowhere in the Atlas.
+`research/<project>/searching.json`: the competitor slots at the top of the Atlas tab
+show their empty slots searching. The search files are kept for R2 and shown nowhere in the Atlas.
 
 ## What this stage is for
 
@@ -82,7 +82,7 @@ Do it in this order, in one message, once the round-1 keyword list is ready:
      paged on to 500 posts. The post search is TikHub's video search, $0.001 a page of
      20: about $0.006 a keyword. The slideshow search is $0.0015 a page of 20, at most 25
      pages ($0.0375), and the Photo tab usually ends after a few pages. So a keyword
-     usually costs 1-2 cents. When an endpoint keeps failing, the kit moves on to the
+     usually costs 1-2 cents. When an endpoint keeps failing, the researcher moves on to the
      next one (ScrapeCreators, then apidojo at $0.00045 a result), which costs more: at
      most about $0.074 a keyword. Say the figure of round 1 (six keywords: usually about
      $0.10, at most about $0.44) and of all of R1 (a cap of about $1.35 covers three
@@ -110,15 +110,15 @@ When the user says yes and the check is green, record the cap:
 
     scripts/state.py cap <project> r1 <usd>
 
-**The Atlas stays on the app's canvas for this whole stage.** Do not open All Posts or
+**The Atlas stays on the Atlas tab for this whole stage.** Do not open All Posts or
 any other page. If the user left it, send it back once, right before round 1 starts:
 
-    scripts/atlas.sh --open "/app/<project>/canvas"
+    scripts/atlas.sh --open "/atlas?app=<project>"
 
-On the canvas, the phase 3 card, Competitor apps, has five slots. While a round runs, the empty
+At the top of the Atlas tab, The competitor apps has five slots. While a round runs, the empty
 slots show a slow searching state; each slot fills with an app's icon and name when you
 add the app (§ Rounds, step 3). The searches' posts are saved for R2 and shown nowhere.
-Say so in one line: "Watch the Competitor apps card on the canvas: each app fills a slot
+Say so in one line: "Watch the competitor apps at the top of the Atlas tab: each app fills a slot
 as I find it." Do it once, not per round.
 
 Then the rounds run without a yes each. `apps.sh` prints the R1 spend against the cap
@@ -178,7 +178,7 @@ carries the apps the user named while round 1 ran.
    a channel name, across **several handles**. One handle using a hashtag is an account,
    not an app. When a term looks like an app but you are not sure, open the best post's
    URL from `handles.tsv` and look. Add what you are sure of, and fetch its icon at once
-   (free, the App Store), so its slot on the canvas fills:
+   (free, the App Store), so its slot on the Atlas tab fills:
 
         scripts/state.py app <project> <app> "<evidence: N handles, hashtag #x, best post 1.2M>"
         scripts/state.py app-set <project> <app> round <n>
@@ -240,7 +240,7 @@ Wait for the answer. Then record it:
 An app the user removes: `scripts/state.py app-set <project> <app> note "removed by the
 user: <their words>"`, and leave it out of the confirmation. An app they add goes in as
 in § While round 1 runs, then into the confirmation. `network.sh` refuses an app that is
-not confirmed, before any call. The slots on the canvas show "confirmed".
+not confirmed, before any call. The slots on the Atlas tab show "confirmed".
 
 ## Finish
 

@@ -69,7 +69,7 @@ user brought, **verbatim**: never rewrite, shorten or resolve a link here (a sho
 in the note column, unchanged. A second hand-in on the same day appends rows to the
 same file.
 
-Tick nothing yourself: the canvas's "links brought" count comes from this file.
+Tick nothing yourself: the niche phase's "links brought" count comes from this file.
 
 `LINKS.md` is the first of the three files the Atlas niche page reads from a batch
 folder; `niche-fetch` writes `posts.raw.json` and `niche-read` writes `BATCH.md`.

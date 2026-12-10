@@ -79,8 +79,8 @@ is itself a finding. Do not add, drop or reorder them.
    alive or dead. Then the kill rule you can read off it.
 4. **Format portfolio** — every format tried, who uses it, its best post, and a verdict.
 5. **Hook patterns** — the reusable structures, quoted verbatim from `TOP-POSTS.md` and
-   the `notes.md`, with view counts as evidence. This is the section `video-plan` will
-   actually use for a hook.
+   the `notes.md`, with view counts as evidence. This is the section a content factory
+   (ugckit's `video-plan`) will actually use for a hook.
 6. **Product insertion** — where the app appears in the creative and in the caption,
    quoted verbatim. Including "it does not" where that is the answer.
 7. **Conversion strategy** — the whole path from view to install: bio link, pinned
@@ -119,16 +119,15 @@ posts read. Choose on views first, then on whether it is recreatable: a post who
 effect is a face and a phone is worth recreating; one that turns on a specific person's
 following is not. Say which you picked and why in one sentence.
 
-It is not made at once. When the user's plan has a video row for it (`production/PLAN.md`,
-the `plan` skill, "A video row"), the row's `Source` is this post and `Recreate` is `close`
-or `structure`; the `reference-read` skill reads it (`scripts/reference/read.sh <slug>
-research/<project>/<app>/<handle>/<post-id>`, which also marks it the handle's winner in
-the ledger), and video planning and the character pipeline make it. Without a plan yet,
-say the pick in the report and stop.
+Mark it in the ledger, so the content factory finds it:
 
-**If the best post is a slideshow, it cannot be read:** there is no video to measure
-(`read.sh` refuses a photo post). Pick the best *video* post instead, or plan the video
-from this teardown with no `Recreate`: `video-plan` reads the teardown as evidence.
+    scripts/state.py handle-set <project> <app> <handle> winner <post-id>
+
+Nothing is made from the pick here. The content factory (ugckit) recreates it later, as a
+video row of its plan with this post as its `Source`. Say the pick in the report and stop.
+
+**If the best post is a slideshow, it cannot be recreated as a reference:** there is no
+video to measure. Pick the best *video* post instead.
 
 ## Finish
 

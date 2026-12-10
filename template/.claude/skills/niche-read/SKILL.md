@@ -27,9 +27,10 @@ slides at once. Transcribe the on-image text **verbatim**: original spelling,
 capitalisation, typos, emoji.
 
 A video whose sheets show one face reacting without speech (surprise, regret, disbelief, a
-jaw drop) is a reaction a later reaction hook can use: add the range to the reaction
-library, `scripts/planning/reactions.py add <post dir> <start_s> <end_s> --tags ...`, then
-`describe` it with what you saw and `fill` it. It goes in as `proposed`; free.
+jaw drop) is a reaction a later reaction hook can use. Note it in `BATCH.md` under
+**Reaction candidates**: the post key, the range in seconds and a few words of what the
+face does. The reaction library is the content factory's (ugckit): it reads this list.
+Free.
 
 ## 1b. Drop the off-niche posts
 
@@ -89,7 +90,7 @@ is marked **`niche`**.
   the app accounts do with the app, **what the videos teach** in its own block, and a
   last block **Confirms** …: what confirms the brain, what contradicts it, what is new.
   Where the niche and the competitor apps disagree, say so in one line and leave the
-  decision to `app-fit`.
+  decision to the strategy (the content factory's `app-fit`).
 - **`anatomy.md`**: one row per post read under `## Post table`, the anatomy's columns
   exactly, then `Source` = `niche` and `Kind` = `slideshow` | `video`. A value the niche
   adds goes into that parameter's value table with `Seen in: <niche> (niche)`.
@@ -105,10 +106,8 @@ Ask once: another recipe round, more hand-ins, or enough for now. A second batch
 another date is a second folder and a second dated section.
 
 **A video worth recreating.** When a video post of the batch is worth your own version
-(its hook and structure fit a handle), say so in the batch file with its key; the user may
-add a video row for it to the plan, with the post in `Source` and `Recreate` filled (the
-`plan` skill, "A video row"). It is then read by `reference-read`. Nothing is read or
-planned from here.
+(its hook and structure fit the app), say so in the batch file with its key. The content
+factory (ugckit) may recreate it later. Nothing is read or planned from here.
 
 ## Finish
 
@@ -123,4 +122,5 @@ Report the batch file, the three findings files with their row counts, and the t
 three findings the strategy will use (the format that repeats across handles, the
 density-to-saves rule, the app slot the app accounts use). Stage 3 is filled when one
 batch is read and the trio exists. Do not open the niche page (it opens once, at the
-handoff). Then run the `account-architecture` skill.
+handoff). This is the end of the research (step 20). The user's next steps (the account
+set, the handles, the plan and production) belong to the content factory, ugckit.

@@ -1,16 +1,16 @@
 ---
 name: product
-description: Phase 2 of the slideshow path (stage R0 of the research), and the first question setup asks — understand the user's own app before any research. Reads a store listing, a website, a document or a repo and writes apps/<slug>/APP.md with the facts, the market, the niche and the hero features, plus product.json and icon.jpg, the callout facts. The product screens (PRODUCT-SCREENS.md) wait for the first deck. One free script, no cost.
+description: Phase 2 of the research (stage R0), and the first question setup asks — understand the user's own app before any research. Reads a store listing, a website, a document or a repo and writes apps/<slug>/APP.md with the facts, the market, the niche and the hero features, plus product.json and icon.jpg, the store facts. One free script, no cost.
 ---
 
 # Phase 2 — the app (R0)
 
 You read what the user gives you and write `apps/<slug>/APP.md`. One script,
-`scripts/product-facts.sh`, fetches the callout facts (`product.json`, `icon.jpg`).
+`scripts/product-facts.sh`, fetches the store facts (`product.json`, `icon.jpg`).
 
 This is the first thing a new user is asked: setup opens with the question about the
 app (the repo they can share, the App Store link or the website) and runs this skill on
-the answer, right after it opens the Atlas on this app's canvas (the `setup` skill,
+the answer, right after it opens the Atlas tab for this app (the `setup` skill,
 § 2: the slug, `state.py init <slug>`, then the page). No key is needed here: nothing
 in this phase spends. The Monid key is asked for at the first spend, in phase 3.
 
@@ -54,7 +54,7 @@ Any of these, in any mix. Read all of what is given, not the first page of it.
   "<subtitle>" [icon]`; the source is recorded as `typed`.
 
 The fallback chain is that order: id, repo, website, typed. `product.json` records
-which one it came from in `source`; the Organic Factory UI shows the source next to the card. An
+which one it came from in `source`; the Atlas shows the source next to the card. An
 Android-only or not-yet-listed app has no lookup: use the repo or the site, and say so
 in the gaps section.
 
@@ -81,8 +81,9 @@ in the gaps section.
        |---|---|---|---|
        | 1 | Behaviour translator | the clip read: Dayprint, typical behaviours | |
 
-   The last column stays **blank**. Phase 7 (`app-fit`) fills it with the still-frame
-   test, because that test needs the formats the niche phases find. Do not guess it.
+   The last column stays **blank**. The content factory (ugckit, its `app-fit` skill)
+   fills it later with the still-frame test, because that test needs the formats the
+   niche phases find. Do not guess it.
 4. **## Market and language** — the store category as the store names it (Health &
    Fitness, Lifestyle, …), the copy's language, the target country if known.
 5. **## Niche** — one short phrase, two or three words, in the language people type into
@@ -102,15 +103,6 @@ Then record the niche where the scripts read it:
     scripts/state.py niche <slug> "<the phrase>"
     scripts/state.py app-set <slug> <app> note "our own app"   # only after phase 3 has the ledger
 
-## Not here: the product screens
-
-`apps/<slug>/PRODUCT-SCREENS.md`, the screens and components a callout can show, is not
-written at R0. Nothing in the research reads it, and writing it here delays the first
-search. The first step that needs it writes it, just in time: the first `deck` (the
-`deck` skill § The product screens), or the first `video-plan` for a video. Note in
-`APP.md` what you saw of the screens (the listing's screenshots, the repo's screen files)
-only where it is a fact of the sections above.
-
 ## Where the niche is not obvious
 
 Some products sit between two niches. Pick the one whose audience already watches content
@@ -122,15 +114,15 @@ not pick at random.
 
 The user has only a niche or an app name. Record the phrase (`state.py init`, `state.py
 niche`) and write nothing under `apps/` yet; phases 3 and 4 run on the phrase, and the
-canvas shows stage 1 as waiting for the user. When the app exists, come back here.
+Atlas tab's state band shows the app as waiting for the user. When the app exists, come back here.
 
 ## Finish
 
     scripts/state.py set <slug> product done
 
-Report the niche phrase, the search-word list and the callout facts as written (name,
+Report the niche phrase, the search-word list and the store facts as written (name,
 subtitle, source), and ask the user to confirm the phrase and the words before phase 3
 spends on them. Phase 2 is filled when `APP.md` exists and `product.json` has a source:
-give the user http://localhost:3210/app/<slug>/canvas (the Organic Factory UI runs since setup;
-start it with the `atlas` skill if it does not). The canvas then shows phase 3 waiting
-on the Monid key, which the `apps` skill asks for before its first round.
+give the user http://localhost:3210/atlas?app=<slug> (the Atlas runs since setup; start it
+with the `atlas` skill if it does not). The Atlas tab then shows the competitor apps phase
+waiting on the Monid key, which the `apps` skill asks for before its first round.
