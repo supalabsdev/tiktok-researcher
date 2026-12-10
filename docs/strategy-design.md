@@ -41,7 +41,7 @@ the agent to choose. The whole file stays under 150 lines and about 10 KB.
 | # | Section | Limit | Each item holds |
 |---|---|---|---|
 | 1 | **What works** | exactly 2 takes, at most 35 words each | one take **from the competitor apps** and one **from the niche**: what wins there, with one number and its source |
-| 2 | **In short** | exactly 3 lines, at most 30 words each | the three decisions, in plain words |
+| 2 | **In three lines** | exactly 3 lines, at most 30 words each | the three decisions, in plain words |
 | 3 | **Formats** | 2 to 4, slideshows and videos | a name; its kind (slideshow or video); its job (reach, saves, or both); **the frames** and **the design** in fixed fields; 2 or 3 proof posts; one line on how the app uses it |
 | 4 | **Topics** | 4 to 6, plus one **Avoid** line (at most 5 topics) | a name; its job; 1 proof post |
 | 5 | **Angles** | 3 or 4 | a name; one line; its job; 1 or 2 proof posts |
@@ -54,6 +54,8 @@ the agent to choose. The whole file stays under 150 lines and about 10 KB.
 **What works** comes first because it is the "why" under the three decisions: the
 competitor take says what the app accounts do that reaches; the niche take says what
 wins with the audience. Each take names its source (the teardowns, or the batches read).
+The first sentence of a take is its point: short, and readable alone. The page sets it
+in bold.
 
 **The design of a format** is what makes a strategy usable: the post as it must look.
 A format is a **slideshow** or a **video**, and each kind has its own fixed fields, one
@@ -111,7 +113,7 @@ Source: the teardowns of jobstep, potto, roamy, stronger, umax
 **From the niche:** one cat and one behavior, read as a verdict on the owner, …
 Source: 71 posts in 30 batches
 
-## In short
+## In three lines
 - Lead with what your cat's habits say about *you*: those posts are shared, not only saved.
 - …
 
@@ -157,7 +159,7 @@ row, not typed into the strategy. The agent decides; the files prove.
 | Section | Read from | Chosen by |
 |---|---|---|
 | What works | from the competitor apps: the `competitor apps` section of the findings (`apps-learnings`) and the teardowns (`research/<slug>/<app>/TEARDOWN.md`); from the niche: the batch tables and the Niche tab's winners | the one pattern with the most reach behind it on each side, with its number |
-| In short | the sections below | the agent, after it writes them |
+| In three lines | the sections below | the agent, after it writes them |
 | Formats | the niche post tables (`batches/<date>/BATCH.md`, the `Kind` and format tag columns); the per-post notes (picture, text, slides; for a video, the beats with their times, the camera and the transcript's first and last lines); the competitor teardowns, § formats (`research/<slug>/<app>/TEARDOWN.md`) | formats seen on 2 or more handles with winners; the design fields from the per-post notes of their best posts; the CTA from what the winners ask for, on the last slide, in the caption or in the voice |
 | Topics | the BATCH.md topic tag; the user's Study marks (`niche/marks.json`); `niche/CLEANUP.md` for **Avoid** | topics of winner posts; a topic only of Rule-out posts goes to Avoid |
 | Angles | the BATCH.md angle tag; the learnings' "Hook patterns seen" families | angles with winners on 2 or more handles; the job from saves/view against shares/view |
@@ -209,11 +211,12 @@ fold goes in the Atlas change.
 at a time.
 
 - **The head**: "Strategy" and one line: what it was written from, and when.
-- **What works**: two short takes side by side in one quiet band, "From the competitor
-  apps" and "From the niche", each with its source in small type. It is small on purpose:
-  the three lines under it are the page's main text.
-- **In short**: three lines in large type. With What works, the only thing above the fold
-  besides the head.
+- **What works**: a full section, with a heading like every other section. The two takes
+  sit side by side in two cards, "From the competitor apps" and "From the niche", in body
+  text as large as the three lines. Each take starts with its point in bold, so it reads
+  at a glance; its source is in small type below it. On a narrow screen the cards stack.
+- **In three lines**: the three decisions, numbered, in large type, under their own
+  heading. With What works, the only thing above the fold besides the head.
 - **Formats**: one card each, with its kind (slideshow or video) and its job. The frames
   come first, across the full width of the card: 5 slides, or 5 video keyframes with their
   times, each with a short label. The fields come below the frames, one row each, and

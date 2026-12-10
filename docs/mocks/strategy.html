@@ -26,6 +26,7 @@
 .sg-short li::before { content: counter(s); font-family: var(--font-instrument), var(--serif); font-style: italic; font-size: 22px; line-height: 1.1; color: var(--ember-deep); }
 
 .sg-sec { margin-top: 44px; }
+.prod__head + .sg-sec { margin-top: 0; }
 .sg-sec > .section__head h2 { font-size: 22px; }
 .sg-intro { margin: -4px 0 14px; font-size: 13.5px; color: var(--ink-3); max-width: 70ch; }
 
@@ -72,14 +73,13 @@
 .fr .photo { position: absolute; right: 8%; top: 30%; width: 34%; aspect-ratio: 3 / 4; border-radius: 3px; border: 2px solid #fff; background: radial-gradient(ellipse 40% 30% at 50% 60%, #2b241c 0 55%, transparent 57%), #cdbb9f; }
 
 /* what works: two takes, one quiet band above the three lines */
-.sg-top { display: grid; gap: 30px; }
-.sg-works { margin: 0; padding: 14px 18px 16px; border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); }
-.sg-works > .eyebrow { margin: 0 0 10px; }
-.sg-works__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
-@media (max-width: 640px) { .sg-works__row { grid-template-columns: 1fr; } }
-.sg-works h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--ink); }
-.sg-works p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-.sg-works small { display: block; margin-top: 6px; font-size: 11.5px; color: var(--ink-4); }
+.sg-works { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 720px) { .sg-works { grid-template-columns: 1fr; } }
+.sg-works li { padding: 18px 20px 16px; border: 1px solid var(--rule-2); border-radius: 10px; background: var(--paper-2, rgba(0,0,0,.02)); }
+.sg-works h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ember-deep); }
+.sg-works p { margin: 0; font-size: 18px; line-height: 1.45; color: var(--ink); }
+.sg-works p b { font-weight: 600; }
+.sg-works small { display: block; margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
 
 /* proof chips: a post, its handle and its numbers; a chip opens the post */
 .sg-proof { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -175,25 +175,29 @@ main { padding-bottom: 80px; }
     <p class="sg-when">Written 10 December 2026 from 71 niche posts in 30 batches and 5 competitor apps · <a href="#setup">Setup</a></p>
   </div></header>
 
-  <div class="sg-top">
-  <section class="sg-works" aria-labelledby="h-works">
-    <h2 class="eyebrow" id="h-works">What works</h2>
-    <div class="sg-works__row">
-      <div><h3>From the competitor apps</h3>
-        <p>The reach sits on persona accounts, one face each, a few posts a day: Roamy's 16 personas made 23.8M views. The app comes in last, as an end card.</p>
-        <small>5 teardowns: jobstep, potto, roamy, stronger, umax</small></div>
-      <div><h3>From the niche</h3>
-        <p>One cat and one habit, read as a verdict on the owner. On slides, drawn decoders and owners' photos win; on video, one person explaining a habit to the camera.</p>
-        <small>71 posts in 30 batches · 20 videos in the talking-head study</small></div>
-    </div>
+  <!-- ---------------------------------------------------------- What works -->
+  <section class="sg-sec" aria-labelledby="h-works">
+    <div class="section__head"><h2 id="h-works">What works</h2></div>
+    <p class="sg-intro">One take from the competitor apps, one from the niche. Each one names its proof.</p>
+    <ul class="sg-works">
+      <li><h3>From the competitor apps</h3>
+        <p><b>Persona accounts carry the reach:</b> one face each, a few posts a day. Roamy's 16 personas made 23.8M views. The app comes in last, as an end card.</p>
+        <small>5 teardowns: jobstep, potto, roamy, stronger, umax</small></li>
+      <li><h3>From the niche</h3>
+        <p><b>One cat and one habit, read as a verdict on the owner.</b> On slides, drawn decoders and owners' photos win. On video, one person explains a habit to the camera.</p>
+        <small>71 posts in 30 batches · 20 videos in the talking-head study</small></li>
+    </ul>
   </section>
 
-  <ol class="sg-short" aria-label="In short">
-    <li>Lead with what your cat's habits say about you. These decoders reach, and people send them on: on the top decoders, shares beat saves.</li>
-    <li>Make four formats: a drawn decoder series for reach, an owner's confession in real photos and a talking-head explainer for both, a how-to list for saves.</li>
-    <li>No one in the niche promotes an app. Catwise takes the last slide of the decoder: film it, and the app tells you what it means.</li>
-  </ol>
-  </div>
+  <!-- ---------------------------------------------------------- In three lines -->
+  <section class="sg-sec" aria-labelledby="h-short">
+    <div class="section__head"><h2 id="h-short">In three lines</h2></div>
+    <ol class="sg-short">
+      <li>Lead with what your cat's habits say about you. These decoders reach, and people send them on: on the top decoders, shares beat saves.</li>
+      <li>Make four formats: a drawn decoder series for reach, an owner's confession in real photos and a talking-head explainer for both, a how-to list for saves.</li>
+      <li>No one in the niche promotes an app. Catwise takes the last slide of the decoder: film it, and the app tells you what it means.</li>
+    </ol>
+  </section>
 
   <!-- ---------------------------------------------------------- Formats -->
   <section class="sg-sec" aria-labelledby="h-formats">
@@ -402,7 +406,7 @@ main { padding-bottom: 80px; }
   <header class="prod__head"><div><h1 class="prod__title">Strategy <em>· cat care</em></h1><p class="prod__counts">Not written yet</p></div></header>
   <p class="lede lede--full">The agent writes the strategy right after the niche read, from the research on disk. It costs nothing.</p>
   <section><div class="section__head"><h2>What works</h2></div><ul class="strip strip--empty"><li><div class="pending">One take from the competitor apps, one from the niche.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li></ul></section>
-  <section><div class="section__head"><h2>In short</h2></div><ul class="strip strip--empty"><li><div class="pending">Three lines: the decisions.<small>fills at the strategy</small></div></li></ul></section>
+  <section><div class="section__head"><h2>In three lines</h2></div><ul class="strip strip--empty"><li><div class="pending">Three lines: the decisions.<small>fills at the strategy</small></div></li></ul></section>
   <section><div class="section__head"><h2>Formats</h2></div><ul class="strip strip--empty"><li><div class="pending">Two to four formats, slideshows and videos, each with its frames, its design and the posts that prove it.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li><li><div class="pending"></div></li></ul></section>
   <section><div class="section__head"><h2>Hooks</h2></div><ul class="strip strip--empty"><li><div class="pending">The best hooks by shape, word for word, and the whole hook bank.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li></ul></section>
 </div>
