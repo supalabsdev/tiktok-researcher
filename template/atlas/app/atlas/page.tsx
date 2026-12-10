@@ -13,22 +13,19 @@
  * when R2 starts, after a free run fills the table with the creators R1
  * already found. When a creator's harvest lands, its row fills in place (the
  * same key). A new creator joins the list's end with a short fade
- * (components/LiveList.tsx). Before the phase starts, the state band and the
- * rooms.
+ * (components/LiveList.tsx). Before the phase starts, the rooms.
  */
 
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { defaultApp, getApp } from "@/lib/apps";
-import { canvasOf } from "@/lib/canvas";
 import { evidenceOf, promotersFound } from "@/lib/competitors";
 import { brandsOf, commas, views, type Account, type Brand } from "@/lib/data";
 import { ledgerApps } from "@/lib/ledger";
 import { Face, Room, Section } from "@/components/factory/Bits";
 import { LiveList } from "@/components/LiveList";
 import { NicheFilters, type Pick } from "@/components/factory/NicheFilters";
-import { StateBand } from "@/components/factory/StateBand";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Atlas — TikTok Researcher" };
@@ -84,7 +81,6 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
   const s = slug ? encodeURIComponent(slug) : "";
   const brands = slug ? brandsOf(slug) : [];
   const view = one("view", "flat") === "orb" ? "orb" : "flat";
-  const phase = slug ? canvasOf(slug).phases.find((p) => p.key === "apps") ?? null : null;
 
   const base = (patch: Record<string, string | null>) => {
     const u = new URLSearchParams();
@@ -109,9 +105,6 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
     return (
       <div className="page stack">
         <header className="prod__head"><div><h1 className="prod__title">Atlas</h1><p className="prod__counts">{app ? "No app torn down yet" : "No app yet"}</p></div></header>
-        {phase ? (
-          <StateBand state={phase.state === "done" ? "done" : phase.state} text="The competitor apps phase fills this page: the apps in the niche found from the niche phrase, their networks harvested, one teardown each, then one read across all of them. Every claim one click from the post that proves it." ask={phase.ask ?? (phase.state === "todo" ? "nothing yet; the phase starts once the app is read" : null)} phase="phase 3 · competitor apps" />
-        ) : null}
         <Section title="The apps"><Room text="One card per app torn down: the store facts, the network in numbers, the top posts." small="fills at competitor apps" /></Section>
         <Section title="The handles"><Room text="Every account the research holds, filterable and sortable." small="fills at competitor apps" n={1} /></Section>
       </div>
@@ -158,7 +151,6 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
           <Link className={`settoggle__opt${view === "flat" ? " is-on" : ""}`} href={base({ view: null })} aria-current={view === "flat" ? "true" : undefined}>flat</Link>
         </div>
       </header>
-      {phase && phase.state !== "done" ? <StateBand state={phase.state} text={`${phase.sentence} The orb turns as the networks come in; the cross-app read comes last.`} ask={phase.ask} phase="phase 3 · competitor apps" /> : null}
 
       {view === "orb" ? (
         <section className="rview" aria-label="The orb">
