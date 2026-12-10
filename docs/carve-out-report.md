@@ -82,6 +82,35 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
 6. **`doctor.py`** checks only what the research needs: the tools, the brain, the
    `.venv`, the transcription package (as information), the Monid key and the agent link.
 
+## After the carve-out: the strategy (phase 5)
+
+Added on 2026-12-10, after the approved design (`docs/strategy-design.md`, the mock
+`docs/mocks/strategy.html`). The research now ends one step later, at the strategy:
+
+- A 14th skill, `strategy`, runs right after `niche-read`. It runs `scripts/hook-bank.py`
+  (`apps/<slug>/HOOKS.tsv`, the hook bank) and writes `apps/<slug>/STRATEGY.md`: what
+  works, the three decisions, 2 to 4 formats with their design, topics, angles, hooks,
+  rules, the app's place, and the post picks and reaction candidates for later.
+- The Atlas has a Strategy tab, `/app/<slug>/strategy`, first in the nav; the Setup page
+  and the phase tracker have a fifth phase; `/` goes to the Strategy page once it exists.
+- The ledger stage is `niche-strategy`, not `strategy`: ugckit's own `strategy` stage
+  (the app fit and the plan, after the handles) keeps its name and its meaning.
+- The findings get short for new reads: one `learnings.md` section of at most 20 lines
+  per read, the post table alone in `anatomy.md`, the account table alone in
+  `architecture.md`. The Niche tab no longer shows the "values seen" fold. Existing
+  files are not rewritten.
+
+**ugckit does not use this repo yet, and nothing in ugckit was changed.** When ugckit
+links to this repo (open decision 3), it must:
+
+- read `apps/<slug>/STRATEGY.md` (and `HOOKS.tsv`) as the research's output: the proposal
+  is that `app-fit` starts from it and decides only the account set and the plan, and
+  that the post picks and reaction candidates of its **Later** section feed ugckit's
+  recreation and reaction steps;
+- stop expecting the findings' value tables and long prose sections in new reads;
+- know the ledger stage `niche-strategy` beside its own `strategy` stage;
+- settle the Strategy tab: ugckit's Atlas has a Strategy tab of its own (open decision 4).
+
 ## Open decisions for the user
 
 1. **The canvas.** Decided: the canvas stays as in ugckit, with the four research phases
@@ -92,7 +121,8 @@ exported with `git archive`; nothing in the ugckit repo was changed). Scope: ste
    `install.sh` first, then adds the factory on top (recommended: one source for the
    research, and the same workspace layout); (b) a git submodule or subtree of
    `template/`; (c) a copy. ugckit must then also read `BATCH.md`'s reaction candidates
-   and the ledger's `winner` mark (changes 3 and 4).
+   and the ledger's `winner` mark (changes 3 and 4), and the strategy (§ After the
+   carve-out: the strategy).
 4. **The Atlas in ugckit.** ugckit needs its Home, Studio, Handles, Strategy and
    Reactions tabs back. Should ugckit keep its own full Atlas, or add its tabs to this
    one?

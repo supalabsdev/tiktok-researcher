@@ -1,6 +1,6 @@
 ---
 name: niche-read
-description: Phase 4, the read — every slide, contact sheet and transcript of a batch read from disk, the batch file written, then the second source of the user's findings beside the brain, marked "niche". One counting script; the judging is yours. No cost.
+description: Phase 4, the read — every slide, contact sheet and transcript of a batch read from disk, the batch file written, then the second source of the user's findings beside the brain, marked "niche", kept short. Ends by starting the strategy (phase 5). One counting script; the judging is yours. No cost.
 ---
 
 # Phase 4 — the read (niche-read)
@@ -80,25 +80,26 @@ The shape of the reference batch file, in this order:
 
 Three files under `apps/<slug>/niche/`, the brain's shape. `apps-learnings` created
 them with the `competitor apps` sections and rows; you append. Every section and row
-is marked **`niche`**.
+is marked **`niche`**. They are the evidence log the strategy cites, not the decisions:
+keep them short. The conclusions go to the strategy (§ Finish).
 
-- **`learnings.md`**: a dated section `## <date> — From the niche: <N> posts read slide
-  by slide`. First paragraph `Source: niche — batch <date>, <N> slideshows, <M> videos,
-  <H> handles`. Then bold-led blocks with bullets: the hook patterns seen (with view
-  counts), slide counts, text density and saves/view, sound, visual patterns, the last
-  slide, the engagement ratios, who posts (persona, theme page, brand, ambassador), what
-  the app accounts do with the app, **what the videos teach** in its own block, and a
-  last block **Confirms** …: what confirms the brain, what contradicts it, what is new.
-  Where the niche and the competitor apps disagree, say so in one line and leave the
-  decision to the strategy (the content factory's `app-fit`).
-- **`anatomy.md`**: one row per post read under `## Post table`, the anatomy's columns
-  exactly, then `Source` = `niche` and `Kind` = `slideshow` | `video`. A value the niche
-  adds goes into that parameter's value table with `Seen in: <niche> (niche)`.
-- **`architecture.md`**: one row per account behind the posts under `## Account table`,
-  the architecture's columns, `Source` = `niche`.
+- **`learnings.md`**: one dated section per read, **at most 20 lines**: the heading
+  `## <date> — From the niche: <N> posts read slide by slide`; the source line
+  `Source: niche — batch <date>, <N> slideshows, <M> videos, <H> handles`; a block
+  **Hook patterns seen**, bullets with the hook verbatim and its view count; then at most
+  3 lines, each starting **Confirms**, **Contradicts** or **New**: what confirms the
+  brain, what goes against it, what is new. Where the niche and the competitor apps
+  disagree, say so in one of those lines and leave the decision to the strategy.
+- **`anatomy.md`**: **the post table only**: one row per post read under `## Post table`,
+  the anatomy's columns exactly, then `Source` = `niche` and `Kind` = `slideshow` |
+  `video`. Do not add to the value tables under the layers: each value is already a
+  column of the post table, and the strategy's format designs say which values matter.
+- **`architecture.md`**: **the account table only**: one row per account behind the
+  posts under `## Account table`, the architecture's columns, `Source` = `niche`. No tier
+  or confirms prose.
 
-Nothing is written into `brain/`. Every number comes from the table, every quote from a
-slide.
+Existing sections are not rewritten: the short shape applies to new reads. Nothing is
+written into `brain/`. Every number comes from the table, every quote from a slide.
 
 ## 4. Second round?
 
@@ -120,7 +121,11 @@ too): they are marked by the user's cleanup rules. Check that the batch folder h
 none of the dropped ones.
 Report the batch file, the three findings files with their row counts, and the two or
 three findings the strategy will use (the format that repeats across handles, the
-density-to-saves rule, the app slot the app accounts use). Stage 3 is filled when one
+density-to-saves rule, the app slot the app accounts use). Phase 4 is filled when one
 batch is read and the trio exists. Do not open the niche page (it opens once, at the
-handoff). This is the end of the research (step 20). The user's next steps (the account
-set, the handles, the plan and production) belong to the content factory, ugckit.
+handoff).
+
+Then start the `strategy` skill, without asking: it gathers the hook bank and writes (or,
+after a later read, rewrites) `apps/<slug>/STRATEGY.md`. It costs nothing. The strategy
+is the end of the research (step 21); the account set, the handles, the plan and
+production belong to the content factory, ugckit.

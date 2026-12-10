@@ -16,13 +16,16 @@ The research, in order (AGENTS.md § The phases):
    then `apps-learnings`, the read across all of them.
 4. The niche: `niche-search`, `niche-hunt`, `niche-fetch`, `niche-curate` (the Niche
    tab's marks, after every search and refresh), `niche-read`.
+5. `strategy` — right after the niche read, without asking: the hook bank
+   (`scripts/hook-bank.py`) and `apps/<slug>/STRATEGY.md`. No cost.
 
-The research ends at the niche read. The account set, the handles, the plan, production
-and video belong to the content factory, ugckit. Do not start them here.
+The research ends at the strategy. The account set, the handles, the plan, production
+and video belong to the content factory, ugckit, which reads `STRATEGY.md`. Do not start
+them here.
 
-`atlas` is not a stage: it shows the user the work, in a browser. It has three tabs,
-Niche, All posts and Competitors, and no Home tab; each app also has its Setup page
-(`/app/<slug>/setup`), the phases as cards down to the niche. It serves on
+`atlas` is not a stage: it shows the user the work, in a browser. It has four tabs,
+Strategy, Niche, All posts and Competitors, and no Home tab; each app also has its Setup
+page (`/app/<slug>/setup`), the phases as cards down to the strategy. It serves on
 http://localhost:3220. Start its server in setup,
 right after the install checks, and open no page yet. As soon as the app's name is known,
 make the app's workspace and open its Setup page (`/app/<slug>/setup`), in the same turn. It
@@ -31,7 +34,8 @@ apps, fills one of five slots per app found), goes to the flat view for the prom
 (`scripts/atlas.sh --open "/app/<project>/competitors#handles"`), to the Niche tab only once,
 with Edit marks on, when the first small niche search is ready for the user's cleanup
 (`/app/<slug>/niche?edit=1`), to All posts while the harvest runs
-(`/app/<project>/posts`), to the app's page at a teardown, and to what they ask about.
+(`/app/<project>/posts`), to the app's page at a teardown, to the Strategy page once when
+the strategy is written (`/app/<slug>/strategy`), and to what they ask about.
 
 If this is a fresh checkout, start with the `setup` skill. The app comes first: your
 first message asks about the user's app (the repo, the App Store link or the website);

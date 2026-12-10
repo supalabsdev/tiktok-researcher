@@ -1,7 +1,9 @@
 # The strategy: the research's last step — design
 
-Status: a design for review. Nothing in the Atlas, the skills or ugckit changes until it
-is approved. The clickable mock is [`docs/mocks/strategy.html`](mocks/strategy.html).
+Status: approved and built on 2026-12-10 (the `strategy` skill, `scripts/hook-bank.py`,
+`lib/strategy.ts`, the page `/app/<slug>/strategy`). ugckit is not changed: it does not use
+this repo yet (`docs/carve-out-report.md`). The clickable mock is
+[`docs/mocks/strategy.html`](mocks/strategy.html).
 
 ## 1. The problem
 
@@ -153,11 +155,36 @@ Written 2026-12-10 from 71 niche posts in 30 batches and 5 competitor apps.
 **Proof:** tiktok:7675364042776513823, tiktok:7686828975573847326
 **For Catwise:** reply to a photo comment ("what does it mean when she sits like this") with the app's card.
 
+## Topics
+- **Bond and love signs** — reach. tiktok:7709682616294853902
+- **Kitten training** — saves. tiktok:7706368502394834196
+
+**Avoid:** the sound decoders (purr, chirps), the feet attack at night, breeds, lifespan.
+
+## Angles
+- **What you are to your cat** — reach. The cat's habit read as a verdict on the owner. tiktok:7706903335038635277
+
 ## Hooks
 ### Decoder with ACTUALLY or SECRETLY
 - "weird signs your cat is ACTUALLY bonded with you" — tiktok:7709682616294853902
 …
+
+## Rules
+- **Check the spelling twice.** The post with typos is the weakest of its batch. tiktok:7701204628951567624
+
+## The app's place
+No one in the niche promotes an app. Catwise sits on the decoder's last slide as the next step.
+
+## Later
+### Post picks
+- tiktok:7692948199153093919 Herbert when I don't instantly pick him up: worth a version of our own
+### Reaction candidates
+None in the batches read.
 ```
+
+A job is `reach`, `saves` or `both`, after a dash. A post key can name the rate its chip
+shows, `tiktok:<id>/saves` or `tiktok:<id>/shares`; without it, the chip shows the higher
+one. **Changed**, on a rewrite, is a list of at most 3 lines right after the head.
 
 ## 4. Where each item comes from
 
@@ -271,14 +298,17 @@ No side column, no filters, no edit mode. The only controls are links and folds.
 
 ## 9. Conflicts and open questions
 
-- **The repo's own rule.** `CLAUDE.md` says: "Do not add a skill, a script or an Atlas page
-  for a step after the niche read." The strategy is such a step. The build needs that
-  rule changed to "after the strategy". This design round adds no skill, script or page.
+- **The repo's own rule.** Resolved: with the approval, `CLAUDE.md` now says "nothing after
+  the strategy".
+- **The ledger stage.** ugckit's ledger already has a `strategy` stage (its app fit and
+  plan, after the handles). The research's phase 5 uses the key `niche-strategy`, so the
+  shared ledger keeps one meaning per name.
 - **ugckit reads the findings files.** The findings' shape is shared with ugckit (its
   `app-fit` reads them). Trimming them (§ 6) and the new `STRATEGY.md` must go together
   with a ugckit change. The overlap with ugckit's `app-fit` must be settled: the
   proposal is that `app-fit` reads `STRATEGY.md` and decides only the account set and
-  the plan.
+  the plan. ugckit does not use this repo yet; `docs/carve-out-report.md` lists what it
+  must read when it links to it.
 - **Four formats at most.** The limit is now 2 to 4, slideshows and videos together, so a
   niche with both kinds can show its best of each. The mock shows four for catwise: three
   slideshows and one talking-head video, taken from the 2026-10-01 talking-head study.

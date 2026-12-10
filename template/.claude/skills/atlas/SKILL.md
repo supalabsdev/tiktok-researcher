@@ -1,14 +1,16 @@
 ---
 name: atlas
-description: Starts the Atlas on http://localhost:3220 and walks the user through it by URL. Three tabs, Competitors, Niche and All posts; under the Competitors tab, the orb, a page per app, account, post and thread, and the map; and each app's Setup page, the phases as cards down to the niche. There is no Home tab. Not a stage; run it whenever there is something new to look at.
+description: Starts the Atlas on http://localhost:3220 and walks the user through it by URL. Four tabs, Strategy, Niche, All posts and Competitors; under the Competitors tab, the orb, a page per app, account, post and thread, and the map; and each app's Setup page, the phases as cards down to the strategy. There is no Home tab. Not a stage; run it whenever there is something new to look at.
 ---
 
 # The Atlas
 
-The Atlas is the one interface of the researcher. It has three tabs, in this order:
-**Niche**, **All posts** and **Competitors** (at `/app/<slug>/competitors`). There is no Home tab: `/` goes to the default app's Setup page.
+The Atlas is the one interface of the researcher. It has four tabs, in this order:
+**Strategy**, **Niche**, **All posts** and **Competitors** (at `/app/<slug>/competitors`).
+There is no Home tab: `/` goes to the default app's Strategy page once its `STRATEGY.md`
+exists, else to its Setup page.
 Each app also has its Setup page, `/app/<slug>/setup`: the phases as cards, one under the
-other, from setup down to the niche. It has no tab. Every page of an app lives at
+other, from setup down to the strategy. It has no tab. Every page of an app lives at
 `/app/<slug>/<page>`. The folder is `atlas/` and the command `researcher atlas`.
 
     scripts/atlas.sh            # rebuilds the index, serves http://localhost:3220
@@ -73,6 +75,7 @@ Which page, at which step:
 | R4 `teardown`, at each app's writing | `/brand/<app>` |
 | `niche-curate`, every cleanup | no change: the Atlas stays where it is; the ruled-out (`?marks=out`) and Study (`?marks=study`) views go in chat as links |
 | `apps-learnings`, `niche-read` | no page is named: the user decides |
+| `strategy`, when `STRATEGY.md` is written (the research's end) | `/app/<slug>/strategy` (the Strategy page), once |
 
 Send it once per step, not per file. Do not send it while the user is answering a
 question on another page.
@@ -82,8 +85,13 @@ question on another page.
 Every view is a URL. Give the user the link, one at a time, and say what they are
 looking at in one sentence each.
 
-The three tabs:
+The four tabs:
 
+0. `/app/<slug>/strategy` — the Strategy tab, the research's end: `STRATEGY.md` section by
+   section (what works, the three lines, the formats with their frames and design, the
+   topics, angles, hooks and the whole hook bank, the rules, the app's place). Every
+   proof is a chip that opens its post. Before the file exists, the same headings as
+   empty rooms.
 1. `http://localhost:3220/app/<slug>/competitors` — the Competitors tab:
    one card per torn-down app, then every handle the research holds, filterable and
    sortable (the flat view); `?view=orb` frames the orb (the globe view).
@@ -109,12 +117,13 @@ Under the Competitors tab, the research pages:
 
 The Setup page, with no tab:
 
-10. `/app/<slug>/setup` — the Setup page, the phases as cards, from setup down to the niche,
-    open during onboarding and R1.
+10. `/app/<slug>/setup` — the Setup page, the phases as cards, from setup down to the
+    strategy, open during onboarding and R1. When all five are done, one line under its
+    head leads to the strategy.
 
-While the phases are not all done, a small phase tracker sits at the top of the three
+While the five phases are not all done, a small phase tracker sits at the top of the
 tabs: the phases in a row with their state, a link to the Setup page. It goes away when
-every phase is done.
+the strategy is written and every phase is done.
 
 `scripts/atlas.sh --index` rebuilds every index (the research and the niche).
 

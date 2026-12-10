@@ -21,7 +21,8 @@ the first turn, start the Atlas server in the background, so it is ready, but do
 open it: there is no blank Setup page before an app exists. When the user's answer names
 the app, make its workspace and open its Setup page in the same turn: `/app/<slug>/setup`,
 the page "Setup", with the phases as cards, one under the other (1 Setup, 2 The
-app, 3 Competitor apps, 4 The niche). Then read the app. The user keeps the page open
+app, 3 Competitor apps, 4 The niche, 5 The strategy). The research ends at the fifth,
+the strategy (`apps/<slug>/STRATEGY.md`, the Strategy tab). Then read the app. The user keeps the page open
 and watches each phase fill in as the work goes on.
 
 **The Monid key comes later.** Nothing in setup or in phase 2 (the app) spends money.

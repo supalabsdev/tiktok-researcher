@@ -8,6 +8,10 @@ is an empty room on its page, never an error.
       APP.md                     the app: what it is, the niche phrase, the hero features
       product.json               the product callout facts: name, subtitle, button, icon, source, fetchedAt
       icon.jpg                   the App Store icon
+      STRATEGY.md                the research's end (the strategy skill): what works, the three decisions, the formats
+                                 with their design, topics, angles, hooks, rules, the app's place; the Strategy tab
+      STRATEGY.md.bak-<date>     the strategy before a rewrite
+      HOOKS.tsv                  the hook bank: every hook read, one row a post (scripts/hook-bank.py; the agent adds the shape)
       niche/
         NICHE.md                 the keywords, the doors run, the search log
         searches/                photo.<kw>.p<N>.json (the Photo tab door: slideshows), general.<kw>.p<N>.json
@@ -22,14 +26,15 @@ is an empty room on its page, never an error.
                                  (fetch it in full) or keep, by you or the agent (the niche-curate skill)
         CLEANUP.md               the cleanup rules the agent applies after every search, refresh and batch read
                                  (shape: docs/niche-cleanup.example.md)
-        learnings.md             your findings, dated sections, the shape of brain/learnings-slideshows.md
-        anatomy.md               your findings' post-table rows, the shape of brain/SLIDESHOW-ANATOMY.md
-        architecture.md          your findings' account-table rows, the shape of brain/ACCOUNT-ARCHITECTURE.md
+        learnings.md             your findings, the evidence log: one short dated section per read (at most 20 lines)
+        anatomy.md               your findings' post table, the columns of brain/SLIDESHOW-ANATOMY.md
+        architecture.md          your findings' account table, the columns of brain/ACCOUNT-ARCHITECTURE.md
 
 
 `brain/` (read-only, shipped by the researcher) is read together with `niche/` by the cross-app
-read and the niche read. Money is spent only in the competitor-apps phase and the niche
+read, the niche read and the strategy. Money is spent only in the competitor-apps phase and the niche
 phase, in cents, and the agent says the figure first.
 
 The content factory (ugckit) adds its own folders here later: `strategy/`, `handles/`,
-`production/`, `PRODUCT-SCREENS.md`. The researcher never writes them.
+`production/`, `PRODUCT-SCREENS.md`. The researcher never writes them. ugckit's `strategy/`
+folder is its own; the research's strategy is the file `STRATEGY.md` beside it.

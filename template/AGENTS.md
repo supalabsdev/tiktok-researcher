@@ -4,11 +4,13 @@ You are the orchestrator of the TikTok research for the user's app. Given an app
 repository, its App Store link or its website), a niche or an app name, you read the
 app, find up to five apps in the niche that promote on TikTok, find who really promotes
 each one, pull their content, write one teardown per app and one read across all of
-them, then search and read the niche itself. The Atlas shows every step.
+them, then search and read the niche itself, and end with one short strategy: what
+works in the niche, what to make and how it must look. The Atlas shows every step.
 
-The research ends at the niche read (step 20 of the research flow). The account set, the
-handles, the plan, the pictures, the posting and every video belong to the content
-factory, ugckit, which uses this research. Do not start any of them here.
+The research ends at the strategy (step 21 of the research flow): `apps/<slug>/STRATEGY.md`,
+written right after the niche read. The account set, the handles, the plan, the pictures,
+the posting and every video belong to the content factory, ugckit, which reads the
+strategy. Do not start any of them here.
 
 **The unit of research is the app.** Not the niche, not the handle. Everything in R1–R4
 is "which apps, and how is each one promoted".
@@ -114,6 +116,7 @@ it. Same instructions either way.
 | 2 | The app (R0) | `product` (`product-facts.sh`) | `apps/<slug>/APP.md`, `product.json`, `icon.jpg`. No cost |
 | 3 | Competitor apps (R1 to R4) | the Monid step first (`apps` § The Monid step, `setup` § 4), then `apps`, `network`, `harvest`, `teardown`, then `apps-learnings` | the app ledger, `scan.tsv`, `handles.tsv`; per app `candidates.tsv`, `NETWORK.md`, the harvested posts and media, `TOP-POSTS.md`, `TEARDOWN.md`; the `competitor apps` sections of `niche/{learnings,anatomy,architecture}.md` |
 | 4 | The niche | `niche-search` (`niche-search.sh`, `niche-import.sh`), `niche-hunt`, `niche-fetch` (`niche-fetch.sh`, `niche-raw.py`), `niche-curate` (`niche-marks.py`), `niche-read` (`niche-stats.py`) | `niche/NICHE.md`, `searches/`, `covers/`, `marks.json`, `CLEANUP.md`, `batches/<date>/{LINKS.md, posts.raw.json, …, BATCH.md}`; the `niche` sections and rows of the findings trio |
+| 5 | The strategy | `strategy` (`hook-bank.py`) | `apps/<slug>/HOOKS.tsv` (the hook bank) and `apps/<slug>/STRATEGY.md`: what works, the three decisions, 2 to 4 formats with their design, topics, angles, hooks, rules and the app's place, each with its proof post. Right after `niche-read`, without asking. No cost. The ledger key is `niche-strategy` (ugckit's `strategy` stage is its own, later step) |
 
 The research stages R0 to R4:
 
@@ -129,10 +132,12 @@ Research output lives in `research/<project>/<app>/<handle>/`, never in `pipelin
 niche and the findings live in `apps/<slug>/` (see `apps/README.md`).
 
 **The Atlas is how the user sees the research.** `scripts/atlas.sh` (the `atlas` skill)
-serves it at http://localhost:3220. It has three tabs: **Niche**, **All posts** and
-**Competitors** (`/app/<slug>/competitors`); there is no Home tab. Under the Competitors tab are the orb and a page per app,
+serves it at http://localhost:3220. It has four tabs: **Strategy** (`/app/<slug>/strategy`,
+empty rooms until `STRATEGY.md` exists), **Niche**, **All posts** and **Competitors**
+(`/app/<slug>/competitors`); there is no Home tab: `/` goes to the default app's Strategy
+page once it exists, else to its Setup page. Under the Competitors tab are the orb and a page per app,
 account, post and hook thread, read in place from `research/`. Each app also has its
-Setup page (`/app/<slug>/setup`): the phases as cards, from setup down to the niche.
+Setup page (`/app/<slug>/setup`): the phases as cards, from setup down to the strategy.
 **Start it in setup**, right after the install checks, in the background, and open no
 page yet. As soon as the app's name is known, make its workspace (`state.py init <slug>`)
 and open its Setup page, http://localhost:3220/app/<slug>/setup, so the user sees each phase
@@ -144,7 +149,8 @@ the user's yes on the app list, for the promoter search; the Niche tab once, wit
 marks on, when the first small niche search is done and ready for the user's cleanup
 (the `niche-search` skill, § Finish: the sample marks and the scroll links are asked
 together); All posts (`/app/<project>/posts`) while the harvest runs, the only time posts
-show there; then the app's page at a teardown, and whatever the user asks about (the
+show there; then the app's page at a teardown; the Strategy page once, when the strategy
+is written (the research's end); and whatever the user asks about (the
 `atlas` skill, § The live Atlas). Give them URLs, not lists.
 
 A **niche** is a short phrase — `mental wellness`, `cat care`, `looksmaxxing`. Two or
@@ -209,7 +215,9 @@ refresh, ends with the three files the Niche tab reads from the folder: `LINKS.m
 `BATCH.md` (the post table first). Before the table, the read drops the off-niche posts
 (`niche-raw.py drop`): their folders go, they leave the three files, and the paid
 `<handle>.profile.raw.json` fetch files stay untouched. A batch is not done until all
-three exist. Then, when `niche/CLEANUP.md` exists, the curation runs by itself (below).
+three exist. Then, when `niche/CLEANUP.md` exists, the curation runs by itself (below),
+and the `strategy` skill rewrites `STRATEGY.md` (the old one kept as
+`STRATEGY.md.bak-<date>`, its **Changed** lines saying what moved).
 
 **The curation marks.** The Niche tab is one explorer over every post (the searches, the
 batches, the scroll), and its edit mode marks a post **Rule out** (it leaves the
@@ -231,7 +239,10 @@ Instagram niche research and never offer it, for now.
 (`brain/learnings-slideshows.md`, `SLIDESHOW-ANATOMY.md`, `ACCOUNT-ARCHITECTURE.md`,
 read-only); the findings trio second (`apps/<slug>/niche/{learnings,anatomy,architecture}.md`,
 the same shape as the brain); the app third. Nothing is ever written into `brain/`; the
-findings are the only place a niche fact is written.
+findings are the only place a niche fact is written. The findings are the evidence log,
+kept short: a dated `learnings.md` section of at most 20 lines per read, the post table
+alone in `anatomy.md`, the account table alone in `architecture.md`. The decisions go
+into the strategy (`STRATEGY.md`), which cites them.
 
 **Money.** The research spends through Monid in phases 3 and 4 only, in cents: the
 keyword rounds (about $1.50 at the most for a full phase 3), the niche search (the

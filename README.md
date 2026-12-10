@@ -40,7 +40,7 @@ How to treat me while you do this:
 
 That is all a first-time user needs. Everything below is the manual version.
 
-## The manual way: from a clean machine to the niche read (steps 1 to 20)
+## The manual way: from a clean machine to the strategy (steps 1 to 21)
 
 ### 1. What you need first
 
@@ -64,7 +64,7 @@ Or, from a clone:
     ./tiktok-researcher/install.sh ~/tiktok-research
 
 Without a folder name, the installer uses `~/tiktok-research`. The installer checks the
-tools. Then it makes the folder with the 13 skills, the scripts, the brain, the Atlas, a
+tools. Then it makes the folder with the 14 skills, the scripts, the brain, the Atlas, a
 `.venv` and the Atlas packages. It spends nothing and asks for no key. To upgrade later, run `./researcher update` in the folder, or run the same
 install command again. Your changed files are kept.
 
@@ -89,9 +89,9 @@ The agent asks for the key just before the first search, not before. When it ask
    prompt hides the key. Never paste the key into the chat.
 3. If the `monid` CLI is not there, the agent installs it: `npm install -g @monid-ai/cli`.
 
-### 5. The research, steps 1 to 20
+### 5. The research, steps 1 to 21
 
-The agent takes you through the 20 steps in order, in these groups. Before each search, it tells you the
+The agent takes you through the 21 steps in order, in these groups. Before each search, it tells you the
 cost and waits for your yes. A round costs a few cents.
 
 1. Install and setup (above).
@@ -103,10 +103,14 @@ cost and waits for your yes. A round costs a few cents.
 7. The cross-app read (`apps-learnings`).
 8. The niche: the search, the scroll on your phone, the fetch, the cleanup and the niche
    read (`niche-search`, `niche-hunt`, `niche-fetch`, `niche-curate`, `niche-read`).
+9. The strategy: one short file, `apps/<slug>/STRATEGY.md`, that says what works in your
+   niche, which formats to make and how each post must look, the topics, angles and
+   hooks, and where your app sits. Every point links the post that proves it. It costs
+   nothing (`strategy`).
 
-The work shows in the Atlas: each app's Setup page (the phases as cards, down to the niche)
-and three tabs, Niche, All posts and Competitors. To open it again
-later, run `./researcher atlas`. The research ends at the niche read. The content factory
+The work shows in the Atlas: each app's Setup page (the phases as cards, down to the
+strategy) and four tabs, Strategy, Niche, All posts and Competitors. To open it again
+later, run `./researcher atlas`. The research ends at the strategy. The content factory
 is in ugckit.
 
 ## About
@@ -116,20 +120,24 @@ The TikTok research engine from Supalabs, carved out of ugckit.
 Give it your app. It finds up to five competitor apps that promote on TikTok, finds who
 really promotes each one, harvests their posts, reads the top posts frame by frame, and
 writes one teardown per app and one read across all of them. Then it searches and reads
-your niche. An AI agent (Claude Code or Codex) runs every step; you answer its questions
+your niche, and ends with a short strategy: what to make and how it must look. An AI
+agent (Claude Code or Codex) runs every step; you answer its questions
 and give a yes before each spend. The searches run through Monid, with TikHub and other
 fallback endpoints, and cost cents.
 
-The Atlas shows the work in your browser, in three tabs: Niche, All posts and Competitors.
+The Atlas shows the work in your browser, in four tabs: Strategy, Niche, All posts and
+Competitors.
 
 ## What it covers
 
-Steps 1 to 20 of the research flow: the install, the app, the competitor app search (R1),
+Steps 1 to 21 of the research flow: the install, the app, the competitor app search (R1),
 the promoter search (R2), the harvest (R3), the teardown (R4), the cross-app read, the
-niche search, the phone scroll, the niche fetch, the cleanup and the niche read.
+niche search, the phone scroll, the niche fetch, the cleanup, the niche read and the
+strategy.
 
 The content factory (the account set, the handles, the plan, the pictures, the posting
-and the videos) stays in ugckit. ugckit uses this engine for its research.
+and the videos) stays in ugckit. ugckit uses this engine for its research, and starts
+from its strategy.
 
 ## Tests
 
