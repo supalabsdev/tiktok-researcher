@@ -1,6 +1,46 @@
 # TikTok Researcher
 
-## Start here: from a clean machine to the niche read (steps 1 to 20)
+## The easiest way in
+
+Open any coding agent — Claude Code, Cursor, Codex — and paste this. It installs
+everything and walks you through the rest, one step at a time.
+
+```
+Set up TikTok Researcher for me in a new folder called tiktok-research, then take me through setup.
+
+1. Run exactly this in the terminal:
+   curl -fsSL https://raw.githubusercontent.com/supalabsdev/tiktok-researcher/main/install.sh | bash -s -- ~/tiktok-research
+
+2. Go into the tiktok-research folder, read AGENTS.md, and follow it.
+
+3. The stage instructions are plain markdown files, one per stage, under
+   .claude/skills/<stage>/SKILL.md. Any agent can read them; the folder name
+   is only where Claude Code looks. Read the setup one,
+   .claude/skills/setup/SKILL.md, and do everything it says, in order. When it
+   is done, go straight on to my app: setup says how.
+
+The key moments. Do not skip any of them:
+- Ask me for my app first, before anything else.
+- As soon as you know my app's name, make its workspace and open the Atlas on
+  my app's Atlas tab (/atlas?app=<slug>). Keep that page open: it follows each step.
+- Explain Monid and get my yes on its spending cap just before the first
+  search, never earlier.
+- Run long searches in the background and keep talking to me while they run.
+- Get my yes on the list of competitor apps before you search for their promoters.
+- At each step, send the Atlas to the tab that shows that step: Atlas, Niche or All posts.
+
+How to treat me while you do this:
+- Assume I have never used a terminal. Give me ONE command at a time, written out
+  exactly as I should type it, and wait until I say it worked.
+- Never ask me to paste my API key into this chat.
+- When I have to click something in a browser or a settings menu, tell me exactly
+  where to click.
+- Ask me before anything costs money, and tell me the figure.
+```
+
+That is all a first-time user needs. Everything below is the manual version.
+
+## The manual way: from a clean machine to the niche read (steps 1 to 20)
 
 ### 1. What you need first
 
