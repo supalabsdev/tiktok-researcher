@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy · Catwise — TikTok Researcher (mock)</title>
+<!-- A design mock of the Strategy page (docs/strategy-design.md). Not the Atlas. -->
+<!-- The CSS below is the Atlas's own built CSS, cut to the classes this mock uses. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root { --font-inter: "Inter"; --font-instrument: "Instrument Serif"; }
+:root{--paper:#d8c9ad;--paper-hi:#e7d9bd;--paper-lo:#c9b894;--ink:#241d13;--ink-2:#4a3d29;--ink-3:#6d5c42;--ink-4:rgba(36,29,19,0.42);--rule:rgba(47,34,19,0.22);--rule-2:rgba(47,34,19,0.42);--ember:#ce5d20;--ember-deep:#a8410f;--slab:#171612;--slab-ink:#f0dfc2;--ring-origin-x:38%;--ring-origin-y:34%;--pad:clamp(20px,3.4vw,52px);--measure:68ch;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body,html{margin:0;padding:0}body{min-height:100dvh;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.paper-surface{position:fixed;inset:0;z-index:0;pointer-events:none}.paper-surface:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at var(--ring-origin-x) var(--ring-origin-y),rgba(94,74,46,.075) 0,rgba(94,74,46,.075) 1px,transparent 1px,transparent 13px);-webkit-mask-image:radial-gradient(circle at var(--ring-origin-x) var(--ring-origin-y),#000 0,#000 48%,transparent 88%);mask-image:radial-gradient(circle at var(--ring-origin-x) var(--ring-origin-y),#000 0,#000 48%,transparent 88%)}.paper-surface:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(74,61,41,.05) 0 1px,transparent 1px 64px),repeating-linear-gradient(180deg,rgba(74,61,41,.05) 0 1px,transparent 1px 64px)}.paper-grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(88,64,32,.16) 78%,rgba(70,50,24,.3) 100%)}.paper-grain:after{content:"";position:absolute;inset:0;opacity:.42;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23g)' opacity='0.5'/></svg>")}.above{position:relative;z-index:2}h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.032em;line-height:1.04}.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}.lede{font-size:clamp(15px,1.15vw,17px);line-height:1.55;color:var(--ink-2);max-width:var(--measure)}a{color:inherit;text-decoration:none}.pending{border:1px dashed var(--rule-2);border-radius:3px;padding:14px 16px;color:var(--ink-3);font-size:13.5px;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(47,34,19,.035) 6px 12px)}:focus-visible{outline:2px solid var(--ember);outline-offset:2px}@media (prefers-reduced-motion:reduce){*,:after,:before{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}@media print{.paper-grain,.paper-surface{display:none!important}body{background:#fff;color:#000}}@keyframes live-in{0%{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}[data-live-new]{animation:live-in .52s cubic-bezier(.2,.7,.2,1) both}body{font-family:var(--font-inter),var(--sans)}.wordmark em{font-family:var(--font-instrument),var(--serif)}.skip{position:absolute;left:-9999px;z-index:50}.skip:focus{left:var(--pad);top:8px;padding:8px 14px;background:var(--slab);color:var(--slab-ink);border-radius:3px}.wordmark{font-size:17px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}.wordmark em{font-style:italic;font-weight:400}.page{padding:clamp(22px,3.2vw,44px) var(--pad) clamp(60px,9vh,120px);max-width:1500px;margin:0 auto}.stack{display:flex;flex-direction:column;gap:clamp(34px,5vw,78px)}.section__head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:9px;border-bottom:1px solid var(--rule)}.pbar{position:-webkit-sticky;position:sticky;top:0;z-index:20;display:flex;align-items:baseline;gap:clamp(14px,2.2vw,34px);padding:12px var(--pad) 10px;background:linear-gradient(to bottom,var(--paper) 62%,rgba(216,201,173,0))}.pbar{flex-wrap:wrap;row-gap:6px}.pbar__links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto;min-width:0}.pbar__links a{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}.pbar__links a:hover{color:var(--ember-deep)}.prod__head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--rule-2)}.prod__title{font-size:clamp(28px,3.2vw,44px);letter-spacing:-.036em;line-height:1}.prod__title em{font-family:var(--font-instrument),var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}.prod__counts{margin:8px 0 0;font-size:13px;color:var(--ink-3);font-feature-settings:"tnum";font-variant-numeric:tabular-nums}.prod__counts b{color:var(--ink);font-weight:600}.pick{position:relative}.pick>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 5px;border:1px solid var(--rule);border-radius:999px;font-size:12.5px;color:var(--ink-2);background:rgba(255,253,245,.5);white-space:nowrap;max-width:36ch;overflow:hidden;text-overflow:ellipsis}.pick>summary::-webkit-details-marker{display:none}.pick>summary:after{content:"";width:5px;height:5px;border-right:1.4px solid var(--ink-3);border-bottom:1.4px solid var(--ink-3);transform:translateY(-1.5px) rotate(45deg);flex:0 0 auto}.pick>summary:hover,.pick[open]>summary{border-color:var(--ink-3);color:var(--ink)}.pick>summary:focus-visible{outline:2px solid var(--ember);outline-offset:2px}.pick__list{position:absolute;top:calc(100% + 6px);left:0;z-index:15;min-width:220px;max-height:60vh;overflow-y:auto;margin:0;padding:6px 0;list-style:none;background:var(--paper-hi);border:1px solid var(--rule-2);border-radius:6px;box-shadow:0 6px 18px rgba(36,29,19,.14)}.pick__list a{display:flex;align-items:baseline;gap:10px;padding:6px 14px 6px 28px;font-size:13px;color:var(--ink-2);text-decoration:none;position:relative}.pick__list a:hover{background:rgba(255,253,245,.8);color:var(--ink)}.pick__list a[aria-current=true]{color:var(--ink);font-weight:600}.pick__list a[aria-current=true]:before{content:"";position:absolute;left:12px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--ember);transform:translateY(-50%)}.pick__list .n{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-4);font-feature-settings:"tnum";font-variant-numeric:tabular-nums}.marks{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.marks svg{display:block;width:11px;height:11px;overflow:visible}.mark__ring{fill:none;stroke:var(--rule-2);stroke-width:1.4}.mark--approved .mark__ring{stroke:#2f6b3a}.mark--approved .mark__fill{fill:#2f6b3a}.mark--open .mark__fill{fill:none}.mark--inhand .mark__fill{fill:var(--ink-3)}.mark--waiting .mark__ring{stroke:var(--ember);stroke-width:1.8}.mark--waiting .mark__fill{fill:none}.state{font-size:12px;color:var(--ink-3);font-feature-settings:"tnum";font-variant-numeric:tabular-nums}.state em{font-family:var(--font-instrument),var(--serif);font-style:italic;color:var(--ink-2)}.week__state{display:flex;align-items:center;gap:6px;margin-top:auto}.week__state .state{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anatomy h2{font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}.anatomy{border-top:1px solid var(--rule)}.anatomy>summary{list-style:none;cursor:pointer;padding:10px 0;font-size:12.5px;color:var(--ink-3)}.anatomy>summary::-webkit-details-marker{display:none}.anatomy>summary:before{content:"";display:inline-block;width:5px;height:5px;margin:0 10px 2px 2px;border-right:1.4px solid var(--ink-3);border-bottom:1.4px solid var(--ink-3);transform:rotate(-45deg);transition:transform .18s ease}.anatomy[open]>summary:before{transform:rotate(45deg)}.anatomy>summary:hover{color:var(--ink)}.anatomy>summary:focus-visible{outline:2px solid var(--ember);outline-offset:2px}.anatomy dl{margin:0;max-width:640px}.packaging__row{display:grid;grid-template-columns:84px minmax(0,1fr);grid-gap:12px;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.5}.packaging__row dt{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}.packaging__row dd{margin:0;color:var(--ink-2)}@container (max-width: 640px){.rep__tools{display:flex;flex-wrap:wrap;gap:6px 8px}.rep__tools__hint{flex:1 0 100%;white-space:normal}.rep__tools__end{margin-left:auto}}.pbar__links a[aria-current=page]{color:var(--ink)}@media (max-width:720px){.pbar,.pbar__links{flex-wrap:wrap}.pbar__links{flex-basis:100%;gap:10px 14px}}.column{max-width:960px}.stages{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}.stage{display:grid;grid-template-columns:44px minmax(0,1fr);grid-gap:4px 14px;gap:4px 14px;padding:16px 18px 14px;border:1px solid var(--rule-2);border-radius:4px;background:rgba(255,253,245,.5)}.stage>:not(.stage__n){grid-column:2}.stage__n{grid-row:1/-1;font-size:22px;font-weight:600;letter-spacing:-.036em;line-height:1;color:var(--ink-3);font-feature-settings:"tnum";font-variant-numeric:tabular-nums}.stage__h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:17px}.stage__h .week__state{flex:0 0 auto}.stage__h a{color:inherit}.stage__h a:hover{color:var(--ember-deep)}.stage__h .state{font-size:12.5px}.stage__text{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--ink-2);max-width:70ch}.stage__text a{color:inherit;text-decoration:underline;-webkit-text-decoration-color:var(--ember);text-decoration-color:var(--ember);text-underline-offset:3px}.stage__text a:hover{color:var(--ember-deep)}.stage__facts{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--ink-3);font-feature-settings:"tnum";font-variant-numeric:tabular-nums}.stage__facts b{color:var(--ink);font-weight:600}.stage__facts a{color:var(--ink-3);text-decoration:underline;text-underline-offset:3px}.stage .anatomy{margin-top:10px;border-top:0}.stage .anatomy>summary{font-size:12.5px;color:var(--ink-3);cursor:pointer}.stage .anatomy>summary:hover{color:var(--ember-deep)}.stage__what{margin:8px 0 0;max-width:70ch}.stage__what .packaging__row{grid-template-columns:120px minmax(0,1fr);font-size:13px}.stage__what code{font-family:var(--mono);font-size:.92em}@media (max-width:650px){.stage{grid-template-columns:1fr}.stage__n{grid-row:auto;font-size:13px}.stage>:not(.stage__n){grid-column:1}}.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,calc((100% - 80px) / 6));grid-gap:16px;gap:16px;margin:0;padding:2px 2px 8px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--rule-2) transparent}.strip>li{scroll-snap-align:start;min-width:0}.strip--empty>li>.pending{aspect-ratio:3/2;display:grid;place-items:center;text-align:center}::selection{background:rgba(206,93,32,.28);color:var(--ink)}@media (max-width:720px){.strip{grid-auto-columns:minmax(200px,72vw)}}.stage{grid-template-columns:44px 56px minmax(0,1fr)}.stage>:not(.stage__n):not(.stage__pic){grid-column:3}.stage__pic{grid-row:1/-1;grid-column:2;width:56px;height:56px;border-radius:4px;object-fit:cover;background:#7d7160;filter:sepia(.08) saturate(.95)}.stage__pic--none{border:1px dashed var(--rule-2);background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(47,34,19,.05) 4px 8px)}@media (max-width:650px){.stage{grid-template-columns:44px minmax(0,1fr)}.stage__pic{display:none}.stage>:not(.stage__n):not(.stage__pic){grid-column:2}.stage__n{grid-row:1/-1;font-size:22px}}.pbar__ws{flex:1 1 auto;min-width:0}.pbar__ws>summary{border-color:transparent;background:none;padding-left:0;font-size:.86rem;color:var(--ink-3);max-width:none}.pbar__ws>summary b{font-weight:600;color:var(--ink)}.pbar__ws>summary:hover,.pbar__ws[open]>summary{border-color:var(--rule-2);background:rgba(255,253,245,.5);padding-left:10px}.pbar__ws .pick__list{top:calc(100% + 4px)}.strip>li{display:grid}.strip>li>*{height:100%}.lede{margin:0 0 14px;max-width:72ch;font-size:14px;line-height:1.55;color:var(--ink-2)}.lede code{font-size:12.5px}.pick__list .n{margin-left:8px;color:var(--ink-4);font-feature-settings:"tnum";font-variant-numeric:tabular-nums}.section__head h2{display:inline-flex;align-items:center;gap:8px}.lede--full{max-width:none}.pending small{display:block;margin-top:6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4)}.stage{scroll-margin-top:24px}.stage:target{border-color:var(--ember);box-shadow:0 0 0 3px rgba(196,92,40,.14)}@keyframes comp-search{0%,to{opacity:.45}50%{opacity:1}}@keyframes comp-shimmer{0%{background-position:110% 0}to{background-position:-110% 0}}.phasebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:7px 12px;border:1px solid var(--rule-2);border-radius:4px;background:rgba(255,253,245,.55);font-size:12.5px;line-height:1.3}.phasebar__lead{color:var(--ink-2);font-weight:600;text-decoration:none}.phasebar__lead:hover{text-decoration:underline;-webkit-text-decoration-color:var(--ember);text-decoration-color:var(--ember);text-underline-offset:3px}.phasebar__row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}.phasebar__step{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3);text-decoration:none}.phasebar__step.is-done{color:var(--ink-2)}.phasebar__step.is-now{color:var(--ink);font-weight:600}.phasebar__step:hover span{text-decoration:underline;-webkit-text-decoration-color:var(--ember);text-decoration-color:var(--ember);text-underline-offset:3px}.phasebar__step:focus-visible{outline:2px solid var(--ember);outline-offset:2px;border-radius:3px}
+
+</style>
+<style>
+/* ---- the mock's own parts: the new Strategy page, drawn with the Atlas tokens ---- */
+[data-screen] { display: none; }
+[data-screen].is-on { display: block; }
+
+.sg-when { margin: 6px 0 0; font-size: 13px; color: var(--ink-3); }
+.sg-when a { color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+
+.sg-short { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+.sg-short li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); font-size: 18px; line-height: 1.45; color: var(--ink); max-width: 64ch; }
+.sg-short li::before { content: counter(s); font-family: var(--font-instrument), var(--serif); font-style: italic; font-size: 22px; line-height: 1.1; color: var(--ember-deep); }
+
+.sg-sec { margin-top: 44px; }
+.sg-sec > .section__head h2 { font-size: 22px; }
+.sg-intro { margin: -4px 0 14px; font-size: 13.5px; color: var(--ink-3); max-width: 70ch; }
+
+.sg-card { padding: 16px 18px 14px; border: 1px solid var(--rule-2); border-radius: 4px; background: rgba(255, 253, 245, 0.55); }
+.sg-card + .sg-card { margin-top: 12px; }
+.sg-card__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: 17px; font-weight: 600; }
+.sg-job { font-size: 10.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ember-deep); }
+.sg-card__body { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 18px; margin-top: 12px; }
+@media (max-width: 640px) { .sg-card__body { grid-template-columns: 1fr; } }
+.sg-card dl { margin: 0; }
+.sg-card .packaging__row { grid-template-columns: 92px minmax(0, 1fr); padding: 6px 0; }
+.sg-card .packaging__row:last-child { border-bottom: 0; }
+.sg-for { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.sg-for b { color: var(--ink); font-weight: 600; }
+
+/* the slide sketches: the design drawn from its fields, not the posts' pictures */
+.sk { display: flex; gap: 6px; align-items: flex-start; }
+.sk__s { position: relative; width: 60px; aspect-ratio: 9 / 16; border-radius: 3px; overflow: hidden; border: 1px solid rgba(47, 34, 19, 0.28); flex: 0 0 auto; }
+.sk__cap { margin: 6px 0 0; font-size: 11px; color: var(--ink-4); }
+.sk--photo .sk__s { background: radial-gradient(ellipse 46% 30% at 52% 66%, #e9a35a 0 55%, transparent 57%), radial-gradient(circle at 42% 52%, #e9a35a 0 10%, transparent 11%), linear-gradient(180deg, #8d7b66 0 58%, #6e5d4b 58% 100%); }
+.sk--photo .sk__s:nth-child(2) { background: radial-gradient(ellipse 40% 26% at 46% 70%, #e9a35a 0 55%, transparent 57%), linear-gradient(180deg, #a89780 0 62%, #7d6c58 62% 100%); }
+.sk--photo .sk__s:nth-child(3) { background: radial-gradient(ellipse 34% 22% at 60% 60%, #e9a35a 0 55%, transparent 57%), linear-gradient(180deg, #6f6252 0 50%, #574a3c 50% 100%); }
+.sk__line { position: absolute; left: 6px; right: 6px; height: 5px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px #111; }
+.sk__line--top { top: 14%; } .sk__line--top2 { top: 20%; right: 18px; } .sk__line--bot { bottom: 12%; right: 14px; }
+.sk--drawn .sk__s { background: #f3ead6; }
+.sk__pill { position: absolute; top: 9%; left: 8px; width: 26px; height: 5px; border-radius: 4px; background: #3f8f5a; }
+.sk__h { position: absolute; left: 8px; right: 8px; top: 18%; height: 4px; background: #241d13; border-radius: 1px; }
+.sk__h--green { top: 25%; right: 22px; background: #3f8f5a; height: 6px; }
+.sk__t { position: absolute; left: 8px; height: 3px; border-radius: 1px; background: rgba(36, 29, 19, 0.45); }
+.sk__cat { position: absolute; left: 50%; bottom: 10%; width: 30px; height: 30px; transform: translateX(-50%); }
+.sk--list .sk__s { background: linear-gradient(180deg, transparent 0 40%, rgba(0,0,0,0) 40%), linear-gradient(180deg, #b9a487 0 100%); }
+.sk--list .sk__s::after { content: ""; position: absolute; left: 10%; right: 10%; top: 44%; bottom: 10%; border-radius: 2px; background: radial-gradient(circle at 30% 40%, #d26a4b 0 14%, transparent 15%), radial-gradient(circle at 66% 58%, #4f86a8 0 12%, transparent 13%), #e5d6bb; }
+.sk__head { position: absolute; left: 6px; right: 6px; top: 8%; height: 6px; background: #fffbe8; box-shadow: 0 0 0 1px #111; border-radius: 1px; }
+.sk__body { position: absolute; left: 6px; height: 3px; background: #fffbe8; border-radius: 1px; }
+
+/* proof chips: a post, its handle and its numbers; a chip opens the post */
+.sg-proof { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip-post { display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 9px 3px; border: 1px solid var(--rule-2); border-radius: 999px; background: rgba(255, 253, 245, 0.6); font: 500 12px/1.4 var(--font-inter), var(--sans); color: var(--ink-2); text-decoration: none; font-variant-numeric: tabular-nums; cursor: pointer; }
+.chip-post:hover { border-color: var(--ember); color: var(--ink); }
+.chip-post:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.chip-post b { color: var(--ink); font-weight: 600; }
+.chip-post i { font-style: normal; color: var(--ink-3); }
+
+/* angles, topics, rules: one row each */
+.sg-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.sg-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.sg-rows__name { font-size: 15px; font-weight: 600; color: var(--ink); }
+.sg-rows__name .sg-job { margin-left: 8px; }
+.sg-rows__line { grid-column: 1; font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 66ch; }
+.sg-rows__proof { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+@media (max-width: 640px) { .sg-rows > li { grid-template-columns: 1fr; } .sg-rows__proof { grid-column: 1; grid-row: auto; align-items: flex-start; } }
+.sg-avoid { margin: 12px 0 0; font-size: 13.5px; color: var(--ink-3); }
+.sg-avoid b { font-weight: 600; color: var(--ink-2); }
+
+/* the hooks */
+.sg-shape { margin: 18px 0 6px; }
+.sg-shape:first-of-type { margin-top: 4px; }
+.sg-hooks { list-style: none; margin: 0; padding: 0; }
+.sg-hooks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.sg-hook { font-size: 16px; line-height: 1.4; color: var(--ink); }
+.sg-hook::before { content: "“"; color: var(--ink-4); } .sg-hook::after { content: "”"; color: var(--ink-4); }
+.sg-bank { margin-top: 18px; }
+.sg-bank > summary { font-size: 13px; }
+.sg-bank ol { list-style: none; margin: 8px 0 0; padding: 0; columns: 1; }
+.sg-bank li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+.sg-bank li .v { font-variant-numeric: tabular-nums; color: var(--ink-3); text-align: right; }
+.sg-bank li .h { color: var(--ink-2); }
+.sg-bank li button { all: unset; cursor: pointer; font-size: 12px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.sg-bank li button:hover { color: var(--ember-deep); }
+.sg-bank .sg-note { margin: 10px 0 0; font-size: 12px; color: var(--ink-4); }
+
+.sg-place { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 66ch; }
+.sg-later { margin-top: 44px; }
+.sg-later > summary { font-size: 14px; }
+.sg-later h3 { margin: 14px 0 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.sg-later p { margin: 0; font-size: 13.5px; color: var(--ink-3); }
+.sg-end { margin: 40px 0 0; font-size: 12.5px; color: var(--ink-4); }
+.sg-end a { color: var(--ink-3); }
+
+/* the Setup page, all done: the line that leads to the strategy */
+.sg-lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 14px; padding: 12px 16px; border: 1px solid var(--ember); border-radius: 4px; background: rgba(255, 253, 245, 0.55); font-size: 15px; color: var(--ink); }
+.sg-lead a { font-weight: 600; color: var(--ember-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+/* the post, as the chip opens it */
+dialog.sg-post { max-width: 440px; width: calc(100% - 40px); padding: 20px 22px 18px; border: 1px solid var(--rule-2); border-radius: 6px; background: var(--paper-hi); color: var(--ink); font-family: var(--font-inter), var(--sans); box-shadow: 0 20px 60px rgba(36, 29, 19, 0.35); }
+dialog.sg-post::backdrop { background: rgba(36, 29, 19, 0.35); }
+.sg-post h3 { margin: 4px 0 10px; font-size: 18px; line-height: 1.35; font-weight: 600; }
+.sg-post dl { margin: 0; }
+.sg-post .packaging__row { grid-template-columns: 96px minmax(0, 1fr); }
+.sg-post__go { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.sg-post__go code { font-size: 12px; }
+.sg-post__x { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--ink-3); cursor: pointer; }
+
+/* the mock's own switcher, not part of the design */
+.mockbar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50; display: flex; flex-wrap: wrap; gap: 2px; align-items: center; padding: 5px 6px 5px 12px; border-radius: 999px; background: var(--slab); color: var(--slab-ink); font: 500 12px/1 var(--font-inter), var(--sans); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); max-width: calc(100% - 24px); }
+.mockbar b { margin-right: 6px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10.5px; color: #e3a679; }
+.mockbar a { padding: 6px 10px; border-radius: 999px; color: var(--slab-ink); text-decoration: none; opacity: 0.75; }
+.mockbar a:hover { opacity: 1; }
+.mockbar a.is-on { background: rgba(240, 223, 194, 0.16); opacity: 1; }
+main { padding-bottom: 80px; }
+</style>
+</head>
+<body>
+<div class="paper-surface" aria-hidden="true"></div><div class="paper-grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="pbar above">
+  <a class="wordmark" href="#strategy">TikTok <em>Researcher</em></a>
+  <details class="pick pbar__ws"><summary aria-label="Workspace: Catwise, cat care"><b>Catwise</b><span class="pbar__word"> · cat care</span></summary>
+    <ul class="pick__list" aria-label="Workspaces"><li><a aria-current="true" href="#setup">Catwise<span class="n">cat care</span></a></li></ul></details>
+  <nav class="pbar__links" aria-label="Sections">
+    <a href="#strategy" data-nav="strategy">Strategy</a>
+    <a href="#tab" data-nav="tab">Niche</a>
+    <a href="#tab">All posts</a>
+    <a href="#tab">Competitors</a>
+  </nav>
+</header>
+
+<main id="main" class="above">
+
+<!-- ============================================================ 1. The Strategy page -->
+<section data-screen="strategy" aria-label="The Strategy page">
+<div class="page stack column">
+  <header class="prod__head"><div>
+    <h1 class="prod__title">Strategy <em>· cat care</em></h1>
+    <p class="prod__counts"><b>3</b> formats · <b>4</b> angles · <b>6</b> topics · <b>10</b> hooks</p>
+    <p class="sg-when">Written 10 December 2026 from 71 niche posts in 30 batches and 5 competitor apps · <a href="#setup">Setup</a></p>
+  </div></header>
+
+  <ol class="sg-short" aria-label="In short">
+    <li>Lead with what your cat's habits say about you. These decoders reach, and people send them on: on the top decoders, shares beat saves.</li>
+    <li>Make three formats: a drawn decoder series for reach, an owner's confession in real photos for both, a how-to list in real photos for saves.</li>
+    <li>No one in the niche promotes an app. Catwise takes the last slide of the decoder: film it, and the app tells you what it means.</li>
+  </ol>
+
+  <!-- ---------------------------------------------------------- Formats -->
+  <section class="sg-sec" aria-labelledby="h-formats">
+    <div class="section__head"><h2 id="h-formats">Formats</h2></div>
+    <p class="sg-intro">What to make, and how each slideshow must look. The sketches are drawn from the design, not from the posts.</p>
+
+    <article class="sg-card">
+      <h3 class="sg-card__h">The drawn decoder series <span class="sg-job">reach</span></h3>
+      <div class="sg-card__body">
+        <div>
+          <div class="sk sk--drawn" aria-hidden="true">
+            <div class="sk__s"><span class="sk__pill"></span><span class="sk__h"></span><span class="sk__h sk__h--green"></span><svg class="sk__cat" viewBox="0 0 30 30"><path d="M7 28c0-7 3-12 8-12s8 5 8 12z M9 17l-1-7 5 4z M21 17l1-7-5 4z M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0z" fill="#1b1712"/><circle cx="13" cy="12" r="1" fill="#3f8f5a"/><circle cx="17" cy="12" r="1" fill="#3f8f5a"/></svg></div>
+            <div class="sk__s"><span class="sk__h" style="right:24px"></span><span class="sk__t" style="top:30%;right:12px"></span><span class="sk__t" style="top:36%;right:20px"></span><span class="sk__t" style="top:44%;right:16px;background:#3f8f5a"></span><svg class="sk__cat" viewBox="0 0 30 30"><path d="M7 28c0-7 3-12 8-12s8 5 8 12z M9 17l-1-7 5 4z M21 17l1-7-5 4z M10 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0z" fill="#1b1712"/></svg></div>
+            <div class="sk__s"><span class="sk__h" style="top:36%"></span><span class="sk__t" style="top:44%;right:14px"></span><span class="sk__pill" style="top:54%;left:16px;width:28px"></span></div>
+          </div>
+          <p class="sk__cap">cover · one behavior · the teaser</p>
+        </div>
+        <dl>
+          <div class="packaging__row"><dt>Slides</dt><dd>8 to 10: the cover, one behavior a slide, a teaser for the next part</dd></div>
+          <div class="packaging__row"><dt>Picture</dt><dd>one flat black-cat drawing on a cream page, a green accent; the same layout in every post</dd></div>
+          <div class="packaging__row"><dt>Text</dt><dd>the cover: one word in big green caps (ACTUALLY, SECRETLY) and a pill "cat decoded pt. N"; a slide: the behavior as a heading, then "you think" and "it means" in small type</dd></div>
+          <div class="packaging__row"><dt>Last slide</dt><dd>"follow so you don't miss pt. 24 tomorrow morning"</dd></div>
+          <div class="packaging__row"><dt>Sound</dt><dd>a soft trending sound, the same for the series</dd></div>
+        </dl>
+      </div>
+      <div class="sg-proof"><a class="chip-post" data-post="7709682616294853902"></a><a class="chip-post" data-post="7707660841314684191"></a><a class="chip-post" data-post="7706903335038635277"></a></div>
+      <p class="sg-for"><b>For Catwise:</b> "it means" becomes "it could mean", with the cue that tells the meanings apart. The last slide before the teaser is the app's "what this means" card.</p>
+    </article>
+
+    <article class="sg-card">
+      <h3 class="sg-card__h">The owner's confession, in real photos <span class="sg-job">reach and saves</span></h3>
+      <div class="sg-card__body">
+        <div>
+          <div class="sk sk--photo" aria-hidden="true">
+            <div class="sk__s"><span class="sk__line sk__line--top"></span><span class="sk__line sk__line--top2"></span></div>
+            <div class="sk__s"><span class="sk__line sk__line--top" style="right:16px"></span><span class="sk__line sk__line--bot"></span></div>
+            <div class="sk__s"><span class="sk__line sk__line--top" style="right:10px"></span><span class="sk__line sk__line--bot" style="right:22px"></span></div>
+          </div>
+          <p class="sk__cap">the hook · the worry · the answer</p>
+        </div>
+        <dl>
+          <div class="packaging__row"><dt>Slides</dt><dd>6 to 12: the hook, then one confession a slide; no end slide</dd></div>
+          <div class="packaging__row"><dt>Picture</dt><dd>the owner's own phone photos of one cat at home, plain light, nothing staged; the owner's face on one slide at most</dd></div>
+          <div class="packaging__row"><dt>Text</dt><dd>one or two lines: the worry at the top, the answer at the bottom; big, with an outline, on the first slide</dd></div>
+          <div class="packaging__row"><dt>Last slide</dt><dd>none: the last confession is the end</dd></div>
+          <div class="packaging__row"><dt>Sound</dt><dd>a trending sound, low</dd></div>
+        </dl>
+      </div>
+      <div class="sg-proof"><a class="chip-post" data-post="7648424634030771477"></a><a class="chip-post" data-post="7648638581749206294"></a><a class="chip-post" data-post="7654507464708312327"></a></div>
+      <p class="sg-for"><b>For Catwise:</b> one confession is "I filmed her at 3 am and finally knew what the yowling meant", with the app's card as the photo.</p>
+    </article>
+
+    <article class="sg-card">
+      <h3 class="sg-card__h">The how-to list, in real photos <span class="sg-job">saves</span></h3>
+      <div class="sg-card__body">
+        <div>
+          <div class="sk sk--list" aria-hidden="true">
+            <div class="sk__s"><span class="sk__head"></span><span class="sk__body" style="top:18%;right:14px"></span><span class="sk__body" style="top:24%;right:22px"></span></div>
+            <div class="sk__s"><span class="sk__head" style="right:18px"></span><span class="sk__body" style="top:18%;right:10px"></span><span class="sk__body" style="top:24%;right:26px"></span></div>
+            <div class="sk__s"><span class="sk__head" style="right:12px"></span><span class="sk__body" style="top:18%;right:18px"></span></div>
+          </div>
+          <p class="sk__cap">one thing to make or do a slide</p>
+        </div>
+        <dl>
+          <div class="packaging__row"><dt>Slides</dt><dd>7 to 13: the hook, then one idea a slide; a "Part N" on the cover when it is a series</dd></div>
+          <div class="packaging__row"><dt>Picture</dt><dd>own photos of the thing made or done, with the cat in it</dd></div>
+          <div class="packaging__row"><dt>Text</dt><dd>a headline and two or three lines a slide, or one short paragraph</dd></div>
+          <div class="packaging__row"><dt>Last slide</dt><dd>none, or "save this for later"</dd></div>
+          <div class="packaging__row"><dt>Sound</dt><dd>any; the posts share none</dd></div>
+        </dl>
+      </div>
+      <div class="sg-proof"><a class="chip-post" data-post="7594583053415025975"></a><a class="chip-post" data-post="7660148023472770324"></a><a class="chip-post" data-post="7662798911937056031"></a></div>
+      <p class="sg-for"><b>For Catwise:</b> the plan card (hero feature 3) is one slide of the list: "the routine I keep in the app".</p>
+    </article>
+  </section>
+
+  <!-- ---------------------------------------------------------- Angles -->
+  <section class="sg-sec" aria-labelledby="h-angles">
+    <div class="section__head"><h2 id="h-angles">Angles</h2></div>
+    <p class="sg-intro">The frame a post takes, whatever its topic.</p>
+    <ul class="sg-rows">
+      <li><span class="sg-rows__name">What you are to your cat<span class="sg-job">reach</span></span><span class="sg-rows__line">The cat's habit read as a verdict on the owner: its mom, its favourite, its safe place.</span><span class="sg-rows__proof"><a class="chip-post" data-post="7706903335038635277"></a></span></li>
+      <li><span class="sg-rows__name">You don't know it yet<span class="sg-job">reach</span></span><span class="sg-rows__line">Something is already happening, and the owner has missed it. The best share rate in the niche.</span><span class="sg-rows__proof"><a class="chip-post" data-post="7701571526193138950"></a></span></li>
+      <li><span class="sg-rows__name">You did a great job<span class="sg-job">reach and saves</span></span><span class="sg-rows__line">A self-test the owner passes: the signs of a cat raised well.</span><span class="sg-rows__proof"><a class="chip-post" data-post="7706016748360748308"></a></span></li>
+      <li><span class="sg-rows__name">The first-time owner, honest<span class="sg-job">reach and saves</span></span><span class="sg-rows__line">Told in the first person, a little embarrassed. The biggest posts in the niche.</span><span class="sg-rows__proof"><a class="chip-post" data-post="7648424634030771477"></a></span></li>
+    </ul>
+  </section>
+
+  <!-- ---------------------------------------------------------- Topics -->
+  <section class="sg-sec" aria-labelledby="h-topics">
+    <div class="section__head"><h2 id="h-topics">Topics</h2></div>
+    <ul class="sg-rows">
+      <li><span class="sg-rows__name">Bond and love signs<span class="sg-job">reach</span></span><span class="sg-rows__proof"><a class="chip-post" data-post="7709682616294853902"></a></span></li>
+      <li><span class="sg-rows__name">When you come home, and when you leave<span class="sg-job">reach</span></span><span class="sg-rows__proof"><a class="chip-post" data-post="7707660841314684191"></a></span></li>
+      <li><span class="sg-rows__name">Pain and sickness signs<span class="sg-job">saves</span></span><span class="sg-rows__proof"><a class="chip-post" data-post="7672748452056403207"></a></span></li>
+      <li><span class="sg-rows__name">Enrichment in five minutes<span class="sg-job">saves</span></span><span class="sg-rows__proof"><a class="chip-post" data-post="7594583053415025975"></a></span></li>
+      <li><span class="sg-rows__name">Misunderstood behaviors<span class="sg-job">reach and saves</span></span><span class="sg-rows__proof"><a class="chip-post" data-post="7704659743654202645"></a></span></li>
+      <li><span class="sg-rows__name">Kitten training<span class="sg-job">saves</span></span><span class="sg-rows__proof"><a class="chip-post" data-post="7706368502394834196"></a></span></li>
+    </ul>
+    <p class="sg-avoid"><b>Avoid:</b> the sound decoders (purr, chirps), the feet attack at night, breeds and coat colours, lifespan.</p>
+  </section>
+
+  <!-- ---------------------------------------------------------- Hooks -->
+  <section class="sg-sec" aria-labelledby="h-hooks">
+    <div class="section__head"><h2 id="h-hooks">Hooks</h2></div>
+    <p class="sg-intro">Word for word, as the post wrote it. Each one opens the post that proves it.</p>
+
+    <p class="eyebrow sg-shape">Decoder with ACTUALLY or SECRETLY</p>
+    <ul class="sg-hooks">
+      <li><span class="sg-hook">weird signs your cat is ACTUALLY bonded with you</span><a class="chip-post" data-post="7709682616294853902"></a></li>
+      <li><span class="sg-hook">what your cat SECRETLY does when you get home</span><a class="chip-post" data-post="7707660841314684191"></a></li>
+      <li><span class="sg-hook">Signs your cat ACTUALLY thinks you're its mom</span><a class="chip-post" data-post="7706903335038635277"></a></li>
+    </ul>
+    <p class="eyebrow sg-shape">First person, the reader named</p>
+    <ul class="sg-hooks">
+      <li><span class="sg-hook">Things I bothered the vet with as a first time cat owner</span><a class="chip-post" data-post="7648424634030771477"></a></li>
+      <li><span class="sg-hook">things I bought as a first time cat mom:</span><a class="chip-post" data-post="7654507464708312327"></a></li>
+    </ul>
+    <p class="eyebrow sg-shape">A number and a small cost</p>
+    <ul class="sg-hooks">
+      <li><span class="sg-hook">5 enrichment ideas that take under 5 minutes to make! Part 3</span><a class="chip-post" data-post="7594583053415025975"></a></li>
+      <li><span class="sg-hook">Enrichment ideas that don't require any treats</span><a class="chip-post" data-post="7642564767776787725"></a></li>
+    </ul>
+    <p class="eyebrow sg-shape">A self-test the owner passes</p>
+    <ul class="sg-hooks">
+      <li><span class="sg-hook">SIGNS THAT YOU'VE DONE A GREAT JOB RAISING YOUR CAT</span><a class="chip-post" data-post="7706016748360748308"></a></li>
+    </ul>
+    <p class="eyebrow sg-shape">You don't know it yet</p>
+    <ul class="sg-hooks">
+      <li><span class="sg-hook">Your Cat might already be Bullied / But You Don't Even Know It Yet</span><a class="chip-post" data-post="7701571526193138950" data-show="shares"></a></li>
+      <li><span class="sg-hook">Your Cat Is Actually Talking To You / But You Might Not Know It</span><a class="chip-post" data-post="7701990280769195271" data-show="shares"></a></li>
+    </ul>
+
+    <details class="anatomy sg-bank">
+      <summary>The whole bank: <span id="bank-n"></span> hooks, most views first</summary>
+      <ol id="bank"></ol>
+      <p class="sg-note">Mock: the bank lists the 48 hooks of three catwise batches (2026-09-12, 2026-11-02, 2026-11-23). The real bank, HOOKS.tsv, holds all 71 and the competitor apps' hooks.</p>
+    </details>
+  </section>
+
+  <!-- ---------------------------------------------------------- Rules -->
+  <section class="sg-sec" aria-labelledby="h-rules">
+    <div class="section__head"><h2 id="h-rules">Rules</h2></div>
+    <ul class="sg-rows">
+      <li><span class="sg-rows__name">One cat through the whole deck.</span><span class="sg-rows__line">The decks that reach keep one cat, drawn or real, from the cover to the end.</span></li>
+      <li><span class="sg-rows__name">Give the possible meanings and the cue between them.</span><span class="sg-rows__line">Never one fixed meaning, even where the niche does it. Your rule.</span></li>
+      <li><span class="sg-rows__name">Check the spelling twice.</span><span class="sg-rows__line">The post with typos is the weakest of its batch, and its top comment mocks the spelling.</span><span class="sg-rows__proof"><a class="chip-post" data-post="7701204628951567624"></a></span></li>
+      <li><span class="sg-rows__name">Number the series and tease the next part.</span><span class="sg-rows__line">@pet__rank had 4 posts over 100,000 views out of 34 in its first month this way.</span></li>
+      <li><span class="sg-rows__name">Care and the bond only.</span><span class="sg-rows__line">No breeds and no coat colours. Your decision of 2 November 2026.</span></li>
+    </ul>
+  </section>
+
+  <!-- ---------------------------------------------------------- The app's place -->
+  <section class="sg-sec" aria-labelledby="h-place">
+    <div class="section__head"><h2 id="h-place">The app's place</h2></div>
+    <p class="sg-place">No one in the niche promotes an app: no "what app is this" comment in the batches read, and the posts sell merch or a shop. The slot is open. Catwise sits on the decoder's last slide as the next step: film it, and the "what this means" card answers. The card reads as a still.</p>
+  </section>
+
+  <!-- ---------------------------------------------------------- Later -->
+  <details class="anatomy sg-later">
+    <summary>Later, for the content factory: post picks and reaction candidates</summary>
+    <h3>Post picks</h3>
+    <ul class="sg-hooks">
+      <li><span class="sg-hook">Herbert when I don’t instantly pick him up:</span><a class="chip-post" data-post="7692948199153093919"></a></li>
+    </ul>
+    <h3>Reaction candidates</h3>
+    <p>None in the batches read.</p>
+  </details>
+
+  <p class="sg-end">From <code>apps/catwise/STRATEGY.md</code>. Every number is read from the proof post's row in the batch files.</p>
+</div>
+</section>
+
+<!-- ============================================================ 2. The Setup page, all done -->
+<section data-screen="setup" aria-label="The Setup page, all phases done">
+<div class="page stack column">
+  <header class="prod__head"><div>
+    <h1 class="prod__title">Setup</h1>
+    <p class="prod__counts"><b>5 of 5</b> phases done</p>
+  </div></header>
+  <p class="sg-lead">The research is done. <a href="#strategy">Read the strategy</a></p>
+  <ol class="stages">
+    <li class="stage" id="phase-1"><div class="stage__n">1</div><span class="stage__pic stage__pic--none"></span>
+      <h2 class="stage__h">Setup<span class="week__state"><span class="marks" data-m="approved"></span><span class="state">done</span></span></h2>
+      <p class="stage__text">The kit is installed, checked, and this page is open.</p></li>
+    <li class="stage" id="phase-2"><div class="stage__n">2</div><span class="stage__pic stage__pic--none"></span>
+      <h2 class="stage__h">The app<span class="week__state"><span class="marks" data-m="approved"></span><span class="state">done</span></span></h2>
+      <p class="stage__text">Catwise, cat care, iPhone. Store facts from the App Store.</p>
+      <p class="stage__facts"><span>Catwise · cat care · iPhone</span><span><b>7</b> hero features</span></p></li>
+    <li class="stage" id="phase-3"><div class="stage__n">3</div><span class="stage__pic stage__pic--none"></span>
+      <h2 class="stage__h"><a href="#tab">Competitor apps</a><span class="week__state"><span class="marks" data-m="approved"></span><span class="state">done</span></span></h2>
+      <p class="stage__text">Five apps read, their promoters found and their top posts torn down.</p>
+      <p class="stage__facts"><span><b>5</b> apps</span><span><b>110</b> accounts</span><span><b>4,832</b> posts read</span><a href="#tab">Competitors</a></p></li>
+    <li class="stage" id="phase-4"><div class="stage__n">4</div><span class="stage__pic stage__pic--none"></span>
+      <h2 class="stage__h"><a href="#tab">The niche</a><span class="week__state"><span class="marks" data-m="approved"></span><span class="state">done</span></span></h2>
+      <p class="stage__text">The niche read slide by slide, batch by batch.</p>
+      <p class="stage__facts"><span><b>30</b> batches</span><span><b>71</b> posts read</span><a href="#tab">Niche</a></p></li>
+    <li class="stage" id="phase-5" style="border-color:var(--ember)"><div class="stage__n">5</div><span class="stage__pic stage__pic--none"></span>
+      <h2 class="stage__h"><a href="#strategy">The strategy</a><span class="week__state"><span class="marks" data-m="approved"></span><span class="state">done</span></span></h2>
+      <p class="stage__text">What to make, how it must look, and where the app sits, chosen from the research.</p>
+      <p class="stage__facts"><span><b>3</b> formats</span><span><b>4</b> angles</span><span><b>6</b> topics</span><span><b>10</b> hooks</span><a href="#strategy">Strategy</a></p>
+      <details class="anatomy"><summary>What fills this phase</summary><dl class="stage__what">
+        <div class="packaging__row"><dt>You bring</dt><dd>nothing: the agent writes it after the niche read</dd></div>
+        <div class="packaging__row"><dt>The agent writes</dt><dd><code>apps/catwise/STRATEGY.md, HOOKS.tsv</code></dd></div>
+        <div class="packaging__row"><dt>The page shows</dt><dd>the Strategy page</dd></div></dl></details></li>
+  </ol>
+</div>
+</section>
+
+<!-- ============================================================ 3. A tab while the strategy is written -->
+<section data-screen="tab" aria-label="The Niche tab while the strategy is written">
+<div class="page stack">
+  <nav class="phasebar" aria-label="Research phases"><a class="phasebar__lead" href="#setup">Setup · 4 of 5 done</a>
+    <ol class="phasebar__row">
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>Setup</span></a></li>
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>The app</span></a></li>
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>Competitor apps</span></a></li>
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>The niche</span></a></li>
+      <li><a class="phasebar__step is-now" href="#before"><span class="marks" data-m="inhand"></span><span>The strategy</span></a></li>
+    </ol></nav>
+  <header class="prod__head"><div><h1 class="prod__title">Cat care <em>· the niche</em></h1><p class="prod__counts">71 posts read · 30 batches</p></div></header>
+  <section><div class="section__head"><h2>The posts</h2></div>
+    <ul class="strip strip--empty"><li><div class="pending">The rest of the tab stays as it is. Only the tracker gets a fifth step.<small>unchanged</small></div></li><li><div class="pending"></div></li><li><div class="pending"></div></li></ul></section>
+</div>
+</section>
+
+<!-- ============================================================ 4. The Strategy page before the file exists -->
+<section data-screen="before" aria-label="The Strategy page before it is written">
+<div class="page stack column">
+  <nav class="phasebar" aria-label="Research phases"><a class="phasebar__lead" href="#setup">Setup · 4 of 5 done</a>
+    <ol class="phasebar__row">
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>Setup</span></a></li>
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>The app</span></a></li>
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>Competitor apps</span></a></li>
+      <li><a class="phasebar__step is-done" href="#setup"><span class="marks" data-m="approved"></span><span>The niche</span></a></li>
+      <li><a class="phasebar__step is-now" href="#before"><span class="marks" data-m="inhand"></span><span>The strategy</span></a></li>
+    </ol></nav>
+  <header class="prod__head"><div><h1 class="prod__title">Strategy <em>· cat care</em></h1><p class="prod__counts">Not written yet</p></div></header>
+  <p class="lede lede--full">The agent writes the strategy right after the niche read, from the research on disk. It costs nothing.</p>
+  <section><div class="section__head"><h2>In short</h2></div><ul class="strip strip--empty"><li><div class="pending">Three lines: the decisions.<small>fills at the strategy</small></div></li></ul></section>
+  <section><div class="section__head"><h2>Formats</h2></div><ul class="strip strip--empty"><li><div class="pending">Two or three formats, each with its design and the posts that prove it.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li><li><div class="pending"></div></li></ul></section>
+  <section><div class="section__head"><h2>Hooks</h2></div><ul class="strip strip--empty"><li><div class="pending">The best hooks by shape, word for word, and the whole hook bank.<small>fills at the strategy</small></div></li><li><div class="pending"></div></li></ul></section>
+</div>
+</section>
+
+</main>
+
+<dialog class="sg-post" id="post" aria-labelledby="post-h">
+  <button class="sg-post__x" type="button" aria-label="Close" data-close>×</button>
+  <p class="eyebrow" id="post-who"></p>
+  <h3 id="post-h"></h3>
+  <dl id="post-dl"></dl>
+  <p class="sg-post__go">In the Atlas this opens <code id="post-href"></code></p>
+</dialog>
+
+<nav class="mockbar" aria-label="Mock screens"><b>Mock</b>
+  <a href="#strategy">Strategy page</a>
+  <a href="#setup">Setup, all done</a>
+  <a href="#tab">A tab, strategy in progress</a>
+  <a href="#before">Strategy, not written yet</a>
+</nav>
+
+<script>
+const POSTS = [{"handle": "@pelinclh", "id": "7648424634030771477", "date": "2026-06-06", "views": "3,586,238", "slides": "9 slides", "saves": "0.72%", "shares": "1.32%", "kind": "slideshow", "batch": "2026-09-12", "hook": "Things I bothered the vet with as a first time cat owner"}, {"handle": "@tommy_purrs", "id": "7648638581749206294", "date": "2026-06-07", "views": "2,518,420", "slides": "6 slides", "saves": "1.88%", "shares": "1.48%", "kind": "slideshow", "batch": "2026-09-12", "hook": "Things I bothered the vet with as a first time cat owner"}, {"handle": "@malpluscats", "id": "7692948199153093919", "date": "2026-10-04", "views": "2,337,639", "slides": "150.5 s", "saves": "1.01%", "shares": "1.77%", "kind": "video", "batch": "2026-10-14", "hook": "Herbert when I don’t instantly pick him up:"}, {"handle": "@mochiandcheddar1", "id": "7594583053415025975", "date": "2026-01-12", "views": "1,201,654", "slides": "7 slides", "saves": "3.91%", "shares": "1.55%", "kind": "slideshow", "batch": "2026-09-12", "hook": "5 enrichment ideas that take under 5 minutes to make! Part 3"}, {"handle": "@cat.mind.reading", "id": "7700683812933602582", "date": "2026-10-25", "views": "832,182", "slides": "1 slides", "saves": "0.42%", "shares": "1.08%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "CAT POSTURE & EATING / THE RIGHT POSITION MAKES A BIG DIFFERENCE"}, {"handle": "@pet__rank", "id": "7709682616294853902", "date": "2026-11-19", "views": "806,883", "slides": "9 slides", "saves": "0.70%", "shares": "0.90%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "weird signs your cat is ACTUALLY bonded with you"}, {"handle": "@meow_meowcatss", "id": "7672748452056403207", "date": "2026-08-11", "views": "760,175", "slides": "9 slides", "saves": "0.90%", "shares": "0.59%", "kind": "slideshow", "batch": "2026-09-12", "hook": "7 SIGNS YOUR CAT is in PAIN"}, {"handle": "@pet__rank", "id": "7707660841314684191", "date": "2026-11-13", "views": "665,082", "slides": "9 slides", "saves": "0.59%", "shares": "1.38%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "what your cat SECRETLY does when you get home"}, {"handle": "@luckymax2026", "id": "7685281716600114463", "date": "2026-09-15", "views": "421,996", "slides": "5 slides", "saves": "0.92%", "shares": "0.62%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Understanding Cat Love: 6 Signs"}, {"handle": "@y0ur_l0ve00", "id": "7697254481691528455", "date": "2026-10-16", "views": "395,989", "slides": "5 slides", "saves": "0.76%", "shares": "1.80%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Cat Beauty Standards"}, {"handle": "@lukaandmeowmy_marie", "id": "7654507464708312327", "date": "2026-06-23", "views": "391,890", "slides": "12 slides", "saves": "1.39%", "shares": "0.40%", "kind": "slideshow", "batch": "2026-09-12", "hook": "things I bought as a first time cat mom:"}, {"handle": "@gigilpaws", "id": "7706016748360748308", "date": "2026-11-09", "views": "376,223", "slides": "9 slides", "saves": "0.67%", "shares": "1.07%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "SIGNS THAT YOU'VE DONE A GREAT JOB RAISING YOUR CAT"}, {"handle": "@pet__rank", "id": "7706903335038635277", "date": "2026-11-11", "views": "346,594", "slides": "9 slides", "saves": "0.75%", "shares": "1.35%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "Signs your cat ACTUALLY thinks you're its mom"}, {"handle": "@thefluppysquad", "id": "7651206128298200340", "date": "2026-06-14", "views": "294,999", "slides": "7 slides", "saves": "1.85%", "shares": "0.73%", "kind": "slideshow", "batch": "2026-09-12", "hook": "5 things I did to raise a calm & desensitized cat"}, {"handle": "@catdaddio6", "id": "7710417874606673166", "date": "2026-11-21", "views": "286,682", "slides": "1 slides", "saves": "0.49%", "shares": "0.98%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "Cat's age / Equivalent human age"}, {"handle": "@mochiandcheddar1", "id": "7642564767776787725", "date": "2026-05-22", "views": "235,488", "slides": "9 slides", "saves": "3.63%", "shares": "1.11%", "kind": "slideshow", "batch": "2026-09-12", "hook": "Enrichment ideas that don't require any treats"}, {"handle": "@chuchutama", "id": "7660148023472770324", "date": "2026-07-08", "views": "182,263", "slides": "13 slides", "saves": "4.80%", "shares": "0.72%", "kind": "slideshow", "batch": "2026-09-12", "hook": "Things you need to have as a cat owner"}, {"handle": "@quanying.pet.leo", "id": "7662798911937056031", "date": "2026-07-15", "views": "156,665", "slides": "7 slides", "saves": "3.79%", "shares": "1.42%", "kind": "slideshow", "batch": "2026-09-12", "hook": "Cat Cleaning Schedule"}, {"handle": "@pet__rank", "id": "7707438749814148365", "date": "2026-11-12", "views": "148,701", "slides": "9 slides", "saves": "0.60%", "shares": "1.06%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "what your cat's jealous moves ACTUALLY mean"}, {"handle": "@gigilpaws", "id": "7704659743654202645", "date": "2026-11-05", "views": "122,492", "slides": "12 slides", "saves": "1.24%", "shares": "1.53%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "10 MOST MISUNDERSTOOD CAT BEHAVIORS"}, {"handle": "@catdaddio6", "id": "7710296253191556365", "date": "2026-11-20", "views": "78,721", "slides": "1 slides", "saves": "0.30%", "shares": "0.32%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "Cat Breeds That Can Have Blue Eyes"}, {"handle": "@luckymax2026", "id": "7685280964351675678", "date": "2026-09-15", "views": "77,021", "slides": "6 slides", "saves": "1.32%", "shares": "0.63%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Guide to Cat Petting"}, {"handle": "@luv.meomeo38", "id": "7698061906187144466", "date": "2026-10-18", "views": "72,057", "slides": "7 slides", "saves": "0.93%", "shares": "0.76%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "Cats show their gratitude to you every day / Did you know?!!"}, {"handle": "@y0ur_l0ve00", "id": "7701571526193138950", "date": "2026-10-28", "views": "68,602", "slides": "3 slides", "saves": "0.52%", "shares": "2.35%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Your Cat might already be Bullied / But You Don't Even Know It Yet"}, {"handle": "@gigilpaws", "id": "7708710601853373717", "date": "2026-11-16", "views": "60,941", "slides": "8 slides", "saves": "0.90%", "shares": "1.00%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "6 CAT BEHAVIORS THAT ARE OFTEN MISUNDERSTOOD"}, {"handle": "@pet__rank", "id": "7709132318811720974", "date": "2026-11-17", "views": "57,001", "slides": "9 slides", "saves": "0.46%", "shares": "0.20%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "what your cat's purr is SECRETLY telling you"}, {"handle": "@pet__rank", "id": "7705612852895223054", "date": "2026-11-08", "views": "55,425", "slides": "8 slides", "saves": "0.47%", "shares": "0.55%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "What your cat ACTUALLY thinks when you leave"}, {"handle": "@gigilpaws", "id": "7706368502394834196", "date": "2026-11-10", "views": "55,002", "slides": "8 slides", "saves": "2.66%", "shares": "1.45%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "6 MUST-KNOW KITTEN TRAINING LESSONS!"}, {"handle": "@pet__rank", "id": "7705127308700683534", "date": "2026-11-06", "views": "54,708", "slides": "8 slides", "saves": "0.58%", "shares": "0.19%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "Where your cat ACTUALLY wants to be petted"}, {"handle": "@cheezitandpickles", "id": "7696641830665915679", "date": "2026-10-14", "views": "39,031", "slides": "8 slides", "saves": "1.47%", "shares": "0.46%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "HOW TO MAKE YOUR INDOOR CATS LIFE LESS BORING"}, {"handle": "@pet__rank", "id": "7708223630194265357", "date": "2026-11-15", "views": "37,448", "slides": "9 slides", "saves": "0.67%", "shares": "0.48%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "what your cat's chirps SECRETLY mean"}, {"handle": "@cat.mind.reading", "id": "7642825228812373270", "date": "2026-05-22", "views": "37,164", "slides": "10.125 s", "saves": "0.24%", "shares": "0.26%", "kind": "video", "batch": "2026-11-23-refs", "hook": "Your cat is judging you... 6 Sign"}, {"handle": "@pet__rank", "id": "7704034483690949902", "date": "2026-11-03", "views": "34,731", "slides": "10 slides", "saves": "0.40%", "shares": "0.47%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "Things you do that your cat secretly hates"}, {"handle": "@y0ur_l0ve00", "id": "7701594226018077970", "date": "2026-11-01", "views": "34,199", "slides": "7 slides", "saves": "0.63%", "shares": "1.44%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Cat Behavior Explained"}, {"handle": "@cat.mind.reading", "id": "7693989657931042070", "date": "2026-10-07", "views": "33,167", "slides": "1 slides", "saves": "0.50%", "shares": "0.36%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "CAT FACTS WE NEED TO KNOW"}, {"handle": "@pet__rank", "id": "7708408113128279309", "date": "2026-11-15", "views": "31,675", "slides": "9 slides", "saves": "0.38%", "shares": "0.62%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "why your cat ACTUALLY attacks your feet at night"}, {"handle": "@pet__rank", "id": "7704326935932849422", "date": "2026-11-04", "views": "31,550", "slides": "10 slides", "saves": "0.33%", "shares": "0.58%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "What your cat ACTUALLY thinks about you"}, {"handle": "@gigilpaws", "id": "7707229049289985300", "date": "2026-11-12", "views": "29,958", "slides": "7 slides", "saves": "0.56%", "shares": "0.36%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "TOP 10 TOXIC HABITS SPOILING YOUR FURBABY / PART 2 / That Hoomans Mistake For Love"}, {"handle": "@y0ur_l0ve00", "id": "7700829793998359826", "date": "2026-10-26", "views": "29,352", "slides": "5 slides", "saves": "0.45%", "shares": "0.97%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Where Your Cat Sleeps on the Bed / What It Says About Your Relationship"}, {"handle": "@cat.mind.reading", "id": "7704014299265649942", "date": "2026-11-03", "views": "28,888", "slides": "1 slides", "saves": "0.55%", "shares": "0.60%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "A CAT'S TAIL IS NOT A HANDLE! PULLING IT CAN CAUSE SERIOUS, LASTING INJURY."}, {"handle": "@cat.mind.reading", "id": "7696591474032528662", "date": "2026-10-14", "views": "24,791", "slides": "1 slides", "saves": "0.52%", "shares": "0.35%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "HOW OLD IS YOUR CAT REALLY? A quick guide to your cat's age in human years"}, {"handle": "@cat.mind.reading", "id": "7698601305241095446", "date": "2026-10-20", "views": "24,098", "slides": "1 slides", "saves": "0.10%", "shares": "0.06%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "CAT LIFESPAN FACTS / From the records of 4,009 cats in England"}, {"handle": "@y0ur_l0ve00", "id": "7701990280769195271", "date": "2026-10-31", "views": "22,614", "slides": "9 slides", "saves": "1.28%", "shares": "1.44%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Your Cat Is Actually Talking To You / But You Might Not Know It"}, {"handle": "@gigilpaws", "id": "7706390772253199636", "date": "2026-11-10", "views": "21,622", "slides": "9 slides", "saves": "0.66%", "shares": "0.38%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "7 CAT SLEEPING POSITIONS THE REAL SCORE BETWEEN YOU & YOUR FURBABY!"}, {"handle": "@y0ur_l0ve00", "id": "7697864314257952008", "date": "2026-10-18", "views": "21,123", "slides": "6 slides", "saves": "0.85%", "shares": "1.08%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "Wah! Your cat gives you gifts every day… and you still don't notice lah!"}, {"handle": "@gigilpaws", "id": "7706803473819405589", "date": "2026-11-11", "views": "15,022", "slides": "7 slides", "saves": "0.53%", "shares": "0.64%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "TOP 5 SIGNS YOUR CAT SUPER LOVES YOU"}, {"handle": "@catdaddio6", "id": "7710954902607924494", "date": "2026-11-22", "views": "10,645", "slides": "1 slides", "saves": "0.45%", "shares": "0.21%", "kind": "slideshow", "batch": "2026-11-23-refs", "hook": "APPROXIMATE CAT AGE IN HUMAN YEARS"}, {"handle": "@y0ur_l0ve00", "id": "7701204628951567624", "date": "2026-10-27", "views": "4,565", "slides": "7 slides", "saves": "0.24%", "shares": "0.39%", "kind": "slideshow", "batch": "2026-11-02-refs", "hook": "To Cats, This Feels Like Harassment / Doing This Really Annoys Them"}];
+const byId = Object.fromEntries(POSTS.map((p) => [p.id, p]));
+
+/* the Atlas's mark icons, as components/factory/Bits.tsx draws them */
+const MARK = (m) => `<svg viewBox="0 0 12 12" class="mark mark--${m}" aria-hidden="true"><circle class="mark__fill" cx="6" cy="6" r="4.2"></circle>${m === "inhand" || m === "waiting" ? '<path class="mark__fill" d="M6 1.8 A4.2 4.2 0 0 1 10.2 6 L6 6 Z"></path>' : ""}<circle class="mark__ring" cx="6" cy="6" r="4.9"></circle></svg>`;
+document.querySelectorAll(".marks[data-m]").forEach((el) => { el.innerHTML = MARK(el.dataset.m); el.setAttribute("role", "img"); el.setAttribute("aria-label", el.dataset.m === "approved" ? "done" : "in progress"); });
+
+const short = (v) => { const n = Number(v.replace(/,/g, "")); return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n); };
+const slides = (s) => s.replace(/^1 slides$/, "1 slide");
+const rate = (p, which) => {
+  const sv = parseFloat(p.saves), sh = parseFloat(p.shares);
+  if (which === "shares" || (!which && sh > sv)) return `<i>${p.shares} shares</i>`;
+  return `<i>${p.saves} saves</i>`;
+};
+
+document.querySelectorAll(".chip-post[data-post]").forEach((a) => {
+  const p = byId[a.dataset.post];
+  if (!p) { a.textContent = "missing post " + a.dataset.post; return; }
+  a.href = `#post-${p.id}`;
+  a.innerHTML = `${p.handle} <b>${short(p.views)}</b> ${rate(p, a.dataset.show)}`;
+  a.setAttribute("aria-label", `${p.handle}, ${p.views} views. Open the post`);
+  a.addEventListener("click", (e) => { e.preventDefault(); openPost(p); });
+});
+
+const dlg = document.getElementById("post");
+function openPost(p) {
+  document.getElementById("post-who").textContent = `${p.handle} · ${p.kind} · ${p.date}`;
+  document.getElementById("post-h").textContent = `“${p.hook}”`;
+  const rows = [["Views", p.views], ["Saves/view", p.saves], ["Shares/view", p.shares], [p.kind === "video" ? "Length" : "Slides", slides(p.slides)], ["Batch", p.batch], ["Post key", "tiktok:" + p.id]];
+  document.getElementById("post-dl").innerHTML = rows.map(([k, v]) => `<div class="packaging__row"><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  document.getElementById("post-href").textContent = `/app/catwise/niche/post/tiktok/${p.id}`;
+  dlg.showModal();
+}
+dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.hasAttribute("data-close")) dlg.close(); });
+
+/* the whole hook bank, most views first */
+const bank = document.getElementById("bank");
+document.getElementById("bank-n").textContent = POSTS.length;
+bank.innerHTML = POSTS.map((p) => `<li><span class="v">${p.views}</span><span class="h">${p.hook.replace(/</g, "&lt;")}</span><button type="button" data-id="${p.id}">${p.handle}</button></li>`).join("");
+bank.addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) openPost(byId[b.dataset.id]); });
+
+/* the screens */
+function show() {
+  const h = (location.hash || "#strategy").slice(1);
+  const name = ["strategy", "setup", "tab", "before"].includes(h) ? h : "strategy";
+  document.querySelectorAll("[data-screen]").forEach((s) => s.classList.toggle("is-on", s.dataset.screen === name));
+  document.querySelectorAll(".mockbar a").forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + name));
+  document.querySelectorAll(".pbar__links a").forEach((a) => a.removeAttribute("aria-current"));
+  const cur = name === "tab" ? "tab" : name === "setup" ? null : "strategy";
+  if (cur) document.querySelector(`.pbar__links a[data-nav="${cur}"]`)?.setAttribute("aria-current", "page");
+  document.title = (name === "setup" ? "Setup · Catwise" : name === "tab" ? "Niche · Catwise" : "Strategy · Catwise") + " — TikTok Researcher (mock)";
+  if (h.startsWith("phase-") || name !== h) return;
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
