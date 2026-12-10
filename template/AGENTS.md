@@ -267,7 +267,7 @@ user do the reading.
 - **Long jobs go in the background.** A harvest over twenty creators runs for a long
   time: its calls go one at a time (rule 13), and it is resumable, so let it run and
   re-run it if it dies rather than starting a second copy. Wait for the notification
-  rather than polling.
+  rather than polling, and keep talking with the user while it runs.
 
 ## QUICK START FOR A NEW USER
 
@@ -282,10 +282,14 @@ not part of setup: it is asked for just in time, before the research first spend
 
 Assume the user has never used a terminal, unless they show you otherwise:
 
-- **One command at a time**, written out exactly as they should type it. Then stop and
-  wait for them to say it worked. Never hand over a block of four commands.
-- **Never ask them to open or edit a file.** If something needs to go in a file, either
-  do it yourself or give them a command that does it.
+- **Run every command yourself**, and say in plain words what happened. Never hand
+  the user a command to type, unless it needs a secret only they can type
+  (`./researcher key`) or your tools cannot run it at all. Then give ONE command,
+  written out exactly as they should type it, and wait for them to say it worked.
+  Ask them only for what you cannot do: their yes on a cost, their Monid key (through
+  `./researcher key`), the scroll on their phone, a click in a browser.
+- **Never ask them to open or edit a file.** If something needs to go in a file, do it
+  yourself.
 - **Never ask for an API key in the chat.**
 - When the next step is theirs — a browser approval, a settings menu — say exactly
   where to click, and wait.

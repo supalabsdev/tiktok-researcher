@@ -97,10 +97,68 @@ for f in ["learnings-slideshows.md", "SLIDESHOW-ANATOMY.md", "ACCOUNT-ARCHITECTU
 say("\npython environment")
 VENV = os.path.join(ROOT, ".venv", "bin", "python3")
 PY = VENV if os.path.exists(VENV) else sys.executable
-if os.path.exists(VENV):
-    ok(".venv", VENV)
+
+
+def pythons():
+    """Every Python 3.9+ here, one per real file, as (path, version): python3 first,
+    then the others, newest first. install.sh tries them in this order."""
+    found, dirs = [], os.environ.get("PATH", "").split(os.pathsep) + ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]
+    names = [shutil.which("python3")]
+    for d in dirs:
+        names.append(os.path.join(d, "python3"))
+        if os.path.isdir(d):
+            names += sorted(os.path.join(d, n) for n in os.listdir(d) if n.startswith("python3.") and n[8:].isdigit())
+    for i, p in enumerate(names):
+        if not p or not os.access(p, os.X_OK):
+            continue
+        try:
+            out = subprocess.run([p, "-c", "import os, sys; v = sys.version_info; "
+                                  "print(v[0], v[1], v[2], os.path.realpath(sys.executable))"],
+                                 capture_output=True, text=True, timeout=10).stdout.split(" ", 3)
+            v = tuple(int(x) for x in out[:3])
+        except Exception:
+            continue
+        if v >= (3, 9):
+            found.append((i == 0, v, out[3].strip(), p))
+    found.sort(key=lambda f: (f[0], f[1]), reverse=True)
+    seen, res = set(), []
+    for _, v, real, p in found:
+        if real not in seen:
+            seen.add(real)
+            res.append((p, "%d.%d.%d" % v))
+    return res
+
+
+def pip_works(py):
+    return subprocess.run([py, "-m", "pip", "--version"], capture_output=True).returncode == 0
+
+
+def venv_maker():
+    """The first Python here that can make a venv with pip, or None. A new Homebrew
+    python3 can fail in ensurepip while an older one works."""
+    for p, v in pythons():
+        with tempfile.TemporaryDirectory() as t:
+            env = os.path.join(t, "venv")
+            if subprocess.run([p, "-m", "venv", env], capture_output=True).returncode == 0 \
+                    and pip_works(os.path.join(env, "bin", "python3")):
+                return p, v
+    return None
+
+
+if os.path.exists(VENV) and pip_works(VENV):
+    v = subprocess.run([VENV, "-c", "import sys; print('%d.%d.%d' % sys.version_info[:3])"],
+                       capture_output=True, text=True).stdout.strip()
+    ok(".venv", f"Python {v}")
 else:
-    bad(".venv missing", "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt")
+    label = ".venv has no working pip" if os.path.exists(VENV) else ".venv missing"
+    maker = venv_maker()
+    if maker:
+        bad(label, f"run install.sh again: it makes the .venv with {maker[0]} (Python {maker[1]}). "
+            f"By hand: rm -rf .venv && {maker[0]} -m venv .venv && .venv/bin/pip install -r requirements.txt")
+    else:
+        bad(f"{label}, and no Python 3.9+ here can make one",
+            "install a Python that can (macOS: brew install python@3.13  |  Debian/Ubuntu: "
+            "sudo apt install python3-venv), then run install.sh again")
 
 
 def has(mod):

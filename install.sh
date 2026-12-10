@@ -305,13 +305,52 @@ rm -f "$KEPT" "$MERGED" "$CLASH"
 # ---------------------------------------------------------------- python env
 echo
 b "python environment"
-if [ ! -d "$DEST/.venv" ]; then
-  python3 -m venv "$DEST/.venv"
-  ok "created .venv"
+# A venv is good when its Python runs pip. A failed `python -m venv` (ensurepip) leaves
+# a .venv with no pip: that one is made again.
+venv_ok() { [ -x "$1/bin/python3" ] && "$1/bin/python3" -m pip --version >/dev/null 2>&1; }
+# Every Python 3.9+ here, one per real file, as "path<TAB>version": python3 first, then
+# the others, newest first. Some python3 cannot make a venv (a new Homebrew Python whose
+# ensurepip fails); then the next one is tried.
+py_list() {
+  local d p info rank=1
+  {
+    p="$(command -v python3 2>/dev/null)" && echo "$p"
+    local IFS=:
+    for d in $PATH:/opt/homebrew/bin:/usr/local/bin:/usr/bin; do
+      for p in "$d"/python3 "$d"/python3.[0-9] "$d"/python3.[0-9][0-9]; do [ -x "$p" ] && echo "$p"; done
+    done
+  } | while IFS= read -r p; do
+    info="$("$p" -c 'import os, sys; v = sys.version_info
+if v < (3, 9): sys.exit(1)
+print("%d\t%d\t%d\t%s" % (v[0], v[1], v[2], os.path.realpath(sys.executable)))' 2>/dev/null)" || continue
+    printf '%s\t%s\t%s\n' "$rank" "$info" "$p"; rank=0
+  done | sort -t "$(printf '\t')" -k1,1nr -k2,2nr -k3,3nr -k4,4nr | awk -F '\t' '!seen[$5]++ { print $6 "\t" $2 "." $3 "." $4 }'
+}
+if [ -d "$DEST/.venv" ] && venv_ok "$DEST/.venv"; then
+  ok ".venv already present ($("$DEST/.venv/bin/python3" -c 'import sys; print("Python %d.%d.%d" % sys.version_info[:3])'))"
 else
-  ok ".venv already present"
+  if [ -d "$DEST/.venv" ]; then hm "the .venv has no working pip: making it again"; rm -rf "$DEST/.venv"; fi
+  USED=""; TRIED=""; VLOG="$(mktemp)"
+  while IFS="$(printf '\t')" read -r p v; do
+    [ -n "$p" ] || continue
+    if "$p" -m venv "$DEST/.venv" >"$VLOG" 2>&1 && venv_ok "$DEST/.venv"; then USED="$p"; USEDV="$v"; break; fi
+    hm "$p (Python $v) could not make the .venv: trying the next Python"
+    TRIED="$TRIED $p ($v),"; rm -rf "$DEST/.venv"
+  done <<PYS
+$(py_list)
+PYS
+  if [ -n "$USED" ]; then
+    rm -f "$VLOG"
+    ok "created .venv with $USED (Python $USEDV)"
+  else
+    no "no Python 3.9+ here could make the .venv.${TRIED:+ Tried:${TRIED%,}.}"
+    [ -s "$VLOG" ] && sed 's/^/      /' "$VLOG" | tail -3
+    rm -f "$VLOG"
+    no "fix: install a Python that can (macOS: brew install python@3.13  |  Debian/Ubuntu: sudo apt install python3-venv), then run this installer again."
+    exit 1
+  fi
 fi
-"$DEST/.venv/bin/pip" install --quiet --upgrade pip
+"$DEST/.venv/bin/python3" -m pip install --quiet --upgrade pip || hm "could not upgrade pip in the .venv; the one it has is used"
 # Only the light packages. The transcription package (faster-whisper: large) is in
 # requirements-video.txt and comes in just in time, at the first niche video.
 if "$DEST/.venv/bin/pip" install --quiet -r "$DEST/requirements.txt"; then

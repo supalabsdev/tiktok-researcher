@@ -65,16 +65,19 @@ the user is asked; nothing else is asked before it.
 
     scripts/doctor.py
 
-Fix everything it marks with a red ✗. Common cases:
+Fix everything it marks with a red ✗ yourself, with your own terminal tool. Common cases:
 
 - **Node missing or older than 22.18** → red, because the Atlas server starts now:
-  https://nodejs.org, or `brew install node`. One command, then wait.
+  `brew install node` (macOS), or https://nodejs.org. Then run the doctor again.
 - **ffmpeg missing** → `brew install ffmpeg` (macOS) or `apt install ffmpeg`.
+- **.venv missing, or with no working pip** → run `install.sh` again on this folder. It
+  tries `python3` first, then each other Python 3.9+ here, newest first (a new Homebrew
+  `python3` can fail in ensurepip). The doctor names the Python that works.
 - **python deps missing** → `.venv/bin/pip install -r requirements.txt`. (The
   transcription package, `requirements-video.txt`, is not part of setup: `niche-fetch.sh`
   installs it at the first niche video.)
 
-A red item does not hold back the app question: ask it first, then give the one fix.
+A red item does not hold back the app question: ask it first, then make the fix.
 The Monid key and the `monid` CLI are information lines here ("asked for before the
 research first spends, not now"). Leave them: § 4.
 

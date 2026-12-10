@@ -46,8 +46,16 @@ expect "the upgrade keeps a file the user changed" '[ "$(tail -1 "$W/.claude/ski
 expect "the upgrade removes the retired pages" '[ ! -e "$W/atlas/app/atlas" ] && [ ! -e "$W/atlas/app/posts" ] && [ ! -e "$W/atlas/app/app/[slug]/canvas" ] && [ ! -e "$W/atlas/lib/canvas.ts" ] && [ ! -e "$W/atlas/components/factory/StateBand.tsx" ]'
 # With no folder name, the installer makes ~/tiktok-research (HOME points into the temporary folder).
 H="$(dirname "$W")/home"; mkdir -p "$H"
-NONPM="$(mktemp -d)"; for t in ffmpeg ffprobe curl git python3 node monid; do p="$(command -v $t)" && ln -s "$p" "$NONPM/$t"; done
-(cd "$H" && PATH="$NONPM:/usr/bin:/bin" HOME="$H" bash "$REPO/install.sh" > "$W.log3" 2>&1 </dev/null); rc=$?; rm -rf "$NONPM"
+# This run also has a python3 whose venv fails in ensurepip, as a new Homebrew Python can:
+# the installer makes the .venv with the next Python and says which one.
+NONPM="$(mktemp -d)"; for t in ffmpeg ffprobe curl git node monid; do p="$(command -v $t)" && ln -s "$p" "$NONPM/$t"; done
+printf '#!/bin/sh\ncase " $* " in *" -m venv "*) echo "Error: ensurepip failed (the test)" >&2; exit 1;; esac\nexec "%s" "$@"\n' "$(command -v python3)" > "$NONPM/python3"; chmod +x "$NONPM/python3"
+(cd "$H" && PATH="$NONPM:/usr/bin:/bin" HOME="$H" bash "$REPO/install.sh" > "$W.log3" 2>&1 </dev/null); rc=$?
 expect "with no folder name, it installs into ~/tiktok-research" '[ "$rc" = 0 ] && [ -x "$H/tiktok-research/researcher" ]'
+expect "a python3 that cannot make a venv: the next Python makes it, and the installer says which" 'grep -q "could not make the .venv: trying the next Python" "$W.log3" && grep -q "created .venv with " "$W.log3" && ! grep -q "created .venv with $NONPM" "$W.log3" && "$H/tiktok-research/.venv/bin/python3" -m pip --version >/dev/null'
+rm -rf "$H/tiktok-research/.venv"
+DOC="$(PATH="$NONPM:/usr/bin:/bin" python3 "$H/tiktok-research/scripts/doctor.py" 2>&1)"
+expect "the doctor names the Python that can make the .venv" 'case "$DOC" in *"it makes the .venv with "*) true;; *) false;; esac'
+rm -rf "$NONPM"
 echo; echo "$PASS/$((PASS+FAIL)) passed"
 [ "$FAIL" = 0 ]
