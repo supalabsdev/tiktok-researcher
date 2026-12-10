@@ -8,7 +8,7 @@ attempt. Only this file counts.
     state.py init <project>
     state.py set <project> <stage> <pending|running|done|failed> [note]
                                                     # stages: setup, product..teardown (R0-R4),
-                                                    # apps-learnings, niche (S1-S2)
+                                                    # apps-learnings, niche, niche-strategy (S1-S3)
     state.py note <project> <text>
     state.py cost <project> <usd> <what>
     state.py cap <project> r1 [usd]                 # the R1 cost cap the user approved once,
@@ -43,10 +43,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "pipeline", "state", "pipeline.json")
 
 RESEARCH = ["product", "apps", "network", "harvest", "teardown"]
-# After the teardowns: the cross-app read and the niche. The Atlas derives "filled" from
-# files; these flags are the orchestrator's own "what is done" record, set by the skill
-# that finishes each phase. (ugckit adds accounts, handles, strategy and production.)
-SLIDESHOW = ["apps-learnings", "niche"]
+# After the teardowns: the cross-app read, the niche and the strategy (STRATEGY.md). The
+# Atlas derives "filled" from files; these flags are the orchestrator's own "what is done"
+# record, set by the skill that finishes each phase. The strategy's key is "niche-strategy":
+# ugckit's own "strategy" stage (its app fit and plan) is another step, and keeps its name.
+# (ugckit adds accounts, handles, strategy and production.)
+SLIDESHOW = ["apps-learnings", "niche", "niche-strategy"]
 STAGES = ["setup"] + RESEARCH + SLIDESHOW
 # The stages of the recreation path before it became a planned video. A state file written
 # before keeps them; `show` prints them read-only and `set` refuses them.
@@ -54,7 +56,7 @@ LEGACY = ["ingest", "watch", "transcribe", "breakdown", "script", "generate", "r
           "composite", "deliver"]
 LEGACY_MSG = "the researcher has no video path; recreations and models belong to the content factory (ugckit)"
 
-# Display numbers. The research half is R0-R4, then S1-S2.
+# Display numbers. The research half is R0-R4, then S1-S3.
 NUM = {s: f"R{i}" for i, s in enumerate(RESEARCH, 0)}
 NUM.update({s: f"S{i}" for i, s in enumerate(SLIDESHOW, 1)})
 NUM["setup"] = "0"
