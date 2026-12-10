@@ -37,5 +37,10 @@ echo "upgrade" >> "$W/.claude/skills/apps/SKILL.md"
 bash "$REPO/install.sh" "$W" > "$W.log2" 2>&1; rc=$?
 expect "a second install (the upgrade) exits 0" '[ "$rc" = 0 ]'
 expect "the upgrade keeps a file the user changed" '[ "$(tail -1 "$W/.claude/skills/apps/SKILL.md")" = upgrade ]'
+# With no folder name, the installer makes ~/tiktok-research (HOME points into the temporary folder).
+H="$(dirname "$W")/home"; mkdir -p "$H"
+NONPM="$(mktemp -d)"; for t in ffmpeg ffprobe curl git python3 node monid; do p="$(command -v $t)" && ln -s "$p" "$NONPM/$t"; done
+(cd "$H" && PATH="$NONPM:/usr/bin:/bin" HOME="$H" bash "$REPO/install.sh" > "$W.log3" 2>&1 </dev/null); rc=$?; rm -rf "$NONPM"
+expect "with no folder name, it installs into ~/tiktok-research" '[ "$rc" = 0 ] && [ -x "$H/tiktok-research/researcher" ]'
 echo; echo "$PASS/$((PASS+FAIL)) passed"
 [ "$FAIL" = 0 ]

@@ -20,21 +20,21 @@ The one-liner. The repo is private, so curl sends your GitHub token:
 
     curl -fsSL -H "Authorization: Bearer $(gh auth token)" \
       https://raw.githubusercontent.com/supalabsdev/tiktok-researcher/main/install.sh \
-      | bash -s -- ~/my-research
+      | bash -s -- ~/tiktok-research
 
 Or, from a clone:
 
     git clone https://github.com/supalabsdev/tiktok-researcher.git
-    ./tiktok-researcher/install.sh ~/my-research
+    ./tiktok-researcher/install.sh ~/tiktok-research
 
-The installer checks the tools. Then it makes the folder with the 13 skills, the
+Without a folder name, the installer uses `~/tiktok-research`. The installer checks the tools. Then it makes the folder with the 13 skills, the
 scripts, the brain, the Atlas, a `.venv` and the Atlas packages. It spends nothing and asks
 for no key. To upgrade later, run `./researcher update` in the folder, or run the same
 install command again. Your changed files are kept.
 
 ### 3. Start the agent
 
-    cd ~/my-research
+    cd ~/tiktok-research
     claude
 
 Say this first:

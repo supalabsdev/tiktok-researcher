@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The TikTok Researcher installer — scaffolds a research workspace in the target folder.
 #
-#   ./install.sh [target-dir]                                    # from a clone
-#   curl -fsSL -H "Authorization: Bearer $(gh auth token)" <raw-url>/install.sh | bash -s -- my-project
+#   ./install.sh [target-dir]          # from a clone; the folder is ~/tiktok-research by default
+#   curl -fsSL -H "Authorization: Bearer $(gh auth token)" <raw-url>/install.sh | bash -s -- ~/tiktok-research
 #
 # Idempotent: re-running upgrades scripts and skills and never touches your .env,
 # your prompts or anything you have generated.
@@ -10,7 +10,7 @@ set -euo pipefail
 
 REPO="${RESEARCHER_REPO:-https://github.com/supalabsdev/tiktok-researcher}"
 BRANCH="${RESEARCHER_BRANCH:-main}"
-TARGET="${1:-.}"
+TARGET="${1:-$HOME/tiktok-research}"
 
 # Two ways in: run from a clone (template/ sits next to this script), or piped straight
 # from curl, in which case there is no template/ and we fetch one into a temp dir.
