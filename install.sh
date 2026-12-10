@@ -365,8 +365,8 @@ $(b "installed.")
   Setup starts with your app: the first question is which app we research (the
   repository you can share, the App Store link or the website). In the same turn the
   agent checks the machine and starts the Atlas. Then it reads your app, finds the
-  competitor apps and how each one is promoted, reads their top posts, and reads the
-  niche.
+  competitor apps and how each one is promoted, reads their top posts, reads the
+  niche, and ends with a short strategy: what to make and how it must look.
 
   No key now. The Monid key (the research spends through it, a few cents a round) is
   asked for just before the first search: the agent gives you ./researcher key then.
