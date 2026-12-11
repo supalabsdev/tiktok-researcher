@@ -47,7 +47,7 @@ you choose.
 |---|---|---|---|
 | 1 | What works | 4 to 6 bullets, 1 or 2 `Not:` bullets, 1 closing line | a pattern in bold (at most 8 words), then one or two sentences in your own words (at most 35 words); at most one proof, optional. Then **Agree and differ**, one line |
 | 2 | In three lines | exactly 3 lines, at most 30 words each | the three decisions, in plain words |
-| 3 | Formats | 2 to 4, slideshows and videos | a name; Kind; Job; Frames; the design fields; 2 or 3 proof posts; one line for the app |
+| 3 | Formats | 2 to 4, slideshows and videos | a name; Kind; Job; Frames; Samples (one real picture a frame); the design fields; 2 or 3 proof posts; one line for the app |
 | 4 | Topics | 4 to 6, plus one **Avoid** line (at most 5 topics) | a name; its job; 1 proof post |
 | 5 | Angles | 3 or 4 | a name; its job; one line; 1 or 2 proof posts |
 | 6 | Hooks | 8 to 12, under at most 5 hook shapes | the hook **verbatim**, as in `HOOKS.tsv`; its proof post |
@@ -71,9 +71,30 @@ each, in this order. A slideshow: **Slides** (how many, and the shape), **Pictur
 sits (a slide, the caption, the voice), or "none" when the winners end without an ask.
 **Frames** names 4 or 5 frames, separated by `|`: the slides in order with their numbers
 ("1 the cover", "3–8 one behavior a slide"), or the video's keyframes with their times
-("0 s the hook"). The page draws the frames from the fields, so the Picture, Text, Camera
-and Text on screen lines must say what the post looks like. A format is seen on 2 or more
-handles with winners; its design comes from the per-post notes of its best posts.
+("0 s the hook"). A format is seen on 2 or more handles with winners; its design comes
+from the per-post notes of its best posts.
+
+**Samples** gives each frame a real picture from a proof post, one sample a frame, in the
+order of the Frames line, separated by `|`: `tiktok:<id> slide <n>` (slide n of a
+slideshow) or `tiktok:<id> <s> s` (a video's frame at second s). The page shows that
+slide or that video frame with its text, and the frame opens the post. Pick them so the
+row reads as the format's sequence: the cover or the hook first, then the body, then the
+app's slide or the screen, then the end, and each picture matches its frame's label
+(frame 3 "a map of pins" is a slide that shows a map of pins). The samples may come from
+different proof posts. Look at the pictures before you write the line:
+
+- a niche batch post: `apps/<slug>/niche/batches/<date>/<handle>/<id>/slide-NN.jpg`, or
+  for a video `video.mp4` and its contact sheets `sheet-N.jpg` (4×4 frames at 1 frame a
+  second: sheet 1 is seconds 0 to 15, read left to right, top to bottom);
+- a harvested post: `research/<slug>/<app>/<handle>/<id>/slide-NN.jpg` or `video.mp4`
+  (to see its seconds, make a sheet in a temporary folder, for example
+  `ffmpeg -i video.mp4 -vf "fps=1,scale=150:266,tile=10x8" -frames:v 1 /tmp/peek.jpg`;
+  never write into the research folders).
+
+Use only pictures already on disk: never fetch a post for a sample, and spend nothing.
+When no proof post on disk shows a frame, write `—` in its place: the page then draws
+that frame from the fields, so the Picture, Text, Camera and Text on screen lines must
+still say what the post looks like.
 
 ### The grammar the page reads
 
@@ -102,6 +123,7 @@ Written <YYYY-MM-DD> from <N> niche posts in <B> batches and <A> competitor apps
 **Kind:** slideshow
 **Job:** reach
 **Frames:** 1 the hook | 2 a worry | 3–8 one a slide | 9 the app's card | 10 the last one
+**Samples:** tiktok:<id> slide 1 | tiktok:<id> slide 2 | tiktok:<id> slide 4 | tiktok:<id> slide 9 | —
 **Slides:** …
 **Picture:** …
 **Text:** …

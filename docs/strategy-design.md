@@ -94,9 +94,17 @@ A video has seven fields:
 - **CTA** — as for a slideshow.
 
 **The frames.** Each format also has 4 or 5 frames: for a slideshow, the slides in order;
-for a video, keyframes at their times. The page draws them from the fields, not from the
-posts' pictures, and gives each frame one short label (for example, "1 the cover",
-"0 s the hook"). The frames show what the fields say.
+for a video, keyframes at their times, each with one short label (for example, "1 the
+cover", "0 s the hook"). Each frame shows a real picture from a proof post, so the user
+gets a real feel of the format: a slide, or a video's frame at its second, with its text,
+and the frame opens the post. The **Samples** line names them, one a frame, in the frames'
+order: `tiktok:<id> slide <n>` or `tiktok:<id> <s> s`, or `—` for none. The agent picks
+them so the row reads as the format's sequence (the hook, the body, the app, the end) and
+each picture matches its label. The page finds the picture on disk only, never fetched:
+the slides of a niche batch or of the harvest, a video's contact sheet cell (sheet-N.jpg,
+4×4 at 1 frame a second) or the video itself paused at the second, and the niche cover
+for slide 1 or second 0. A frame with no picture on disk is drawn from the fields, as
+before, so the fields must still say what the post looks like.
 
 The examples in the brief fit the same fields: recipes as slideshows in a food app
 (Picture: the dish, step by step, own camera; Slides: one step a slide), messy-house
@@ -132,6 +140,7 @@ Written 2026-12-10 from 71 niche posts in 30 batches and 5 competitor apps.
 **Kind:** slideshow
 **Job:** reach
 **Frames:** the hook | a worry | a worry | the answer | the last confession
+**Samples:** tiktok:7648424634030771477 slide 1 | tiktok:7648424634030771477 slide 2 | tiktok:7648638581749206294 slide 3 | tiktok:7648638581749206294 slide 5 | —
 **Slides:** 6 to 9; the hook, then one confession a slide; no end slide
 **Picture:** own iPhone photos of one cat at home, plain light, no staging
 **Text:** one line a slide, top third, white with a black outline
@@ -256,7 +265,9 @@ at a time.
   heading, right under What works.
 - **Formats**: one card each, with its kind (slideshow or video) and its job. The frames
   come first, across the full width of the card: 5 slides, or 5 video keyframes with their
-  times, each with a short label. The fields come below the frames, one row each, and
+  times, each with a short label. A frame is the real slide or video frame its sample
+  names, whole on a dark ground, and opens its post; a frame without one is drawn. The
+  intro line says which. The fields come below the frames, one row each, and
   end with CTA. Then the proof posts as small chips (handle, views, saves or shares per
   view). A chip opens the post.
 - **Topics**, then **Angles**: one row each, with the job and one proof chip. **Avoid** is

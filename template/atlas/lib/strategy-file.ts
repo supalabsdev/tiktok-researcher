@@ -6,13 +6,15 @@
  * then the hook bank), never from the strategy's text.
  */
 
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { getPost } from "./data";
 import { getNiche, listBatches } from "./niche";
 import { nichePostHref } from "./niche-posts";
-import { appDir, mtimeOf, readText } from "./root";
-import { parseHookBank, parseStrategy, type BankRow, type Proof, type Strategy } from "./strategy";
+import { mediaUrl } from "./media-paths";
+import { appDir, exists, listFiles, mtimeOf, readText, RESEARCH_DIR, ROOT } from "./root";
+import { parseHookBank, parseStrategy, sampleMediaOf, type BankRow, type FrameMedia, type Proof, type Sample, type Strategy } from "./strategy";
 
 export const strategyPath = (slug: string) => join(appDir(slug), "STRATEGY.md");
 export const hooksPath = (slug: string) => join(appDir(slug), "HOOKS.tsv");
@@ -61,5 +63,47 @@ export function chipsFor(slug: string): (p: Proof) => Chip {
     const b = bank.get(id);
     if (b) return { label: b.handle, handle: b.handle, views: b.views || null, saves: b.savesView, shares: b.sharesView, href: b.source === "niche" ? `/app/${s}/niche/post/tiktok/${id}` : null, missing: false };
     return { label: `tiktok:${id}`, handle: "", views: null, saves: "", shares: "", href: null, missing: true };
+  };
+}
+
+/**
+ * The real pictures of the formats' frames: each sample is looked up in the post's own
+ * folder on disk, never fetched. The folders: a niche batch
+ * (apps/<slug>/niche/batches/<date>/<handle>/<id>/: slides, or video.mp4 and its contact
+ * sheets) and the harvest (research/<slug>/<app>/<handle>/<id>/: slides or video.mp4);
+ * the niche cover (apps/<slug>/niche/covers/<id>.jpg) stands for slide 1 or second 0.
+ * Null when nothing on disk shows the sample: the page draws that frame.
+ */
+/** The folders in a folder, a handle's ".name" too (TikTok handles may start with a dot). */
+function subdirs(p: string): string[] {
+  try {
+    return readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  } catch {
+    return [];
+  }
+}
+
+export function samplesFor(slug: string): (s: Sample) => FrameMedia | null {
+  if (!/^[\w.-]+$/.test(slug)) return () => null;
+  let dirs: Map<string, string[]> | null = null;
+  const folders = () => {
+    if (dirs) return dirs;
+    dirs = new Map();
+    const add = (rel: string, id: string) => { const l = dirs!.get(id) ?? []; l.push(rel); dirs!.set(id, l); };
+    const batches = `apps/${slug}/niche/batches`;
+    for (const d of subdirs(join(ROOT, batches)).sort().reverse()) for (const h of subdirs(join(ROOT, batches, d))) for (const id of subdirs(join(ROOT, batches, d, h))) add(`${batches}/${d}/${h}/${id}`, id);
+    for (const a of subdirs(join(RESEARCH_DIR, slug))) for (const h of subdirs(join(RESEARCH_DIR, slug, a))) for (const id of subdirs(join(RESEARCH_DIR, slug, a, h))) if (/^\d{6,}$/.test(id)) add(`research/${slug}/${a}/${h}/${id}`, id);
+    return dirs;
+  };
+  return (sample: Sample) => {
+    const coverRel = `apps/${slug}/niche/covers/${sample.id}.jpg`;
+    const cover = exists(join(ROOT, coverRel)) ? mediaUrl(coverRel) : null;
+    for (const rel of folders().get(sample.id) ?? []) {
+      const base = mediaUrl(`${rel}/x.jpg`)?.replace(/\/x\.jpg$/, "");
+      if (!base) continue;
+      const m = sampleMediaOf(listFiles(join(ROOT, rel)), base, sample, cover);
+      if (m) return m;
+    }
+    return sampleMediaOf([], "", sample, cover);
   };
 }

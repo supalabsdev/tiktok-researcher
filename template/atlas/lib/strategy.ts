@@ -11,7 +11,8 @@
  *   Written <YYYY-MM-DD> from <what>.
  *   ## What works          - **Pattern.** text [proof]   ·  - Not: **Pattern.** text  ·  **Agree and differ:** line
  *   ## In three lines      - line ×3
- *   ## Formats             ### <name>, then **Kind:** **Job:** **Frames:** a | b | …, the fields, **Proof:**, **For <App>:**
+ *   ## Formats             ### <name>, then **Kind:** **Job:** **Frames:** a | b | …, **Samples:** s | s | …,
+ *                          the fields, **Proof:**, **For <App>:**
  *   ## Topics              - **Name** — <job>. [line] proof      ·  **Avoid:** line
  *   ## Angles              - **Name** — <job>. line proof
  *   ## Hooks               ### <shape>, then - "hook verbatim" — proof
@@ -19,6 +20,10 @@
  *   ## The app's place     one paragraph
  *   ## Later               ### Post picks · ### Reaction candidates, then - proof line
  *   ## Changed             - line
+ *
+ * A sample is the real picture of one frame, in the frames' order: "tiktok:<id> slide <n>"
+ * (a slide of a slideshow) or "tiktok:<id> <s> s" (a video's frame at that second); "—"
+ * keeps a frame without one, and the page draws that frame.
  *
  * A proof is a post key, tiktok:<id>, or a competitor app, app:<slug>. A post key
  * may name the rate its chip shows: tiktok:<id>/saves or tiktok:<id>/shares.
@@ -31,7 +36,9 @@ export type Job = "reach" | "saves" | "both" | null;
 
 export type Bullet = { name: string; text: string; job: Job; proofs: Proof[]; not: boolean };
 export type Field = { key: string; value: string };
-export type Format = { name: string; kind: "slideshow" | "video"; job: Job; frames: string[]; fields: Field[]; proofs: Proof[]; forApp: Field | null };
+/** The real picture of one frame: a slide of a proof post, or a video's frame at a second. */
+export type Sample = { id: string; slide: number | null; at: number | null };
+export type Format = { name: string; kind: "slideshow" | "video"; job: Job; frames: string[]; samples: (Sample | null)[]; fields: Field[]; proofs: Proof[]; forApp: Field | null };
 export type HookShape = { shape: string; hooks: { hook: string; proofs: Proof[] }[] };
 export type Pick = { proofs: Proof[]; text: string };
 
@@ -127,8 +134,17 @@ const bullets = (lines: string[]) => lines.filter((l) => /^\s*[-*]\s+\S/.test(l)
 const keyed = (l: string) => l.match(/^\s*\*\*([^*]+?):\*\*\s*(.*)$/);
 const prose = (lines: string[]) => lines.map((l) => l.trim()).filter((l) => l && !l.startsWith("#") && !keyed(l) && !/^[-*]\s/.test(l)).join(" ");
 
+/** "tiktok:<id> slide 3" · "tiktok:<id> 12 s" · "tiktok:<id> at 12s" · "tiktok:<id> 0:12"; anything else (a "—") is null. */
+export function sampleOf(cell: string): Sample | null {
+  const m = cell.trim().match(/^tiktok:(\d{6,})\s*(?:[,·—–-]\s*)?(?:(?:slide|#)\s*(\d+)|(?:at\s+)?(?:(\d+):(\d{2})|(\d+(?:\.\d+)?)\s*s(?:ec(?:onds?)?)?)(?![\w.]))/i);
+  if (!m) return null;
+  if (m[2]) return Number(m[2]) >= 1 ? { id: m[1], slide: Number(m[2]), at: null } : null;
+  const at = m[3] ? Number(m[3]) * 60 + Number(m[4]) : Number(m[5]);
+  return Number.isFinite(at) ? { id: m[1], slide: null, at } : null;
+}
+
 function formatOf(title: string, lines: string[]): Format {
-  const f: Format = { name: title.trim(), kind: "slideshow", job: null, frames: [], fields: [], proofs: [], forApp: null };
+  const f: Format = { name: title.trim(), kind: "slideshow", job: null, frames: [], samples: [], fields: [], proofs: [], forApp: null };
   for (const l of lines) {
     const k = keyed(l);
     if (!k) continue;
@@ -138,6 +154,7 @@ function formatOf(title: string, lines: string[]): Format {
     if (lk === "kind") f.kind = /video/i.test(value) ? "video" : "slideshow";
     else if (lk === "job") f.job = jobOf(value);
     else if (lk === "frames") f.frames = value.split("|").map((x) => x.trim()).filter(Boolean).slice(0, 5);
+    else if (lk === "samples" || lk === "sample") f.samples = value.split("|").map(sampleOf).slice(0, 5);
     else if (lk === "proof" || lk === "proofs") f.proofs = proofsOf(value).proofs;
     else if (/^for\s+/i.test(key)) f.forApp = { key, value };
     else f.fields.push({ key, value });
@@ -219,4 +236,34 @@ export function parseHookBank(text: string): BankRow[] {
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export function writtenWords(line: string): string {
   return line.replace(/(\d{4})-(\d{2})-(\d{2})/, (_, y, m, d) => `${Number(d)} ${MONTHS[Number(m) - 1] ?? m} ${y}`).replace(/\.$/, "");
+}
+
+/**
+ * What a frame shows, from one post folder's file names (base is the folder's /media URL):
+ *   an image — a slide, a contact sheet's cell (sheet-N.jpg: 4×4 frames at 1 fps, 270×480,
+ *   4 px apart, so second s is cell s mod 16 of sheet ⌊s/16⌋+1), or the cover for slide 1
+ *   or second 0; or the video itself, shown at its second. Null when the folder has none.
+ */
+export type FrameMedia = { src: string; video: boolean; at: number | null; cell: { col: number; row: number } | null };
+
+const SLIDE = /^slide-(\d+)\.(jpe?g|png|webp)$/i;
+
+export function sampleMediaOf(files: string[], base: string, s: Sample, cover: string | null = null): FrameMedia | null {
+  const url = (f: string) => `${base}/${encodeURIComponent(f)}`;
+  const img = (src: string): FrameMedia => ({ src, video: false, at: null, cell: null });
+  const own = files.find((f) => /^cover\.(jpe?g|png|webp)$/i.test(f));
+  const first = own ? url(own) : cover;
+  if (s.slide != null) {
+    const slides = files.filter((f) => SLIDE.test(f)).sort((a, b) => Number(a.match(SLIDE)![1]) - Number(b.match(SLIDE)![1]));
+    if (slides[s.slide - 1]) return img(url(slides[s.slide - 1]));
+    return s.slide === 1 && first ? img(first) : null;
+  }
+  const at = Math.max(0, s.at ?? 0);
+  const sec = Math.floor(at);
+  const k = Math.floor(sec / 16) + 1;
+  const sheet = files.find((f) => f === `sheet-${k}.jpg` || f === `sheet_${String(k).padStart(2, "0")}.png`);
+  if (sheet) return { src: url(sheet), video: false, at, cell: { col: (sec % 16) % 4, row: Math.floor((sec % 16) / 4) } };
+  const video = files.find((f) => /^video\.(mp4|mov)$/i.test(f));
+  if (video) return { src: url(video), video: true, at, cell: null };
+  return at < 1 && first ? img(first) : null;
 }

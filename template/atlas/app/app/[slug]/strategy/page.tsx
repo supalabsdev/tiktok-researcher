@@ -1,8 +1,8 @@
 /**
  * /app/<slug>/strategy — the Strategy page, the research's end: apps/<slug>/STRATEGY.md
  * (the `strategy` skill writes it after the niche read), one section after another in
- * the file's order: What works, In three lines, Formats (each with its frames, its
- * design fields and its proof posts), Topics, Angles, Hooks (the chosen ones by shape,
+ * the file's order: What works, In three lines, Formats (each with its frames, the
+ * real slides or video frames of its proof posts, its design fields and its proof posts), Topics, Angles, Hooks (the chosen ones by shape,
  * then the whole bank from HOOKS.tsv in one fold), Rules, The app's place, and Later
  * folded. Every proof is a chip that opens its post; its numbers are read from the
  * post's own row (lib/strategy-file.ts), not from the strategy's text.
@@ -18,7 +18,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getApp } from "@/lib/apps";
-import { chipsFor, readHookBank, readStrategy, type Chip } from "@/lib/strategy-file";
+import { chipsFor, readHookBank, readStrategy, samplesFor, type Chip } from "@/lib/strategy-file";
 import { hookCount, jobLabel, writtenWords, type Bullet, type Proof } from "@/lib/strategy";
 import { n, Room, short, word } from "@/components/factory/Bits";
 import { PhaseTracker } from "@/components/factory/PhaseTracker";
@@ -111,6 +111,19 @@ export default async function StrategyPage({ params }: { params: Promise<{ slug:
   const hooks = hookCount(sg);
   const counts = [[sg.formats.length, "format"], [sg.topics.length, "topic"], [sg.angles.length, "angle"], [hooks, "hook"]] as const;
   const appName = app.name;
+  const sample = samplesFor(slug);
+  const frames = sg.formats.map((f) => {
+    const media = f.frames.map((_, i) => (f.samples[i] ? sample(f.samples[i]!) : null));
+    const hrefs = f.frames.map((_, i) => { const x = f.samples[i]; return x ? chip({ kind: "tiktok", id: x.id, show: null }).href : null; });
+    return { media, hrefs };
+  });
+  const real = frames.reduce((t, f) => t + f.media.filter(Boolean).length, 0);
+  const all = sg.formats.reduce((t, f) => t + Math.min(5, f.frames.length), 0);
+  const framesIntro = !real
+    ? "What to make, and how each post must look. The frames are drawn from the design, not from the posts."
+    : real === all
+      ? "What to make, and how each post must look. Each frame is a real slide or video frame from a proof post: it opens the post."
+      : "What to make, and how each post must look. Each frame is a real slide or video frame from a proof post and opens it; a frame with no picture on disk is drawn from the design.";
 
   return (
     <div className="page stack column">
@@ -148,11 +161,11 @@ export default async function StrategyPage({ params }: { params: Promise<{ slug:
       ) : null}
 
       {sg.formats.length ? (
-        <Sec id="formats" title="Formats" intro="What to make, and how each post must look. The frames are drawn from the design, not from the posts.">
+        <Sec id="formats" title="Formats" intro={framesIntro}>
           {sg.formats.map((f, i) => (
             <article key={i} className="sg-card">
               <h3 className="sg-card__h">{f.name} <span className="sg-kind">{f.kind}</span>{f.job ? <span className="sg-job">{jobLabel(f.job)}</span> : null}</h3>
-              <StrategyFrames format={f} />
+              <StrategyFrames format={f} media={frames[i].media} hrefs={frames[i].hrefs} />
               {f.fields.length ? (
                 <dl>
                   {f.fields.map((x, j) => <div key={j} className={`packaging__row${/^cta$/i.test(x.key) ? " is-cta" : ""}`}><dt>{x.key}</dt><dd>{inline(x.value)}</dd></div>)}

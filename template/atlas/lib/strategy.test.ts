@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { bulletOf, hookCount, jobLabel, parseHookBank, parseStrategy, proofsOf, writtenWords } from "./strategy.ts";
+import { bulletOf, hookCount, jobLabel, parseHookBank, parseStrategy, proofsOf, sampleMediaOf, sampleOf, writtenWords } from "./strategy.ts";
 
 const FIXTURE = `# Strategy — Demo
 Written 2026-12-10 from 20 niche posts in 3 batches and 2 competitor apps.
@@ -30,6 +30,7 @@ Written 2026-12-10 from 20 niche posts in 3 batches and 2 competitor apps.
 **Kind:** slideshow
 **Job:** reach
 **Frames:** 1 the hook | 2 a worry | 3–8 one a slide | 9 the app's card | 10 the last
+**Samples:** tiktok:7000000000000000001 slide 1 | tiktok:7000000000000000001 slide 2 | — | tiktok:7000000000000000003 slide 6 | tiktok:7000000000000000003 slide 7
 **Slides:** 6 to 9; the hook, then one confession a slide
 **Picture:** own iPhone photos of one cat at home
 **CTA:** none
@@ -40,6 +41,7 @@ Written 2026-12-10 from 20 niche posts in 3 batches and 2 competitor apps.
 **Kind:** video
 **Job:** reach and saves
 **Frames:** 0 s the hook | 3 s who I am | 50 s try it
+**Samples:** tiktok:7000000000000000004 0 s | tiktok:7000000000000000004 at 3s
 **Length:** 55 to 80 s
 **CTA:** comment, in the voice
 **Proof:** tiktok:7000000000000000004
@@ -113,6 +115,44 @@ test("formats: kind, job, frames, fields in order, proofs and the app's line", (
   assert.equal(b.job, "both");
   assert.equal(jobLabel(b.job), "reach and saves");
   assert.deepEqual(b.fields.map((f) => f.key), ["Length", "CTA"]);
+  /* The Samples line is no field: one sample a frame, in order; "—" keeps a frame drawn. */
+  assert.equal(a.samples.length, 5);
+  assert.deepEqual(a.samples[0], { id: "7000000000000000001", slide: 1, at: null });
+  assert.equal(a.samples[2], null);
+  assert.deepEqual(a.samples[4], { id: "7000000000000000003", slide: 7, at: null });
+  assert.deepEqual(b.samples, [{ id: "7000000000000000004", slide: null, at: 0 }, { id: "7000000000000000004", slide: null, at: 3 }]);
+});
+
+test("sampleOf: a slide or a second, in the ways an agent writes them; anything else is no sample", () => {
+  const id = "7597489027956133151";
+  assert.deepEqual(sampleOf(`tiktok:${id} slide 3`), { id, slide: 3, at: null });
+  assert.deepEqual(sampleOf(` tiktok:${id} #4 `), { id, slide: 4, at: null });
+  assert.deepEqual(sampleOf(`tiktok:${id} 12 s`), { id, slide: null, at: 12 });
+  assert.deepEqual(sampleOf(`tiktok:${id} at 2.5s`), { id, slide: null, at: 2.5 });
+  assert.deepEqual(sampleOf(`tiktok:${id} 1:05`), { id, slide: null, at: 65 });
+  assert.equal(sampleOf("—"), null);
+  assert.equal(sampleOf(`tiktok:${id}`), null);
+  assert.equal(sampleOf(`tiktok:${id} slide 0`), null);
+  assert.equal(sampleOf("app:rhyme slide 1"), null);
+});
+
+test("sampleMediaOf: the slide in number order, a contact sheet's cell, the video at its second, the cover, else nothing", () => {
+  const B = "/media/x/7";
+  const slides = ["slide-10.jpg", "slide-02.jpg", "slide-01.jpg", "post.json"];
+  assert.equal(sampleMediaOf(slides, B, { id: "7", slide: 2, at: null })?.src, `${B}/slide-02.jpg`);
+  assert.equal(sampleMediaOf(slides, B, { id: "7", slide: 3, at: null })?.src, `${B}/slide-10.jpg`);
+  assert.equal(sampleMediaOf(slides, B, { id: "7", slide: 4, at: null }), null);
+  /* Slide 1 with no slides on disk: the folder's cover, else the niche cover. */
+  assert.equal(sampleMediaOf(["cover.jpg"], B, { id: "7", slide: 1, at: null })?.src, `${B}/cover.jpg`);
+  assert.equal(sampleMediaOf([], B, { id: "7", slide: 1, at: null }, "/media/c.jpg")?.src, "/media/c.jpg");
+  /* A video: second 23 is sheet 2, cell 7 (row 1, column 3); with no sheet, the video itself. */
+  const vid = ["video.mp4", "sheet-1.jpg", "sheet-2.jpg", "cover.jpg"];
+  assert.deepEqual(sampleMediaOf(vid, B, { id: "7", slide: null, at: 23 }), { src: `${B}/sheet-2.jpg`, video: false, at: 23, cell: { col: 3, row: 1 } });
+  assert.deepEqual(sampleMediaOf(vid, B, { id: "7", slide: null, at: 40 }), { src: `${B}/video.mp4`, video: true, at: 40, cell: null });
+  assert.deepEqual(sampleMediaOf(["video.mp4"], B, { id: "7", slide: null, at: 4 }), { src: `${B}/video.mp4`, video: true, at: 4, cell: null });
+  /* No video: the cover stands for second 0 only. */
+  assert.equal(sampleMediaOf(["cover.jpg"], B, { id: "7", slide: null, at: 0 })?.src, `${B}/cover.jpg`);
+  assert.equal(sampleMediaOf(["cover.jpg"], B, { id: "7", slide: null, at: 5 }), null);
 });
 
 test("topics, avoid, angles and rules: one row each", () => {

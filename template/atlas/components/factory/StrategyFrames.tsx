@@ -1,14 +1,18 @@
 /**
- * The frames of a format on the Strategy page: 4 or 5 small 9:16 drawings, the
- * slides in order or the video's keyframes at their times, each with its short
- * label. They are drawn from the format's fields (Picture, Text, Camera, Text on
- * screen, Length) and the frame labels, not from the posts' pictures: they show
- * what the fields say, as the mock does (docs/mocks/strategy.html).
+ * The frames of a format on the Strategy page: 4 or 5 small 9:16 frames, the slides
+ * in order or the video's keyframes at their times, each with its short label.
+ *
+ * A frame with a sample (the format's **Samples:** line) shows the real picture from a
+ * proof post on disk: the slide, or the video's frame at its second (a contact sheet's
+ * cell, else the video itself paused there), and opens the post. A frame without one
+ * is drawn from the format's fields (Picture, Text, Camera, Text on screen, Length) and
+ * its label, as the mock does (docs/mocks/strategy.html).
  */
 
 import type { CSSProperties, ReactNode } from "react";
+import Link from "next/link";
 
-import type { Format } from "@/lib/strategy";
+import type { FrameMedia, Format } from "@/lib/strategy";
 
 type Look = "drawn" | "list" | "photo";
 
@@ -100,7 +104,18 @@ function Keyframe({ i, label, at, length, titleCard, captions, person }: { i: nu
   );
 }
 
-export function StrategyFrames({ format }: { format: Format }) {
+/** The real picture: a slide or a cover, one cell of a 4×4 contact sheet, or the video paused at its second. */
+function Real({ m, label }: { m: FrameMedia; label: string }) {
+  if (m.cell) {
+    /* A sheet is 4 cells of 270×480 a row, 4 px apart: the cell fills the frame, the rest is cut off. */
+    const style: CSSProperties = { width: `${(1092 / 270) * 100}%`, left: `${-(m.cell.col * 274 / 270) * 100}%`, top: `${-(m.cell.row * 484 / 480) * 100}%` };
+    return <div className="fr fr--real"><img className="fr__sheet" src={m.src} alt={label} loading="lazy" style={style} /></div>;
+  }
+  if (m.video) return <div className="fr fr--real"><video src={`${m.src}#t=${m.at ?? 0}`} preload="metadata" muted playsInline aria-label={label} /></div>;
+  return <div className="fr fr--real"><img src={m.src} alt={label} loading="lazy" /></div>;
+}
+
+export function StrategyFrames({ format, media = [], hrefs = [] }: { format: Format; media?: (FrameMedia | null)[]; hrefs?: (string | null)[] }) {
   const frames = format.frames.slice(0, 5);
   if (!frames.length) return null;
   const video = format.kind === "video";
@@ -115,12 +130,17 @@ export function StrategyFrames({ format }: { format: Format }) {
     <ol className="sg-frames" aria-label="The frames">
       {frames.map((f, i) => {
         const [k, rest] = labelOf(f, i, video);
+        const m = media[i];
+        const href = hrefs[i];
+        const real = m ? <Real m={m} label={`${k ? `${k} ` : ""}${rest}`} /> : null;
         return (
-          <li key={i}>
+          <li key={i} className={m ? "is-real" : undefined}>
             <figure>
-              {video
+              {real && href
+                ? <Link className="fr__link" href={href} aria-label={`${k ? `${k} ` : ""}${rest}: open the post`}>{real}</Link>
+                : real ?? (video
                 ? <Keyframe i={i} label={rest} at={times[i]} length={length} titleCard={/title card|whole video|throughout/.test(onScreen)} captions={/caption|word-by-word|subtitle/.test(onScreen)} person={!/no person|no face|hands only|screen record|only the cat|cat only/.test(camera)} />
-                : <Slide i={i} n={frames.length} label={rest} look={look} text={text} />}
+                : <Slide i={i} n={frames.length} label={rest} look={look} text={text} />)}
               <figcaption>{k ? <b>{k}</b> : null}{k ? " " : ""}{rest}</figcaption>
             </figure>
           </li>
