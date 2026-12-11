@@ -13,7 +13,11 @@
  *   go    the agent sent the Atlas to a page: go there.
  *
  * Nothing is drawn. A page framed inside another (`embed=1`, the orb in the
- * Atlas tab) does not listen: its parent does.
+ * Competitors tab) takes `data` but not `go`: its parent follows the agent. The
+ * frame keeps one address, so the parent's refresh never reloads it; without its
+ * own `data`, an orb opened before the covers and icons landed kept its drawn
+ * plates. Its refresh rebuilds the sphere only when the plates change (AtlasOrb's
+ * srcDoc).
  */
 
 import { useRouter } from "next/navigation";
@@ -22,7 +26,7 @@ import { useEffect } from "react";
 export default function Live() {
   const router = useRouter();
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("embed") === "1") return;
+    const embedded = new URLSearchParams(window.location.search).get("embed") === "1";
     const es = new EventSource("/api/live");
     let stale = false;
     let last = 0;
@@ -37,6 +41,7 @@ export default function Live() {
     const onShow = () => { if (stale && document.visibilityState === "visible") refresh(); };
     es.addEventListener("data", refresh);
     es.addEventListener("go", (e) => {
+      if (embedded) return;
       try {
         const { path } = JSON.parse((e as MessageEvent).data) as { path?: string };
         if (!path || !path.startsWith("/") || path.startsWith("//")) return;
