@@ -182,7 +182,8 @@ fi
 #   source      where the handle came from: r1 (R1's searches), r2 (these searches),
 #               account (the account search); several when several found it
 # A row with no evidence anywhere is a candidate for `reject`, or for --comments if the
-# post is big enough to matter.
+# post is big enough to matter. After the table, promoters.py confirms the app's own
+# accounts and every creator with strong evidence, with no question to the user.
 build() {  # <mode>: tsv writes candidates.tsv; need prints the handles whose bio is unread
   python3 - "$DIR" "$APP" "$R1" "$SCRIPTS_DIR" "$1" "${BIOS:-30}" <<'PY'
 import glob, json, os, re, sys
@@ -295,15 +296,22 @@ echo
 echo "== candidates =="
 build tsv
 
+# The self-check, free: the app's own accounts and the creators with strong evidence are
+# confirmed here, each with its proof; the rest is printed with its doubt (promoters.py).
+echo
+echo "== the self-check (no cost) =="
+python3 "$SCRIPTS_DIR/promoters.py" "$NAME" "$APP"
+
 USD=$(monid_cost_total)
 if python3 -c "import sys; sys.exit(0 if $USD > 0 else 1)"; then
   spend "$NAME" "$USD" "R2 network/$APP: $CALLS post searches of $MAXITEMS posts, $PHOTO_CALLS slideshow pages, $ACCOUNT_CALLS account search, $BIO_CALLS bios (the cost Monid billed)"
 fi
 
 echo
-echo "next: read $DIR/candidates.tsv. Evidence in, no evidence out:"
-echo "      scripts/state.py handle $NAME $APP <handle> \"<the evidence>\""
+echo "next: the own accounts and the strong evidence above are confirmed. Read the weak rows"
+echo "      and $DIR/candidates.tsv. Evidence in, no evidence out:"
+echo "      scripts/state.py handle $NAME $APP <handle> \"<the evidence>\"   (then: scripts/promoters.py $NAME $APP)"
 echo "      scripts/state.py reject $NAME <handle> \"<why>\""
 echo "      a big post with no name anywhere: scripts/network.sh $NAME $APP --comments <best_url>"
-echo "      then the user's check, before any harvest: scripts/state.py to-check $NAME"
+echo "      then only the creators in doubt go to the user: scripts/state.py to-check $NAME"
 echo "      the harvest bill: about \$0.009 a checked creator (20 posts x \$0.00045), half below the bar (10k views or 100 likes)"

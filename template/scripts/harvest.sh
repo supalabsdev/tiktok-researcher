@@ -54,7 +54,7 @@ for app, row in (p.get("research") or {}).get("apps", {}).items():
     if todo:
         print(f"{app}\t{','.join(todo)}")
 if unchecked:
-    print(f"{unchecked} handles are not checked by the user yet and wait: scripts/state.py to-check {sys.argv[2]}", file=sys.stderr)
+    print(f"{unchecked} handles are not confirmed yet (in doubt, for the user) and wait: scripts/state.py to-check {sys.argv[2]}", file=sys.stderr)
 PY
 )
   [ -n "$PLAN" ] || { echo "nothing to harvest: every confirmed creator is harvested" >&2; exit 0; }
@@ -86,7 +86,8 @@ else
   HANDLES=$(printf '%s' "$WHO" | tr ',' ' ' | sed 's/@//g')
 fi
 
-# The user's check: only the handles the user confirmed (or harvested before the check existed).
+# Only the confirmed handles: by the user, by the evidence (promoters.py) or the app's own
+# (or harvested before the check existed).
 CHECKED=$(python3 - "$PROJ_ROOT/pipeline/state/pipeline.json" "$NAME" "$APP" <<'PY'
 import json, sys
 p = (json.load(open(sys.argv[1])).get("projects") or {}).get(sys.argv[2]) or {}
@@ -120,7 +121,7 @@ rows_of() { json_rows "$1" 2>/dev/null || echo 0; }
 
 for HANDLE in $HANDLES; do
   case " $CHECKED " in *" $HANDLE "*) ;; *)
-    echo "  $HANDLE: not checked by the user -- skipped (scripts/state.py to-check $NAME)"; continue ;; esac
+    echo "  $HANDLE: not confirmed -- skipped (scripts/state.py to-check $NAME)"; continue ;; esac
   H="$DIR/$HANDLE"
   mkdir -p "$H"
   echo

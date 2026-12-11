@@ -57,7 +57,7 @@ export const PHASES: { key: PhaseKey; title: string; line: string }[] = [
 const what = (slug: string): Record<PhaseKey, Phase["what"]> => ({
   setup: { you: "nothing: the kit runs its own check, then asks about your app", agent: "pipeline.json, the folders, this page", shows: "this tracker" },
   app: { you: "the website, the repository path or the App Store link", agent: `apps/${slug}/APP.md, product.json, icon.jpg`, shows: "" },
-  apps: { you: "your Monid key, once, before the first search (./researcher key); a yes on the cost; your yes on the list of apps found; then your check of their promoters", agent: `the ledger, research/${slug}/…, one TEARDOWN.md per app, the cross-app findings`, shows: "the Competitors tab’s flat view while their promoters are found; All posts from the harvest on" },
+  apps: { you: "your Monid key, once, before the first search (./researcher key); a yes on the cost; your yes on the list of apps found; then your look at the few promoters in doubt", agent: `the ledger, research/${slug}/…, one TEARDOWN.md per app, the cross-app findings`, shows: "the Competitors tab’s flat view while their promoters are found; All posts from the harvest on" },
   niche: { you: "up to ten post links, handles or screenshots from your own scroll", agent: "niche/searches/, niche/batches/<date>/, the findings learnings.md · anatomy.md · architecture.md", shows: "the niche page" },
   strategy: { you: "nothing: the agent writes it right after the niche read", agent: `apps/${slug}/STRATEGY.md, HOOKS.tsv`, shows: "the Strategy page" },
 });

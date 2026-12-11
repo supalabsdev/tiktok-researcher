@@ -1,6 +1,6 @@
 ---
 name: network
-description: Stage R2 — for each app, find the handles that really promote it and reject the false positives. Starts from the creators R1 already found, then searches only to find more (posts of the last six months and the last month, slideshows, accounts named after the app, bios), at most about seven cents a keyword. Ends with the user's check of the kept creators in chat; only the creators the user confirms go to the harvest. Starts on the user's yes on the app list, with a free run that fills the Atlas's flat view with every creator R1 found; the niche search starts at the same time and runs beside it (the Monid lock gives each script a turn).
+description: Stage R2 — for each app, find the handles that really promote it and reject the false positives. Starts from the creators R1 already found, then searches only to find more (posts of the last six months and the last month, slideshows, accounts named after the app, bios), at most about seven cents a keyword. Confirms by itself the app's own accounts and every creator with strong evidence (promoters.py, free), each with its proof; only the creators in real doubt go to the user, in a short list with one line on why. Only confirmed creators go to the harvest. Starts on the user's yes on the app list, with a free run that fills the Atlas's flat view with every creator R1 found; the niche search starts at the same time and runs beside it (the Monid lock gives each script a turn).
 ---
 
 # Stage R2 — network
@@ -153,6 +153,41 @@ Write every decision down, rejections included. A rejected handle is never scrap
 is never re-examined. The account search returns look-alike names (`chatwise` for
 `catwise`): with no bio and no post that names the app, reject them.
 
+## The self-check: own accounts and strong evidence, confirmed by you
+
+At the end of each run, `network.sh` runs the self-check (free, no call). Run it again
+after you keep or reject handles by hand:
+
+    scripts/promoters.py <project> [<app>]          # --dry prints and writes nothing
+
+It reads what is saved (the posts found, the bios, `store.json`) and sorts every creator
+of the app:
+
+- **The app's own account** (`own`): the handle is the app's name (`miotravelapp` for
+  Mio Travel, `rhyme.travel` for Rhyme) and other creators tag it or its posts name the
+  app; or the app's store page or site links to it. When you see the official handle on
+  the store page or the site, record it: `scripts/state.py app-set <project> <app>
+  official <handle>` (and `site <domain>` for the app's site). An own account is marked
+  `own yes` and confirmed by itself. It sits in its own group, the brand's own handles,
+  and **never goes to the user**.
+- **Strong evidence** (`strong`), confirmed by itself with its proof: the bio names the
+  app (`@rhyme.travel ambassador`; the app's link; the app's name next to ambassador,
+  partner, code, affiliate, promo, discount, sponsor or collab), the app's campaign
+  hashtag on two posts or more (`#TakeOffTripPlanner` on most posts of `@everydayecho4`),
+  a caption that tags the app's official handle (`@miotravelapp`), two posts or more
+  that name the app, the app's own sound on two posts or more, or the same campaign line
+  (five words or more) as a creator confirmed on other evidence, on a post that names
+  the app.
+- **In doubt** (`doubt`): weak or single evidence, such as one post that names the app,
+  a bio that names it with no partner word, or a handle that looks like the app's name.
+  Each is printed with one line on why. The ones you keep (`state.py handle`) carry the
+  line as `doubt`.
+- **Weak, not kept** (`weak`): printed for your read. Keep one only when it is worth the
+  user's look; reject the rest.
+
+Read the `own` and `strong` lines it prints. When one is wrong, undo it at once:
+`state.py reject` (not a promoter) or `state.py uncheck` (back to the user's list).
+
 ## The hidden promoters
 
 The best posts often do not name the app at all. The app is on the screen for two
@@ -170,39 +205,46 @@ The comment read is a fallback chain: scraptik first (40 comments with the repli
 TikHub, ScrapeCreators and AnyAPI, each in the same comment shape.
 Add the handle with the comment as the evidence, quoted.
 
-## The user's check, before the harvest
+## The user's check: only the creators in doubt
 
-The ledger is your judgement. Before any money goes to the harvest, the user looks at
-each kept creator. Keep it simple: a short plain list in chat, no page.
+The user sees only the creators in real doubt. The own accounts and the creators with
+strong evidence are confirmed already (§ The self-check): do not send them for review.
 
-1. When every app has its handles, print the list:
+1. When every app has its handles and the self-check has run, print the short list:
 
         scripts/state.py to-check <project>
 
-2. Send it to the user as it is, one profile link a line with the app, and ask in one
-   sentence: "Open each profile. Which ones are dedicated promoters of the app, and which
-   should I reject?" Nothing else in that message.
+   One profile link a line, with the app and the one line on why it is in doubt.
+2. Send it in one message: first one line with the counts, for example "I confirmed 40
+   creators on clear evidence (12 by their bio, 20 by the campaign hashtag, 8 by a tag of
+   the app's handle) and found 3 brand accounts; they show as confirmed in the Atlas, and
+   I undo any one you name. These 4 are in doubt:", then the list as it is, then one
+   question: "Open each profile. Which ones promote the app, and which should I reject?"
+   With nothing in doubt, send the counts line only, and go on to the harvest's cost.
 3. Wait for the answer. Then record it (each confirmed creator shows "to harvest" in the
    flat view at once):
 
         scripts/state.py checked <project> <handle> [<handle> ...]     # confirmed
         scripts/state.py reject <project> <handle> "rejected by the user: <their words>"
+        scripts/state.py uncheck <project> <handle>      # the user undid a confirmation
 
    A handle the user did not mention stays unchecked: ask about it once more, in one line.
 
-`harvest.sh` takes only the checked handles. An unchecked handle is skipped with a note,
-however it is named, so the check cannot be skipped by accident.
+`harvest.sh` takes only the confirmed handles (`checked yes`: by the user, by the
+evidence, or the app's own). An unchecked handle is skipped with a note, however it is
+named, so a doubt cannot slip through by accident. The harvest still needs the user's
+one yes on its cost (§ Finish).
 
 ## Finish, per app
 
 Record what the network is, in one line, in `research/<project>/<app>/NETWORK.md`: the
 handle count, the shape (a brand account, personas, rented creators), how many came from
-R1, the rejected count, and how many the user confirmed. When every app in the ledger
+R1, the rejected count, how many were confirmed on evidence and how many by the user. When every app in the ledger
 has a network and the user's check is done:
 
     scripts/state.py set <project> network done
 
-Report the ledger per app and the R3 bill for the checked handles only: handles × 20
+Report the ledger per app and the R3 bill for the confirmed handles only: handles × 20
 posts × $0.00045, about one cent a creator (half that for a creator below the bar of 10k views or 100 likes, which
 stops after its 10 popular posts). The harvest runs every checked creator in one run.
 Get one yes on the number before running `harvest`.

@@ -9,7 +9,9 @@
  * candidates.tsv and the ledger, read live (lib/competitors.ts). They sit in
  * the same handles table with the numbers the searches saw (followers, posts
  * found, the top post) and their state (found, kept, confirmed: to harvest,
- * rejected); the handle opens the TikTok profile. The agent opens this view
+ * rejected); the handle opens the TikTok profile. A confirmed row says who confirmed
+ * it: the agent on strong evidence (with the proof) or as the app's own account, or
+ * the user. The apps' own accounts come first, as their own group. The agent opens this view
  * when R2 starts, after a free run fills the table with the creators R1
  * already found. When a creator's harvest lands, its row fills in place (the
  * same key). A new creator joins the list's end with a short fade
@@ -95,7 +97,8 @@ export default async function CompetitorsPage({ params, searchParams }: { params
   };
 
   /* The creators the user confirmed (state.py checked; a harvested one was confirmed before), by ledger app. */
-  const confirmed = slug ? ledgerApps(slug).flatMap((a) => Object.entries(a.row.handles ?? {}).filter(([, h]) => h.checked === "yes" || h.harvested === "yes").map(([handle]) => ({ handle, app: brands.find((b) => b.app === a.name)?.id ?? a.name }))) : [];
+  /* Who confirmed it: the app's own account and strong evidence by the agent itself (promoters.py, with the proof), the rest by the user. */
+  const confirmed = slug ? ledgerApps(slug).flatMap((a) => Object.entries(a.row.handles ?? {}).filter(([, h]) => h.checked === "yes" || h.harvested === "yes").map(([handle, h]) => ({ handle, app: brands.find((b) => b.app === a.name)?.id ?? a.name, own: h.own === "yes", by: String(h.checked_by ?? "user"), proof: String(h.proof ?? "") }))) : [];
   const scraped = new Set(brands.flatMap((b) => b.accounts.map((a) => a.handle)));
   const waiting = confirmed.filter((c) => !scraped.has(c.handle));
   /* Every creator R2 found and no harvest holds: the confirmed ones above, then the rest, rejected included. */
@@ -129,11 +132,13 @@ export default async function CompetitorsPage({ params, searchParams }: { params
   const rows = accounts.filter((a) => (!q.brand || a.brand === q.brand) && (!q.convention || a.handleConvention.label === q.convention) && (q.active !== "1" || a.stats.active));
   const keyOf: Record<string, (a: Account) => number> = { max: (a) => a.stats.maxViews, median: (a) => a.stats.medianViews, x: (a) => a.stats.xMedian ?? 0, followers: (a) => a.followers ?? 0, week: (a) => a.stats.postsPerWeek };
   const kf = keyOf[q.sort] ?? keyOf.max;
-  rows.sort((a, b) => kf(b) - kf(a));
+  /* The apps' own accounts are their own group, first; then the creators, by the sort. */
+  rows.sort((a, b) => Number(b.isOwn) - Number(a.isOwn) || kf(b) - kf(a));
   const torn = brands.filter((b) => b.hasTeardown).length;
   const brandName = (id: string) => brands.find((b) => b.id === id)?.fullName || brands.find((b) => b.id === id)?.name || id;
   /* Confirmed, not harvested yet: no figures, so a convention or "active only" pick leaves them out. */
-  const waitRows = waiting.filter((c) => (!q.brand || c.app === q.brand) && !q.convention && q.active !== "1");
+  const waitRows = waiting.filter((c) => (!q.brand || c.app === q.brand) && !q.convention && q.active !== "1").sort((a, b) => Number(b.own) - Number(a.own));
+  const byLine = (c: { own: boolean; by: string }) => (c.own ? "the app’s own account" : c.by === "evidence" ? "confirmed on its evidence" : "confirmed by you");
   const foundRows = found.filter((p) => (!q.brand || p.app === q.brand) && !q.convention && q.active !== "1");
   const appIds = [...new Set([...brands.map((b) => b.id), ...waiting.map((c) => c.app), ...found.map((p) => p.app)])];
   const perApp = (id: string) => accounts.filter((a) => a.brand === id).length + waiting.filter((c) => c.app === id).length + found.filter((p) => p.app === id).length;
@@ -176,7 +181,7 @@ export default async function CompetitorsPage({ params, searchParams }: { params
                 {sorts.map(([k, label]) => <Link key={k} className={`settoggle__opt${q.sort === k ? " is-on" : ""}`} href={`${base({ sort: k === "max" ? null : k })}#handles`} aria-current={q.sort === k ? "true" : undefined}>{label}</Link>)}
               </div>
             </div>
-            <p className="state hx__count" aria-live="polite"><b>{rows.length + waitRows.length + foundRows.length}</b> handles{foundRows.length + waitRows.length ? <> · <b>{foundRows.length + waitRows.length}</b> found by the search, not harvested: a handle opens its TikTok profile</> : null} · the brand’s own handles sit in the list unmarked</p>
+            <p className="state hx__count" aria-live="polite"><b>{rows.length + waitRows.length + foundRows.length}</b> handles{foundRows.length + waitRows.length ? <> · <b>{foundRows.length + waitRows.length}</b> found by the search, not harvested: a handle opens its TikTok profile</> : null} · the apps’ own accounts come first, marked own · a creator confirmed on its evidence shows the proof: tell the agent to undo one</p>
             <div className="plist__wrap" style={{ marginTop: 8 }}>
               <table className="plist plist--wide hx">
                 <thead><tr><th>Handle</th><th style={{ textAlign: "right" }}>Followers</th><th style={{ textAlign: "right" }}>Posts</th><th style={{ textAlign: "right" }}>Median</th><th style={{ textAlign: "right" }}>Top post</th><th style={{ textAlign: "right" }}>×median</th><th style={{ textAlign: "right" }}>/ week</th><th style={{ textAlign: "right" }}>Engage.</th><th>State</th><th>Convention · disclosure</th></tr></thead>
@@ -193,7 +198,7 @@ export default async function CompetitorsPage({ params, searchParams }: { params
                         <td className="plist__num">{a.stats.xMedian != null ? `×${Math.round(a.stats.xMedian)}` : "—"}</td>
                         <td className="plist__num">{a.stats.postsPerWeek}</td>
                         <td className="plist__num">{a.stats.engagementRate.toFixed(2)}%</td>
-                        <td className="plist__muted"><span className="state">{a.belowBar ? "below the bar" : a.stats.active ? "active" : "dormant"}</span></td>
+                        <td className="plist__muted"><span className="state">{a.isOwn ? "own · " : ""}{a.belowBar ? "below the bar" : a.stats.active ? "active" : "dormant"}</span></td>
                         <td className="plist__muted">{a.handleConvention.label}<small>{a.bioDisclosure.length ? a.bioDisclosure.map((t) => t.label).join(", ") : "None"}</small></td>
                       </tr>
                     ) };
@@ -203,14 +208,14 @@ export default async function CompetitorsPage({ params, searchParams }: { params
                     const f = promoterOf.get(c.handle);
                     return { key: c.handle, node: (
                       <tr>
-                        <td className="hx__who"><span className="hx__thumb" /><a href={`https://www.tiktok.com/@${encodeURIComponent(c.handle)}`} target="_blank" rel="noreferrer"><b>@{c.handle}</b><small>{brandName(c.app)} · confirmed by you</small></a></td>
+                        <td className="hx__who"><span className="hx__thumb" /><a href={`https://www.tiktok.com/@${encodeURIComponent(c.handle)}`} target="_blank" rel="noreferrer"><b>@{c.handle}</b><small>{brandName(c.app)} · {byLine(c)}</small></a></td>
                         <td className="plist__num">{f?.followers != null ? views(f.followers) : "—"}</td>
                         <td className="plist__num">{f ? <>{commas(f.posts)}<small> found</small></> : "—"}</td>
                         <td className="plist__num">—</td>
                         <td className="plist__num">{f?.bestViews ? (f.bestUrl ? <a href={f.bestUrl} target="_blank" rel="noreferrer"><b>{views(f.bestViews)}</b></a> : <b>{views(f.bestViews)}</b>) : "—"}</td>
                         <td className="plist__num">—</td><td className="plist__num">—</td><td className="plist__num">—</td>
-                        <td className="plist__muted"><span className="state">to harvest</span></td>
-                        <td className="plist__muted">{f ? evidenceOf(f) : "—"}</td>
+                        <td className="plist__muted"><span className="state">{c.own ? "own · to harvest" : "to harvest"}</span></td>
+                        <td className="plist__muted">{c.proof || (f ? evidenceOf(f) : "—")}</td>
                       </tr>
                     ) };
                   }),

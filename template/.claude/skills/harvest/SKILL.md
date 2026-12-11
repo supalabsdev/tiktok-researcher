@@ -11,11 +11,13 @@ description: Stage R3 — every creator the user confirmed, in one run. Per crea
 One run for all confirmed creators, one creator at a time, one app after another. There
 are no passes. A creator already harvested is skipped, so a re-run only does what is left.
 
-## Only the creators the user checked
+## Only the confirmed creators
 
-The harvest takes only the handles the user confirmed in the `network` skill's check
-(`scripts/state.py checked`). An unchecked handle is skipped with a note, and the run
-prints how many wait: run `scripts/state.py to-check <project>` and do the check first. A
+The harvest takes only the confirmed handles (`checked yes`): the app's own accounts and
+the creators with strong evidence, confirmed by the self-check (`scripts/promoters.py`),
+and the ones the user confirmed from the short list of doubts (`scripts/state.py
+checked`). An unchecked handle is skipped with a note, and the run prints how many wait:
+run `scripts/state.py to-check <project>` and finish the check first. A
 creator already harvested under another app is copied from that app's folder, at no cost.
 
 ## What it does, per creator

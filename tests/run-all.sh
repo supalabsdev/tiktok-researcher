@@ -5,6 +5,7 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 rc=0
 echo "== the niche marks";  python3 "$REPO/tests/niche-marks/run.py" | tail -1 || rc=1
+echo "== the promoter self-check"; python3 "$REPO/tests/promoters/run.py" | tail -1 || rc=1
 echo "== the hook bank";    python3 "$REPO/tests/hook-bank/run.py" | tail -1 || rc=1
 echo "== the install";      bash "$REPO/tests/install/run.sh" | tail -1 || rc=1
 echo "== the Atlas libraries"

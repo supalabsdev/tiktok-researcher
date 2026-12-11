@@ -32,10 +32,15 @@ stages of an old recreation path are shown read-only by `show`.
     state.py handles <project> [app]                # the handle ledger, as tsv
     state.py reject <project> <handle> <reason>     # a false positive, so it is never re-examined
     state.py rejected <project>
-    state.py to-check <project> [app]               # the kept handles the user has not checked yet,
-                                                    # as profile links: the list sent in chat
+    state.py to-check <project> [app]               # the kept handles still in doubt: not confirmed
+                                                    # by the evidence (promoters.py) nor by the user,
+                                                    # not the app's own; a profile link and the doubt
+                                                    # a line: the short list sent in chat
     state.py checked <project> <handle> [...]       # the user opened the profile and confirmed a
-                                                    # dedicated promoter; only these are harvested
+                                                    # dedicated promoter; only checked handles are
+                                                    # harvested (promoters.py checks the clear ones)
+    state.py uncheck <project> <handle> [...]       # undo a confirmation (the user's word): back to
+                                                    # the user's list; promoters.py leaves it there
 """
 import fcntl, json, os, sys, time
 
@@ -62,8 +67,10 @@ NUM.update({s: f"S{i}" for i, s in enumerate(SLIDESHOW, 1)})
 NUM["setup"] = "0"
 
 HANDLE_KEYS = ("harvested", "views", "posts", "winner", "evidence", "note", "own", "checked",
-               "bar", "promo")
-APP_KEYS = ("round", "posts", "views", "evidence", "note", "sound")
+               "bar", "promo", "checked_by", "proof", "doubt")
+# official: the app's own TikTok handles, as its store page or site links them (comma list);
+# site: the app's web domains (comma list). promoters.py reads both.
+APP_KEYS = ("round", "posts", "views", "evidence", "note", "sound", "official", "site")
 
 EMPTY_RESEARCH = {"niche": "", "product": "", "apps": {}, "rejected": {}}
 
@@ -352,12 +359,13 @@ def main():
         p = project(load(), a[0])
         want = a[1] if len(a) > 1 else None
         rows = [(app, h, r) for app, h, r in all_handles(p, want)
-                if r.get("checked") != "yes" and r.get("harvested") != "yes"]
+                if r.get("checked") != "yes" and r.get("harvested") != "yes" and r.get("own") != "yes"]
         if not rows:
-            print("nothing to check: every kept handle is checked")
+            print("nothing to check: every kept handle is confirmed")
             return
         for app, h, r in rows:
-            print(f"https://www.tiktok.com/@{h}  ({app})")
+            why = r.get("doubt") or r.get("evidence") or ""
+            print(f"https://www.tiktok.com/@{h}  ({app}){f'  {why}' if why else ''}")
         return
 
     if cmd == "checked":
@@ -372,7 +380,28 @@ def main():
                 continue
             for row in hit:
                 row["checked"] = "yes"
+                row["checked_by"] = "user"
             print(f"{handle}  checked by the user")
+        save(d)
+        return
+
+    if cmd == "uncheck":
+        if len(a) < 2:
+            sys.exit("usage: state.py uncheck <project> <handle> [handle ...]")
+        d = load()
+        p = project(d, a[0])
+        for handle in (x.lstrip("@") for x in a[1:]):
+            hit = [row for _, h, row in all_handles(p) if h == handle]
+            if not hit:
+                print(f"{handle}  is not in the handle ledger")
+                continue
+            for row in hit:
+                if row.get("checked_by") == "own" or row.get("own") == "yes":
+                    row["own"] = "no"
+                row["checked"] = "no"
+                row["checked_by"] = "user"
+                row.setdefault("doubt", "the user undid its confirmation: " + str(row.get("proof") or row.get("evidence") or ""))
+            print(f"{handle}  back on the user's list (state.py to-check {a[0]})")
         save(d)
         return
 

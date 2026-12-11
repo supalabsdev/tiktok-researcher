@@ -124,8 +124,8 @@ The research stages R0 to R4:
 |---|---|---|---|
 | R0 | `product` | `product` | what the user's own app is, its market, its niche, its store facts |
 | R1 | `apps` | `apps` | up to five apps in the niche, found by keyword search in rounds → the app ledger, `scan.tsv`, `handles.tsv` |
-| R2 | `network` | `network` | per app: the handles that really promote it, with evidence, starting from the creators R1 found → the handle ledger, `<app>/candidates.tsv`, `NETWORK.md`; then the user checks the kept creators' profile links in chat (`state.py to-check`, `state.py checked`) |
-| R3 | `harvest` | `harvest` | every creator the user checked, in one run (`harvest.sh <project>`): the 10 most popular posts; under the bar (10k views or 100 likes) it stops there, marked "below the bar" in the Atlas; above it the 10 latest too, `covers/`, `promo.tsv` and the `video.mp4` or `slide-NN.jpg` of each promotional post |
+| R2 | `network` | `network` | per app: the handles that really promote it, with evidence, starting from the creators R1 found → the handle ledger, `<app>/candidates.tsv`, `NETWORK.md`; then the self-check (`promoters.py`, free) confirms by itself the app's own accounts (their own group, never asked about) and every creator with strong evidence (a bio that names the app, its campaign hashtag on two posts or more, a caption tag of its official handle, the same campaign line as a confirmed creator), each with its proof; only the creators with weak or single, unclear evidence go to the user, in a short list with one line on why each is in doubt (`state.py to-check`, `state.py checked`). Not a full review of every kept creator |
+| R3 | `harvest` | `harvest` | every confirmed creator (by the evidence or by the user), in one run, on the user's one yes on its cost (`harvest.sh <project>`): the 10 most popular posts; under the bar (10k views or 100 likes) it stops there, marked "below the bar" in the Atlas; above it the 10 latest too, `covers/`, `promo.tsv` and the `video.mp4` or `slide-NN.jpg` of each promotional post |
 | R4 | `teardown` | `teardown` | one step per app after the harvest: the top promotional posts read frame by frame or slide by slide (`teardown.sh <project>` → `notes.md` per post, `<app>/TOP-POSTS.md`), then one `<app>/TEARDOWN.md` with thirteen fixed headings, and the pick of the best video post, marked in the ledger |
 
 Research output lives in `research/<project>/<app>/<handle>/`, never in `pipeline/`. The
@@ -251,7 +251,8 @@ first, small one under a cent; each later, full one about $0.03), a scrolled bat
 it and label it computed, as rule 8. Nothing else costs.
 
 **The manual steps are recipes, never tasks you wait on silently.** The phone scroll and
-the profile checks are the user's. Print the recipe, say what to send back, and wait.
+the profile checks of the creators in doubt are the user's (only those: the clear ones you
+confirm yourself). Print the recipe, say what to send back, and wait.
 The user brings links; you fetch, read and judge, guided by the brain: never make the
 user do the reading.
 
